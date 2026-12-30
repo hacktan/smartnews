@@ -36,7 +36,7 @@ jobs:
         run: |
           gh release download db-latest \
             --repo ${{ github.repository }} \
-            --pattern smartnews.duckdb \
+            --pattern smartnews-20261229-r6.duckdb \
             --output smartnews.duckdb \
             --clobber
 
@@ -65,6 +65,9 @@ jobs:
       - name: Run API contract checks
         run: python tests/contract_api.py http://127.0.0.1:8000
 
+      - name: Check the published edition
+        run: python tests/check_edition.py editions/2026-12-29.json
+
       - name: Upload API log on failure
         if: failure()
         uses: actions/upload-artifact@v4
@@ -88,12 +91,15 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: npm
           cache-dependency-path: frontend/package-lock.json
 
       - name: Install deps
         run: npm ci
+
+      - name: Check front-page ranking
+        run: node --experimental-strip-types --test ../tests/front_page.test.mjs
 
       - name: Lint
         run: npm run lint

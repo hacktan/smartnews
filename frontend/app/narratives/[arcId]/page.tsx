@@ -159,7 +159,7 @@ export default async function NarrativeDetailPage({ params }: Props) {
             </span>
           )}
           <span className={`rounded-full border px-3 py-0.5 text-xs font-semibold ${trendColor}`}>
-            {trendLabel}
+            {arc.hype_trend == null ? "Trend unavailable" : trendLabel}
           </span>
         </div>
         <h1 className="text-2xl font-extrabold tracking-tight text-gray-900">{arc.subtopic}</h1>

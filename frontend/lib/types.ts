@@ -1,6 +1,8 @@
 // TypeScript types mirroring the FastAPI Pydantic models
 
 export interface ArticleCard {
+  reviewed_claims?: number | null;
+  is_digest?: boolean;
   entry_id: string;
   title: string;
   source_name: string;
@@ -15,7 +17,77 @@ export interface ArticleCard {
   image_url: string | null;
 }
 
+export type Stance = "supports" | "disputes" | "context";
+export interface CoverageReport {
+  name: string;
+  url: string;
+  headline: string;
+  phrase: string | null;
+  role: string | null;
+  note: string | null;
+  agency: string | null;
+  attribution: string | null;
+  cues: { word: string; label: string }[];
+  supplied_headline: boolean;
+}
+
+export interface SourceAnalysis {
+  alternative: string | null;
+  question: string | null;
+  story_id: string | null;
+  reviewed_on: string | null;
+  status: "single" | "shared" | "relayed" | "mixed" | "limited" | "unclear" | "wire" | "independent";
+  publisher_count: number;
+  feed_count: number;
+  reports: CoverageReport[];
+  focus: string | null;
+  origin: string | null;
+  explanation: string | null;
+  framing: string | null;
+  reference: { title: string; url: string } | null;
+  signals: string[];
+  canonical_article: string | null;
+}
+
+export interface ReviewedClaim {
+  origin_note?: string | null;
+  text: string;
+  origin: "report" | "headline" | "previous_summary" | "excerpt";
+  assessment: "supported" | "contradicted" | "needs_context" | "unverified" | "not_checked";
+  coverage: "agreement" | "conflict" | "single" | "unattributed" | "unassessed";
+  reason: string;
+  reports: { name: string; url: string; stance: Stance; note: string; excerpt: string | null; published_on: string | null }[];
+  evidence: {
+    title: string; url: string; stance: Stance;
+    kind: "official_record" | "study" | "survey" | "company_statement" | "reporting";
+  }[];
+}
+
+export interface ClaimReview {
+  analysis?: SourceAnalysis | null;
+  reviewed_on: string | null;
+  revision: { kind: "correction" | "update"; note: string } | null;
+  source_story_ids: string[];
+  claims: ReviewedClaim[];
+}
+
+export interface CoveragePage {
+  page_type: "article" | "story";
+  page_id: string;
+  title: string;
+  analysis: SourceAnalysis;
+}
+
+export interface ReviewPage {
+  page_type: "article" | "story";
+  page_id: string;
+  title: string;
+  review: ClaimReview;
+}
+
 export interface ArticleDetail {
+  claim_review?: ClaimReview | null;
+  is_digest?: boolean;
   entry_id: string;
   title: string;
   dehyped_title: string | null;
@@ -68,6 +140,8 @@ export interface CategoriesResponse {
 }
 
 export interface CategoryFeedItem {
+  reviewed_claims?: number | null;
+  is_digest?: boolean;
   entry_id: string;
   category: string;
   published_at: string | null;
@@ -238,6 +312,8 @@ export interface NarrativesResponse {
 // ---------------------------------------------------------------------------
 
 export interface CompiledStory {
+  reviewed_claims?: number | null;
+  reports_conflict?: boolean | null;
   story_id: string;
   compiled_title: string | null;
   compiled_summary: string | null;
@@ -251,6 +327,7 @@ export interface CompiledStory {
 }
 
 export interface CompiledStoryDetail extends CompiledStory {
+  claim_review?: ClaimReview | null;
   compiled_body: string | null;
   key_claims: string | null;         // JSON
   consensus_points: string | null;   // JSON
@@ -278,6 +355,7 @@ export interface StoryClaim {
 }
 
 export interface StoryClaimsResponse {
+  claim_review?: ClaimReview | null;
   story_id: string;
   items: StoryClaim[];
   total: number;

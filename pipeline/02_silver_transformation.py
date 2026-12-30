@@ -34,7 +34,7 @@ CATEGORY_KEYWORDS = {
     ],
     "Health & Medicine": [
         "health", "medicine", "medical", "hospital", "disease", "virus", "vaccine",
-        "drug", "clinical", "cdc", "who", "mental health",
+        "drug", "clinical", "cdc", "world health organization", "mental health",
     ],
     "Climate & Environment": [
         "climate", "emissions", "carbon", "renewable", "wildfire", "storm", "hurricane",
@@ -42,8 +42,8 @@ CATEGORY_KEYWORDS = {
     ],
     "AI & Machine Learning": ["ai", "artificial intelligence", "machine learning", "llm", "gpt", "neural"],
     "Cloud & Infrastructure": ["cloud", "aws", "azure", "kubernetes", "docker", "serverless"],
-    "Cybersecurity": ["security", "hack", "breach", "vulnerability", "cyber", "privacy"],
-    "Mobile & Apps": ["iphone", "android", "app", "mobile", "ios"],
+    "Cybersecurity": ["security", "hack", "hacking", "breach", "vulnerability", "cyber", "cybersecurity", "cyberattack", "privacy"],
+    "Mobile & Apps": ["iphone", "android", "app", "apps", "mobile", "ios"],
     "Data & Analytics": ["data", "analytics", "database", "sql", "pipeline", "etl"],
     "Software Development": ["developer", "programming", "code", "github", "open source", "api"],
     "Hardware & Devices": ["chip", "processor", "gpu", "hardware", "device", "sensor"],
@@ -80,6 +80,16 @@ TECH_SIGNAL_KEYWORDS = {
 }
 
 
+def keyword_pattern(words):
+    # Avoid matching UN in "funding", AI in "rain" or app in "happens".
+    terms = [re.escape(w) + ("s?" if len(w) > 3 and not w.endswith("s") else "") for w in words]
+    return re.compile(r"\b(?:" + "|".join(terms) + r")\b", re.IGNORECASE)
+
+
+TECH_PATTERN = keyword_pattern(TECH_SIGNAL_KEYWORDS)
+CATEGORY_PATTERNS = {label: keyword_pattern(words) for label, words in CATEGORY_KEYWORDS.items()}
+
+
 def clean_html(raw_html: str) -> str:
     if not raw_html:
         return ""
@@ -93,11 +103,11 @@ def categorize(title: str, summary: str, feed_source: str = "") -> str:
     text = f"{title or ''} {summary or ''}".lower()
 
     source_hint = SOURCE_CATEGORY_HINTS.get(feed_source or "")
-    if source_hint and not any(kw in text for kw in TECH_SIGNAL_KEYWORDS):
+    if source_hint and not TECH_PATTERN.search(text):
         return source_hint
 
-    for category, keywords in CATEGORY_KEYWORDS.items():
-        if any(kw in text for kw in keywords):
+    for category, pattern in CATEGORY_PATTERNS.items():
+        if pattern.search(text):
             return category
     return source_hint or "General News"
 

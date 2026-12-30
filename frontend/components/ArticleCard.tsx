@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { timeAgo, categorySlug, hypeSoftLabel, credibilitySoftLabel, importanceSoftLabel } from "@/lib/utils";
+import { timeAgo, hasScores, categorySlug, hypeSoftLabel, credibilitySoftLabel, importanceSoftLabel } from "@/lib/utils";
 import { ScorePill } from "./ScoreBadge";
 import CategoryBadge from "./CategoryBadge";
 import ClickTracker from "./ClickTracker";
@@ -8,6 +8,33 @@ import type { ArticleCard as ArticleCardType } from "@/lib/types";
 interface Props {
   article: ArticleCardType;
   compact?: boolean;
+}
+
+function ReviewLink({ article }: Props) {
+  const count = article.reviewed_claims;
+  if (!count) return null;
+  return (
+    <Link href={`/article/${article.entry_id}#claim-review`}
+      className="w-fit text-xs font-medium text-blue-700 hover:underline">
+      {count} {count === 1 ? "claim" : "claims"} reviewed ↓
+    </Link>
+  );
+}
+
+function CardScores({ article }: Props) {
+  if (!hasScores(article)) return <span className="text-xs text-gray-500">Unscored</span>;
+  return (
+    <div className="flex flex-col gap-1">
+      <span className="text-[11px] text-gray-500">
+        {article.is_digest ? "Editorial estimates" : "AI estimates"}
+      </span>
+      <div className="flex flex-wrap gap-x-3 gap-y-1">
+        <ScorePill label="Cred" score={article.credibility_score} softLabel={credibilitySoftLabel(article.credibility_score)} />
+        <ScorePill label="Hype" score={article.hype_score} softLabel={hypeSoftLabel(article.hype_score)} type="hype" />
+        <ScorePill label="Impact" score={article.importance_score} softLabel={importanceSoftLabel(article.importance_score)} />
+      </div>
+    </div>
+  );
 }
 
 export default function ArticleCard({ article, compact = false }: Props) {
@@ -36,10 +63,9 @@ export default function ArticleCard({ article, compact = false }: Props) {
             </Link>
           </ClickTracker>
 
-          <div className="flex items-center gap-3 mt-0.5">
-            <ScorePill label="Cred"   score={article.credibility_score} softLabel={credibilitySoftLabel(article.credibility_score)} />
-            <ScorePill label="Hype"   score={article.hype_score}        softLabel={hypeSoftLabel(article.hype_score)}        type="hype" />
-            <ScorePill label="Impact" score={article.importance_score}  softLabel={importanceSoftLabel(article.importance_score)} />
+          <div className="flex flex-wrap items-center gap-3 mt-0.5">
+            <CardScores article={article} />
+            <ReviewLink article={article} />
           </div>
         </div>
 
@@ -76,14 +102,14 @@ export default function ArticleCard({ article, compact = false }: Props) {
       {/* Body */}
       <div className="flex flex-col flex-1 p-5 gap-0">
         {/* Meta */}
-        <div className="flex items-center gap-2 mb-3 min-w-0">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-3 min-w-0">
           {article.category && (
             <Link href={`/category/${categorySlug(article.category)}`} className="shrink-0">
               <CategoryBadge category={article.category} />
             </Link>
           )}
-          <span className="text-[11px] text-gray-400 truncate">
-            {article.source_name}&nbsp;·&nbsp;{timeAgo(article.published_at)}
+          <span className={`text-[11px] text-gray-500 ${article.is_digest ? "basis-full" : ""}`}>
+            {article.source_name} · {timeAgo(article.published_at)}
           </span>
         </div>
 
@@ -104,11 +130,10 @@ export default function ArticleCard({ article, compact = false }: Props) {
         )}
 
         {/* Scores — always at bottom */}
-        <div className="mt-auto pt-4">
-          <div className="border-t border-gray-50 pt-3 flex items-center gap-4">
-            <ScorePill label="Cred"   score={article.credibility_score} softLabel={credibilitySoftLabel(article.credibility_score)} />
-            <ScorePill label="Hype"   score={article.hype_score}        softLabel={hypeSoftLabel(article.hype_score)}        type="hype" />
-            <ScorePill label="Impact" score={article.importance_score}  softLabel={importanceSoftLabel(article.importance_score)} />
+        <div className="mt-auto flex flex-col gap-3 pt-4">
+          <ReviewLink article={article} />
+          <div className="border-t border-gray-100 pt-3 flex items-center gap-4">
+            <CardScores article={article} />
           </div>
         </div>
       </div>

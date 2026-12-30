@@ -1,0 +1,932 @@
+{
+  "reviewed_on": "2026-12-29",
+  "references": {
+    "house": {
+      "title": "House Energy and Commerce Committee",
+      "kind": "official_record",
+      "url": "https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos"
+    },
+    "claude": {
+      "title": "Anthropic’s disclosure",
+      "kind": "company_statement",
+      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+    },
+    "axios": {
+      "title": "Axios’s inspection of the desktop apps",
+      "kind": "reporting",
+      "url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool"
+    },
+    "spf": {
+      "title": "Singapore Police Force charge notice",
+      "kind": "official_record",
+      "url": "https://www.police.gov.sg/media-hub/news/2026/12/20261228_megaspeed_international_pte_ltd_charged_for_conspiring_to_illegally_transfer_servers_containing_nvidia_chips_which_were_benefits_of_criminal_conduct"
+    },
+    "court": {
+      "title": "The Straits Times court report",
+      "kind": "reporting",
+      "url": "https://www.straitstimes.com/singapore/courts-crime/megaspeed-handed-2-charges-over-crime-benefits-involving-more-than-210-4-million"
+    },
+    "parliament": {
+      "title": "European Parliament record of the coup",
+      "kind": "official_record",
+      "url": "https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1721283"
+    },
+    "au": {
+      "title": "African Union statement on the takeover",
+      "kind": "official_record",
+      "url": "https://www.au.int/sites/default/files/pressreleases/42233-pr-The_Chairperson_of_the_African_Union_Commission_unequivocally_condemns_the_second_takeover_of_power_by_force_in_Burkina_Faso.pdf#page=1"
+    },
+    "fly": {
+      "title": "Caffeine and motor inhibition in fruit flies",
+      "kind": "study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40809001/"
+    },
+    "diet": {
+      "title": "Meat consumption and cognitive health by APOE genotype",
+      "kind": "study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41854609/"
+    },
+    "nasa": {
+      "title": "NASA’s Artemis II mission record",
+      "kind": "official_record",
+      "url": "https://www.nasa.gov/mission/artemis-ii/"
+    },
+    "flight": {
+      "title": "NASA’s flight update",
+      "kind": "official_record",
+      "url": "https://www.nasa.gov/news-release/nasas-artemis-ii-mission-leaves-earth-orbit-for-flight-around-moon/"
+    },
+    "photo": {
+      "title": "NASA’s mission gallery and photo caption",
+      "kind": "official_record",
+      "url": "https://www.nasa.gov/centers-and-facilities/johnson/artemis-ii-mission-milestones-an-image-and-video-recap/"
+    },
+    "justice": {
+      "title": "US Department of Justice biography",
+      "kind": "official_record",
+      "url": "https://www.justice.gov/ag/bio/attorney-general-pamela-bondi"
+    },
+    "california": {
+      "title": "California Department of Justice filing announcement",
+      "kind": "official_record",
+      "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-co-leads-lawsuit-challenging-president-trump%E2%80%99s-executive"
+    },
+    "cftc": {
+      "title": "CFTC filing announcement",
+      "kind": "official_record",
+      "url": "https://www.cftc.gov/PressRoom/PressReleases/9206-26"
+    },
+    "museum": {
+      "title": "Viking Ship Museum excavation report",
+      "kind": "official_record",
+      "url": "https://www.vikingeskibsmuseet.dk/en/about-us/news-and-press/press-releases/225-years-after-the-battle-of-copenhagen-maritime-archaeologists-discover-lost-flagship"
+    },
+    "carabinieri": {
+      "title": "Italian Carabinieri arrest notice",
+      "kind": "official_record",
+      "url": "https://www.carabinieri.it/in-vostro-aiuto/informazioni/comunicati-stampa/latitanti-catturato-il-boss-roberto-mazzarella-in-un-resort-della-costiera-amalfitana"
+    },
+    "airforce": {
+      "title": "US Air Force account of both rescues",
+      "kind": "official_record",
+      "url": "https://www.af.mil/News/Article-Display/Article/4452069/us-continues-strikes-into-iran-after-successful-rescue-of-f-15e-aircrew/"
+    },
+    "cuba": {
+      "title": "Cuban government announcement in Granma",
+      "kind": "official_record",
+      "url": "https://www.granma.cu/cuba/2026-04-02/anuncia-gobierno-cubano-decision-de-indultar-a-mas-de-2-mil-sancionados-02-04-2026-19-04-18"
+    },
+    "ap": {
+      "title": "Associated Press account of the court statement",
+      "kind": "reporting",
+      "url": "https://apnews.com/article/2f2ccdb22c741bc871407f8838cc2932"
+    },
+    "hearing": {
+      "title": "Nature Medicine trial of OTOF gene therapy",
+      "kind": "study",
+      "url": "https://www.nature.com/articles/s41591-025-03773-w"
+    },
+    "crohn": {
+      "title": "Randomized trial in adults with Crohn’s disease",
+      "kind": "study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41530382/"
+    },
+    "liver": {
+      "title": "US cross-sectional study of episodic heavy drinking",
+      "kind": "study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41935595/"
+    },
+    "temperature": {
+      "title": "PLOS Climate analysis of US temperature trends",
+      "kind": "study",
+      "url": "https://journals.plos.org/climate/article?id=10.1371/journal.pclm.0000808"
+    },
+    "poll": {
+      "title": "Gallup’s 2025 global leadership ratings",
+      "kind": "survey",
+      "url": "https://news.gallup.com/poll/707945/china-edges-past-global-approval-ratings"
+    }
+  },
+  "stories": {
+    "house-ai-hearing-20261229": {
+      "title": "US House schedules February 9 AI hearing with five tech executives",
+      "claims": [
+        {
+          "text": "Pallone announced a House hearing on AI for February 9.",
+          "origin": "report",
+          "reports": {
+            "The Associated Press": {"stance": "supports", "note": "Reports the hearing date."},
+            "The Guardian": {"stance": "supports", "note": "Also gives February 9."}
+          },
+          "assessment": "supported",
+          "reason": "The committee announced February 9, 2027. The date is a plan and could still change.",
+          "checks": {"house": "supports"}
+        },
+        {
+          "text": "The planned witness list includes Altman, Amodei, Pichai, Musk and Zuckerberg.",
+          "origin": "report",
+          "reports": {
+            "The Associated Press": {"stance": "supports", "note": ""},
+            "The Guardian": {"stance": "supports", "note": ""}
+          },
+          "assessment": "supported",
+          "reason": "All five executives appear on the committee’s list. Attendance can only be checked after the hearing.",
+          "checks": {"house": "supports"}
+        },
+        {
+          "text": "Proposals under discussion include independent safety audits of advanced AI systems.",
+          "origin": "report",
+          "reports": {
+            "The Guardian": {"stance": "supports", "note": ""}
+          },
+          "assessment": "unverified",
+          "reason": "The Guardian mentions audit proposals. The hearing notice calls for rules but gives no specific audit requirement or vote.",
+          "checks": {"house": "context"}
+        }
+      ],
+      "source_ids": ["fc29b1aeaf8ab01d00c9e394cfdb9821", "fc4705c04a0fc5b753d66455f9448301"]
+    },
+    "claude-desktop-test-20261229": {
+      "title": "Anthropic ends Claude Desktop fraud test after collecting device data",
+      "claims": [
+        {
+          "text": "Anthropic says the test ran from December 15 to December 27 and excluded Team and Enterprise accounts.",
+          "origin": "report",
+          "reports": {
+            "Anthropic": {"stance": "supports", "note": "Describes the dates and excluded plans."},
+            "Axios": {"stance": "supports", "note": "Relays the company’s account."}
+          },
+          "assessment": "needs_context",
+          "reason": "The dates and exclusions come from Anthropic. Axios cites the same account. Neither source provides an independent audit of who was included.",
+          "checks": {"claude": "context", "axios": "context"}
+        },
+        {
+          "text": "Anthropic says it is deleting the data collected during the test.",
+          "origin": "report",
+          "reports": {
+            "Anthropic": {"stance": "supports", "note": ""}
+          },
+          "assessment": "unverified",
+          "reason": "Anthropic announced deletion was underway. The available material cannot establish what was erased or when deletion will finish.",
+          "checks": {"claude": "context", "axios": "context"}
+        },
+        {
+          "text": "The Claude Desktop code could count keypresses within the app.",
+          "origin": "report",
+          "reports": {
+            "Axios": {"stance": "supports", "note": "Examined the capabilities of the code."}
+          },
+          "assessment": "needs_context",
+          "reason": "A count alone cannot identify the characters. Code inspection also cannot show everything that reached the company’s servers.",
+          "checks": {"axios": "supports", "claude": "context"}
+        }
+      ],
+      "source_ids": ["cbbbcc75cc1d93fea77d1d7eda0fcd80", "e348331de84c7c6683270b0402273539"]
+    },
+    "singapore-megaspeed-20261228": {
+      "title": "Singapore charges Megaspeed over alleged transfer of 576 servers with Nvidia chips",
+      "claims": [
+        {
+          "text": "The charges concern 576 servers containing Nvidia chips.",
+          "origin": "report",
+          "reports": {
+            "Singapore Police Force": {"stance": "supports", "note": ""},
+            "The Associated Press": {"stance": "supports", "note": ""}
+          },
+          "assessment": "supported",
+          "reason": "The police notice lists 576 servers and two charges. The count describes what is in the case file.",
+          "checks": {"spf": "supports"}
+        },
+        {
+          "text": "Police allege a conspiracy with Aperia International to transfer the servers to Superphi.",
+          "origin": "report",
+          "reports": {
+            "Singapore Police Force": {"stance": "supports", "note": ""},
+            "The Associated Press": {"stance": "supports", "note": ""}
+          },
+          "assessment": "supported",
+          "reason": "The police notice names both companies and the intended recipient. It establishes the allegation only. Guilt and final delivery remain unresolved.",
+          "checks": {"spf": "supports"}
+        },
+        {
+          "text": "The case was adjourned until February 22.",
+          "origin": "report",
+          "reports": {
+            "The Associated Press": {"stance": "supports", "note": ""}
+          },
+          "assessment": "unverified",
+          "reason": "The Straits Times also reports February 22. The police release gives no next hearing date and a court listing was unavailable for this check.",
+          "checks": {"court": "supports", "spf": "context"}
+        }
+      ],
+      "source_ids": ["8c285da8506932d813b497354a88ff6e", "ecebc15bce2a8ddb38c70fded362de8e"]
+    },
+    "fe6f61c3f1fb0e9f5274499ea5b2305c": {
+      "title": "Military Leader in Burkina Faso Denies Suitability of Democracy",
+      "claims": [
+        {
+          "text": "Ibrahim Traoré took power in Burkina Faso in 2023.",
+          "origin": "report",
+          "reports": {
+            "BBC": {
+              "stance": "supports",
+              "note": "The archived feed summary gives 2023.",
+              "excerpt": "Traoré, who seized power in 2023"
+            },
+            "The Guardian": {
+              "stance": "disputes",
+              "note": "The archived report gives September 2022.",
+              "excerpt": "Traoré took power in a coup in September 2022"
+            }
+          },
+          "assessment": "contradicted",
+          "reason": "The European Parliament dates Traoré’s coup to September 30, 2022. The African Union issued a statement on the takeover that day.",
+          "checks": {"parliament": "disputes", "au": "disputes"}
+        },
+        {
+          "text": "Traoré told people in Burkina Faso to forget about democracy.",
+          "origin": "report",
+          "reports": {
+            "BBC": {"stance": "supports", "note": ""},
+            "The Guardian": {"stance": "supports", "note": ""}
+          },
+          "assessment": "unverified",
+          "reason": "Both reports attribute the remark to Traoré. The original broadcast was unavailable for this review. His political opinion is outside the scope of the check.",
+          "checks": {}
+        }
+      ],
+      "revision": {
+        "title": "Burkina Faso’s military ruler rejects democracy in televised remarks",
+        "summary": "BBC and The Guardian reported that Ibrahim Traoré opposed a return to democratic rule in Burkina Faso.",
+        "body": "In remarks to the state broadcaster, Traoré argued that democracy was unsuitable for the country. The two archived accounts agree on that message but give different years for his rise to power.\n\nTraoré led the coup on September 30, 2022, according to the European Parliament’s account of the takeover.",
+        "note": "An earlier SmartNews summary gave September 18. The coup took place on September 30, 2022. The publisher comparison refers to saved excerpts."
+      },
+      "source_ids": ["a4771a5a7dfc1da17b6d4784a6a900cb", "b5c1db84eeffc418bda891c09022583e"]
+    },
+    "b039b5aadbf67da095512edcc39165f2": {
+      "title": "Artemis II Mission Aims for Lunar Orbit, Not Surface Landing",
+      "claims": [
+        {
+          "text": "Artemis II was to enter orbit around the Moon.",
+          "origin": "previous_summary",
+          "reports": {},
+          "assessment": "contradicted",
+          "reason": "NASA describes a lunar flyby. Orion passed around the Moon on a return trajectory without entering lunar orbit.",
+          "checks": {"nasa": "disputes"}
+        },
+        {
+          "text": "Artemis II was still scheduled for launch in 2024 when the April 2026 article appeared.",
+          "origin": "previous_summary",
+          "reports": {},
+          "assessment": "contradicted",
+          "reason": "By the time this report appeared, NASA had already launched the crew on April 1, 2026.",
+          "checks": {"photo": "disputes"}
+        },
+        {
+          "text": "Artemis II did not land on the Moon.",
+          "origin": "report",
+          "reports": {
+            "BBC": {"stance": "supports", "note": "Explains why the mission was designed without a landing."}
+          },
+          "assessment": "supported",
+          "reason": "NASA’s flight plan and mission history document a crewed test flight and a return to Earth.",
+          "checks": {"nasa": "supports", "flight": "supports"}
+        }
+      ],
+      "revision": {
+        "title": "Why Artemis II flew past the Moon without landing",
+        "summary": "NASA sent a crew around the Moon to test Orion’s systems in deep space.",
+        "body": "The astronauts launched on April 1, 2026. After leaving Earth orbit, Orion followed a path around the Moon that brought the crew back to Earth.\n\nThe BBC explored why a lunar landing was outside the scope of this test flight.",
+        "note": "The earlier SmartNews summary described a lunar orbit and used an outdated 2024 launch date. Both errors originated in the summary."
+      },
+      "source_ids": ["a315f0f6c3266563e42792e07ec83ce8", "f71e45ac01b3f2ef5a88c922665383d7"]
+    },
+    "6ab8b0b75dfde8ea59def923c15a6104": {
+      "title": "Artemis II Launches on Historic Crewed Mission to Moon",
+      "claims": [
+        {
+          "text": "Artemis II launched from Florida with a crew on board.",
+          "origin": "report",
+          "reports": {
+            "BBC": {"stance": "supports", "note": "Two BBC feeds point to the same launch video."}
+          },
+          "assessment": "supported",
+          "reason": "NASA records liftoff at Kennedy Space Center on April 1, 2026, local time in Florida.",
+          "checks": {"nasa": "supports", "photo": "supports"}
+        }
+      ],
+      "revision": {
+        "title": "Artemis II launches from Florida on a crewed lunar mission",
+        "summary": "Four astronauts left Earth aboard Orion on the first crewed flight of the Artemis program.",
+        "body": "NASA launched the mission from Kennedy Space Center on April 1, 2026, local time. After checks in Earth orbit, Orion began its journey toward the Moon. The BBC published footage of the launch.",
+        "note": "The earlier summary gave April 2 without a time zone. The date here follows local time at the launch site."
+      },
+      "source_ids": ["7885322049b9a9b54901ffeb2f93be47", "83ea801a28378929e208350879444cb5"]
+    },
+    "60e2bf4b03d926ca3502f43de3293b58": {
+      "title": "Artemis II Crew Takes Spectacular Image of Earth on Journey to Moon",
+      "claims": [
+        {
+          "text": "The Artemis II crew photographed Earth from Orion on the way to the Moon.",
+          "origin": "report",
+          "reports": {
+            "BBC": {"stance": "supports", "note": ""}
+          },
+          "assessment": "supported",
+          "reason": "NASA published a view of Earth taken from an Orion window after the April 2 maneuver that sent the crew toward the Moon.",
+          "checks": {"photo": "supports"}
+        }
+      ],
+      "revision": {
+        "title": "Artemis II crew photographs Earth on the way to the Moon",
+        "summary": "The BBC reported on a view of Earth taken during the crew’s outward journey.",
+        "body": "NASA’s mission gallery includes a photograph taken through a window of the Orion spacecraft after its departure from Earth orbit. Auroras are visible along the edge of the planet.",
+        "note": "The original summary treated the report date and the crew’s position at publication as the time and place of the photo. Those details were removed."
+      },
+      "source_ids": ["10d5ae4873a885919836d89bc4cf2221", "44ef4d428123da5f7bb005a15c13d64f"]
+    },
+    "868eb610c56dcadd56ed17d0637e65bc": {
+      "title": "Pam Bondi’s Departure: Key Moments and Fact-Checking",
+      "claims": [
+        {
+          "text": "Pam Bondi was leaving the office of Florida attorney general in 2026.",
+          "origin": "previous_summary",
+          "reports": {},
+          "assessment": "contradicted",
+          "reason": "Bondi served in Florida from 2011 to 2019. The Justice Department lists her federal term in 2025 and 2026.",
+          "checks": {"justice": "disputes"}
+        },
+        {
+          "text": "Bondi served as US attorney general under President Trump.",
+          "origin": "report",
+          "reports": {
+            "The Hill": {"stance": "supports", "note": "Places her tenure at the US Justice Department."},
+            "PBS NewsHour": {"stance": "supports", "note": "Discusses her federal role and earlier work in Florida."}
+          },
+          "assessment": "supported",
+          "reason": "The Justice Department identifies Bondi as the 87th US attorney general.",
+          "checks": {"justice": "supports"}
+        }
+      ],
+      "revision": {
+        "title": "Pam Bondi’s tenure as US attorney general",
+        "summary": "The Hill and PBS NewsHour looked back at Bondi’s work at the US Department of Justice.",
+        "body": "Bondi became US attorney general in February 2025. The Hill covered the end of her federal tenure, while PBS NewsHour reviewed statements she made in office. Bondi had previously served two terms as Florida’s attorney general.",
+        "note": "An earlier SmartNews summary confused Bondi’s former state office with her federal role."
+      },
+      "source_ids": ["648e4d95fa3d59e81c7e307c82d3f5eb", "ddb2fe63ae4e0322885a080870d16e6a"]
+    },
+    "e9f24d9d1910b708f5acc598dcf2a9e9": {
+      "title": "Democratic States Sue Trump Over Mail-In Ballot Restrictions",
+      "claims": [
+        {
+          "text": "More than two dozen states brought this lawsuit.",
+          "origin": "previous_summary",
+          "reports": {},
+          "assessment": "contradicted",
+          "reason": "The filing announcement lists 23 attorneys general and Pennsylvania’s governor. The earlier summary inflated the size of the coalition.",
+          "checks": {"california": "disputes"}
+        },
+        {
+          "text": "A coalition challenged the president’s mail voting order in court.",
+          "origin": "report",
+          "reports": {
+            "Al Jazeera": {"stance": "supports", "note": "Describes a two-dozen-state effort."},
+            "The Hill": {"stance": "supports", "note": "Reports more than 20 states."}
+          },
+          "assessment": "supported",
+          "reason": "California’s attorney general announced the filing on April 3. The two descriptions of the coalition’s size are compatible.",
+          "checks": {"california": "supports"}
+        }
+      ],
+      "revision": {
+        "title": "States sue over the president’s mail voting order",
+        "summary": "A coalition filed suit in April 2026 over measures that would restrict mail voting.",
+        "body": "California identified 23 attorneys general and Pennsylvania’s governor as the coalition behind the challenge. They argued that the order intruded on state authority over elections. This account covers the filing.",
+        "note": "An earlier version overstated the number of participants. The corrected count comes from the filing announcement."
+      },
+      "source_ids": ["161feb1379144b732ca0b1e56c4eb44c", "9a6dfc9a17dc6717be17c2bf0e2a1b46"]
+    },
+    "dd37dcccf1c12600abea51b9d92a0353": {
+      "title": "CFTC Sues Illinois, Arizona, Connecticut Over Prediction Market Regulation",
+      "claims": [
+        {
+          "text": "The CFTC sued Arizona, Connecticut and Illinois over prediction markets.",
+          "origin": "report",
+          "reports": {
+            "Engadget": {"stance": "supports", "note": ""},
+            "PBS NewsHour": {"stance": "supports", "note": "Describes federal suits over three states’ regulatory actions."}
+          },
+          "assessment": "supported",
+          "reason": "The regulator lists the three states. Filing the suits does not decide which level of government has jurisdiction.",
+          "checks": {"cftc": "supports"}
+        }
+      ],
+      "source_ids": ["4a087a6376f7f52c7bf3ecc515d41ab3", "6b2036a4900aaf349e20bba80ffb3351"]
+    },
+    "f87103d269e92b997170de0198832719": {
+      "title": "Danish Warship Sunk by Nelson 225 Years Ago Found Off Copenhagen",
+      "claims": [
+        {
+          "text": "Archaeologists found a Danish warship lost in the Battle of Copenhagen.",
+          "origin": "report",
+          "reports": {
+            "The Guardian": {"stance": "supports", "note": ""},
+            "The New York Times": {"stance": "supports", "note": ""}
+          },
+          "assessment": "supported",
+          "reason": "The excavation team identifies the wreck as Dannebroge and dates its sinking to April 2, 1801.",
+          "checks": {"museum": "supports"}
+        }
+      ],
+      "source_ids": ["59f9b37b2052c7ae2e689896361e091e", "6ebee697dad8389987baf71629e8b693"]
+    },
+    "7e88abaa8ebffaf1031d58f612b9995c": {
+      "title": "Mafia Boss Arrested in Amalfi Coast Luxury Villa",
+      "claims": [
+        {
+          "text": "Italian police arrested Roberto Mazzarella on the Amalfi Coast.",
+          "origin": "report",
+          "reports": {
+            "BBC": {"stance": "supports", "note": ""},
+            "The Guardian": {"stance": "supports", "note": ""}
+          },
+          "assessment": "supported",
+          "reason": "The Carabinieri identify Mazzarella and place the arrest in Vietri sul Mare. The record establishes the arrest only.",
+          "checks": {"carabinieri": "supports"}
+        }
+      ],
+      "source_ids": ["1ad3544a1fe81a960b46512bc682ff5e", "96c8446eb43e9685eab2b5db16c1c926"]
+    },
+    "a2d13179e30833f83556fe9c3fc4923c": {
+      "title": "US Airman Missing in Iran After Warplane Downed",
+      "claims": [
+        {
+          "text": "One US airman was still missing when the early accounts appeared.",
+          "origin": "report",
+          "reports": {
+            "BBC": {"stance": "supports", "note": "Covers the initial search."},
+            "Bloomberg": {"stance": "supports", "note": "Describes the airman as missing."}
+          },
+          "assessment": "needs_context",
+          "reason": "The accounts describe an earlier phase of the search. The Air Force later reported both crew members had been rescued.",
+          "checks": {"airforce": "context"}
+        }
+      ],
+      "revision": {
+        "title": "Search for US airman in Iran ended in rescue",
+        "summary": "Early reports described the search after a US military aircraft went down over Iran.",
+        "body": "BBC and Bloomberg covered the search for a crew member while his whereabouts were still unclear. The US Air Force subsequently said both crew members of the F-15E had been recovered.",
+        "note": "The original coverage followed an active search. This version includes the later account of both rescues.",
+        "type": "update"
+      },
+      "source_ids": ["85b299545261ecd41243563508640847", "f5ad2f8b309d184e65da50b5fdbfbe4b"]
+    },
+    "19b0f40f86cd962b5538c55537885ce9": {
+      "title": "U.S. Fighter Jet Shot Down Over Iran; One Crew Member Rescued",
+      "claims": [
+        {
+          "text": "A US fighter jet was shot down over Iran.",
+          "origin": "report",
+          "reports": {
+            "Financial Times": {"stance": "supports", "note": ""},
+            "PBS NewsHour": {"stance": "supports", "note": ""}
+          },
+          "assessment": "supported",
+          "reason": "The Air Force identifies the aircraft as an F-15E. Its later account also confirms the rescue of both crew members.",
+          "checks": {"airforce": "supports"}
+        }
+      ],
+      "revision": {
+        "title": "US confirms both F-15E crew members were rescued",
+        "summary": "The US Air Force reported that both crew members survived after their aircraft was shot down over Iran.",
+        "body": "The Financial Times and PBS NewsHour covered the loss of the aircraft. Early reports left the fate of one crew member unclear. The Air Force later said the rescues were complete by April 4.",
+        "note": "The first summary dated the loss to April 4. The Air Force uses that date for the completion of the rescues."
+      },
+      "source_ids": ["064c65a89e879e488d466c8e19dc28c6", "3f01d914b200c865244a30d8bed1a037"]
+    },
+    "8b7d879a20921b69f3c2bfc19e4d8b87": {
+      "title": "Cuba Releases Over 2,000 Prisoners Amid US Pressure",
+      "claims": [
+        {
+          "text": "Cuba announced pardons for more than 2,000 people.",
+          "origin": "report",
+          "reports": {
+            "BBC": {"stance": "supports", "note": "Reports the start of releases."},
+            "The Hill": {"stance": "supports", "note": "Gives a figure of 2,010."},
+            "The New York Times": {"stance": "supports", "note": "Reports more than 2,000 pardons."}
+          },
+          "assessment": "supported",
+          "reason": "The announcement published on April 2 describes a decision to grant pardons. It cannot establish the date of every individual release.",
+          "checks": {"cuba": "supports"}
+        }
+      ],
+      "revision": {
+        "title": "Cuba announces more than 2,000 pardons",
+        "summary": "Cuba said more than 2,000 people would be released in connection with a Holy Week pardon.",
+        "body": "The Hill put the figure at 2,010. The New York Times reported the government’s humanitarian explanation for the measure. BBC coverage described the start of releases amid pressure from Washington.",
+        "note": "An earlier version dated the announcement to April 3. Granma published it on April 2, 2026."
+      },
+      "source_ids": ["7b147bb79d2ee8404c0f1e16fac846ef", "aae47ae24b88c739f95d018fff5170f8", "c14a89edf9dc0164575a54fdac97ca31"]
+    },
+    "762aaa62975698c64cad6c9504311b61": {
+      "title": "Supreme Court Justice Alito Treated for Illness at March Event",
+      "claims": [
+        {
+          "text": "Justice Samuel Alito received medical attention after falling ill at a March event.",
+          "origin": "report",
+          "reports": {
+            "PBS NewsHour": {"stance": "supports", "note": "Carries the AP account."},
+            "The Hill": {"stance": "supports", "note": "Also reports the court’s confirmation."}
+          },
+          "assessment": "needs_context",
+          "reason": "The AP cites the court spokeswoman. She said he was treated for dehydration and did not need an overnight stay. A hospital visit and a same-day return are compatible.",
+          "checks": {"ap": "supports"}
+        }
+      ],
+      "revision": {
+        "title": "Court says Justice Alito received treatment after a March event",
+        "summary": "The Supreme Court said Samuel Alito was treated for dehydration after becoming ill in Philadelphia.",
+        "body": "The Hill reported the court’s confirmation. According to a statement reported by AP and carried by PBS NewsHour, Alito returned home without staying overnight and was back on the bench the following Monday.",
+        "note": "The earlier summary blurred the distinction between visiting a hospital and staying overnight."
+      },
+      "source_ids": ["49b4a01e7c8be342372ea91930145f7d", "a6150c3287d70a9fc8e840b9329f31cb"]
+    },
+    "569f1b849ec55df364e45a62d8c88c30": {
+      "title": "Elon Musk Requires Banks Working on SpaceX IPO to Subscribe to His AI Chatbot",
+      "claims": [
+        {
+          "text": "Banks seeking work on the SpaceX IPO were asked to buy Grok subscriptions.",
+          "origin": "report",
+          "reports": {
+            "Ars Technica": {"stance": "supports", "note": "Credits The New York Times for the reporting."},
+            "The New York Times": {"stance": "supports", "note": "Reports the condition for advisory work."}
+          },
+          "assessment": "unverified",
+          "reason": "Both accounts trace back to the same reporting. No engagement letter or contract was available for this review.",
+          "checks": {}
+        }
+      ],
+      "source_ids": ["bb3d322040e05f6a266347da47f6b8d2", "c884e334b16794c2e849dfe8090c691f"]
+    },
+    "7e73abd65da344509db75e1a48bcbff1": {
+      "title": "NASA Resolves Microsoft Outlook Glitch During Artemis II Mission",
+      "claims": [
+        {
+          "text": "The crew’s Outlook problem was resolved during the Artemis II flight.",
+          "origin": "report",
+          "reports": {
+            "The Verge": {"stance": "supports", "note": "Reports that NASA fixed the issue."},
+            "Ars Technica": {"stance": "context", "note": "The saved excerpt discusses cabin conditions."}
+          },
+          "assessment": "unverified",
+          "reason": "Only The Verge addresses the fix in the saved material. The other excerpt makes no competing claim.",
+          "checks": {}
+        }
+      ],
+      "source_ids": ["9ef569923125405dbf2de762cd3c4081", "b774749390b747d246a1598afe0ee0f9"]
+    },
+    "b21d2bea0422bcc1daf523436b21c126": {
+      "title": "French-Owned Ship Passes Through Strait of Hormuz",
+      "claims": [
+        {
+          "text": "A French-owned ship passed through the Strait of Hormuz.",
+          "origin": "report",
+          "reports": {
+            "BBC": {"stance": "supports", "note": "The same report appeared in two BBC feeds."}
+          },
+          "assessment": "unverified",
+          "reason": "The archive contains one account of the transit. There is no vessel tracking record here to establish a first crossing.",
+          "checks": {}
+        }
+      ],
+      "revision": {
+        "title": "BBC reports passage of a French-owned ship through the Strait of Hormuz",
+        "summary": "The BBC reported a transit through the Strait of Hormuz in early April.",
+        "body": "The archived account describes a French-owned vessel making the passage. Determining whether this was the first such crossing would require a wider record of shipping movements.",
+        "note": "We removed the claim of a first crossing because the available record cannot establish it."
+      },
+      "source_ids": ["a9afb70cc714735a24e007ba0f27e14a", "bb2e042335555ae3ecd8b6961b1f41ec"]
+    },
+    "9a260e06b2e0dbbea9df05138760786c": {
+      "title": "GSA Plans to Hire Hundreds Amidst Ongoing Workforce Adjustments",
+      "claims": [
+        {
+          "text": "The General Services Administration planned to fill around 400 positions.",
+          "origin": "report",
+          "reports": {
+            "WIRED": {"stance": "supports", "note": "Attributes the figure to an internal email."}
+          },
+          "assessment": "unverified",
+          "reason": "The underlying email was unavailable. A recruitment plan does not establish how many people were ultimately hired.",
+          "checks": {}
+        },
+        {
+          "text": "The public buildings division lost hundreds of staff in March 2025.",
+          "origin": "report",
+          "reports": {
+            "WIRED": {"stance": "supports", "note": ""}
+          },
+          "assessment": "unverified",
+          "reason": "The report describes earlier cuts. No staffing records were available for comparison.",
+          "checks": {}
+        },
+        {
+          "text": "The plan covers facilities, procurement and project management.",
+          "origin": "report",
+          "reports": {
+            "WIRED": {"stance": "supports", "note": ""}
+          },
+          "assessment": "unverified",
+          "reason": "WIRED quotes an email about hiring priorities. There is no separate list of approved jobs here.",
+          "checks": {}
+        },
+        {
+          "text": "Acting administrator Stephen Ehikian left in September 2025.",
+          "origin": "report",
+          "reports": {
+            "WIRED": {"stance": "supports", "note": ""}
+          },
+          "assessment": "unverified",
+          "reason": "The date appears in one account. No appointment record is attached.",
+          "checks": {}
+        },
+        {
+          "text": "The GSA had recorded 2,100 deferred resignations and another 1,000 layoffs by May 2025.",
+          "origin": "report",
+          "reports": {
+            "WIRED": {"stance": "supports", "note": ""}
+          },
+          "assessment": "unverified",
+          "reason": "The figures are reported by WIRED. An agency headcount would be needed to confirm the breakdown.",
+          "checks": {}
+        }
+      ],
+      "source_ids": ["c6eb4e8950aaa8a58a73b27024def58e"]
+    },
+    "cdf0070b4d46108f1588c1173f701863": {
+      "title": "Anthropic's Claude Code Leak Exposes Source Code, Raises Security Concerns",
+      "claims": [
+        {
+          "text": "Claude Code source files were inadvertently made public.",
+          "origin": "report",
+          "reports": {
+            "Ars Technica": {"stance": "supports", "note": "Covers the subsequent takedowns."},
+            "Engadget": {"stance": "supports", "note": "Reports on features described in the leaked code."},
+            "VentureBeat": {"stance": "supports", "note": "Discusses the release and its implications."}
+          },
+          "assessment": "unverified",
+          "reason": "All three outlets describe the exposure. The reports alone cannot establish its precise scope or whether customer data was affected.",
+          "checks": {}
+        },
+        {
+          "text": "A future Claude Code version might include a proactive mode.",
+          "origin": "report",
+          "reports": {
+            "Engadget": {"stance": "supports", "note": "Describes indications in the code."}
+          },
+          "assessment": "unverified",
+          "reason": "Signs of development give no guarantee of a public release.",
+          "checks": {}
+        }
+      ],
+      "source_ids": ["087c28b4855936049c866cfb8ecb28bf", "b5064ead66d31a57e8892580eb702e5d", "c404634d7a258e5ab06f27c0198c8458"]
+    },
+    "e71df1b0090c98af1b4115d692033504": {
+      "title": "Oracle Announces Significant Job Cuts Amid AI Expansion",
+      "claims": [
+        {
+          "text": "Oracle’s job cuts affected thousands of workers.",
+          "origin": "report",
+          "reports": {
+            "BBC": {"stance": "supports", "note": "Uses a broad estimate in the archived excerpt."}
+          },
+          "assessment": "unverified",
+          "reason": "The saved material gives no precise headcount. A company filing or a documented total would be needed to confirm the figure.",
+          "checks": {}
+        }
+      ],
+      "revision": {
+        "title": "BBC reports job cuts at Oracle",
+        "summary": "Thousands of workers may have been affected, according to the BBC.",
+        "body": "The report describes significant cuts at Oracle. The available excerpt does not establish the final number of departures or how many positions were affected by automation.",
+        "note": "The earlier summary gave a figure of 10,000 without adequate support in the saved material."
+      },
+      "source_ids": ["6967009322fbb1385a3a648ca386a069", "6f0dea727b15a256047ab27328c5f31b"]
+    },
+    "b8fec7cda0a3ab936f1b7dfd5503c485": {
+      "title": "Chinese Tech Companies Expanding Through Hong Kong",
+      "claims": [
+        {
+          "text": "Mainland Chinese companies use Hong Kong to test products before expanding overseas.",
+          "origin": "report",
+          "reports": {
+            "BBC": {"stance": "supports", "note": "Describes testing and international expansion."}
+          },
+          "assessment": "unverified",
+          "reason": "Both feed entries point to the same BBC report. The archived excerpt does not quantify how common this practice is.",
+          "checks": {}
+        }
+      ],
+      "revision": {
+        "title": "Chinese technology firms use Hong Kong to reach markets overseas",
+        "summary": "The BBC describes how some mainland firms use Hong Kong for product tests.",
+        "body": "The report identifies Hong Kong as an intermediate step for companies seeking customers overseas. The available excerpt does not quantify changes in stock exchange listings.",
+        "note": "We removed a percentage increase that lacked a baseline and time period in the available material."
+      },
+      "source_ids": ["0b906c47cd6a2d6aa8268076a16b1f91", "b4336f4a2020ef44409e27a58f137e36"]
+    }
+  },
+  "articles": {
+    "3bc28cb2116e9a29dd2bd8f00e105ca6": {
+      "title": "Coffee at night may increase risky behavior, especially in women",
+      "claims": [
+        {
+          "text": "Coffee at night may increase risky behavior, especially in women.",
+          "origin": "headline",
+          "reports": {
+            "ScienceDaily": {"stance": "supports", "note": "The headline extends the finding to women."}
+          },
+          "assessment": "needs_context",
+          "reason": "The experiment tested fruit flies. It measured their ability to stop moving in response to a signal. It did not measure risk-taking in women.",
+          "checks": {"fly": "context"}
+        },
+        {
+          "text": "Female fruit flies showed a greater response to nighttime caffeine than males.",
+          "origin": "report",
+          "reports": {
+            "ScienceDaily": {"stance": "supports", "note": "The article describes a stronger effect in female flies."}
+          },
+          "assessment": "supported",
+          "reason": "The researchers found a larger impairment in motor inhibition in female flies under these test conditions.",
+          "checks": {"fly": "supports"}
+        }
+      ]
+    },
+    "d03ce63cf41f7b8bf9da41deb5330f2f": {
+      "title": "Eating more meat may lower Alzheimer’s risk for some people",
+      "claims": [
+        {
+          "text": "Eating more meat may lower Alzheimer’s risk for some people.",
+          "origin": "headline",
+          "reports": {
+            "ScienceDaily": {"stance": "supports", "note": "The headline suggests a potential protective effect."}
+          },
+          "assessment": "needs_context",
+          "reason": "The researchers observed diets without assigning them. An association with dementia in a genetic subgroup cannot establish that eating more meat prevents Alzheimer’s disease.",
+          "checks": {"diet": "context"}
+        },
+        {
+          "text": "In one genetic subgroup, higher meat intake was associated with slower cognitive decline.",
+          "origin": "report",
+          "reports": {
+            "ScienceDaily": {"stance": "supports", "note": ""}
+          },
+          "assessment": "supported",
+          "reason": "The Swedish cohort included 2,157 people. The result was specific to participants with APOE ε3/ε4 or ε4/ε4 genotypes.",
+          "checks": {"diet": "supports"}
+        }
+      ]
+    },
+    "ba7fdc0ddc5b8272f1aecd1331ef83a9": {
+      "title": "Deafness reversed: One injection restores hearing in just weeks",
+      "claims": [
+        {
+          "text": "A single injection restored hearing within weeks.",
+          "origin": "headline",
+          "reports": {
+            "ScienceDaily": {"stance": "supports", "note": "Highlights early improvement after a single injection."}
+          },
+          "assessment": "needs_context",
+          "reason": "The study involved a specific inherited form of deafness. One of the ten participants received two injections, and the degree of improvement varied.",
+          "checks": {"hearing": "context"}
+        },
+        {
+          "text": "Hearing improved in all ten participants.",
+          "origin": "report",
+          "reports": {
+            "ScienceDaily": {"stance": "supports", "note": ""}
+          },
+          "assessment": "supported",
+          "reason": "Researchers measured better hearing thresholds in all ten participants. The small trial had no comparison group and followed people with OTOF-related hearing loss.",
+          "checks": {"hearing": "supports"}
+        }
+      ]
+    },
+    "85df54b944ffa974db0f67f0ee84c8fd": {
+      "title": "This 5-day diet helped Crohn’s patients feel better fast",
+      "claims": [
+        {
+          "text": "A five-day diet improved symptoms of Crohn’s disease.",
+          "origin": "headline",
+          "reports": {
+            "ScienceDaily": {"stance": "supports", "note": "Focuses on the length of one cycle."}
+          },
+          "assessment": "needs_context",
+          "reason": "The intervention lasted five days per month for three months. The main assessment came after the third cycle, so the trial cannot isolate the effect of five days alone.",
+          "checks": {"crohn": "context"}
+        },
+        {
+          "text": "More participants responded to the trial diet than to their usual diet.",
+          "origin": "report",
+          "reports": {
+            "ScienceDaily": {"stance": "supports", "note": ""}
+          },
+          "assessment": "supported",
+          "reason": "After three cycles, 69.2% of the intervention group and 43.8% of controls met the response criterion. Participants were adults with mild to moderate disease.",
+          "checks": {"crohn": "supports"}
+        }
+      ]
+    },
+    "c6083649092d12bb803ecec38f74882a": {
+      "title": "Binge drinking just once a month may triple your risk of liver scarring",
+      "claims": [
+        {
+          "text": "Monthly binge drinking may triple the risk of liver scarring.",
+          "origin": "headline",
+          "reports": {
+            "ScienceDaily": {"stance": "supports", "note": "Describes a tripling of risk."}
+          },
+          "assessment": "needs_context",
+          "reason": "The reported figure is an adjusted odds ratio for advanced fibrosis among people with a particular liver condition. It cannot predict an individual’s risk or prove a cause.",
+          "checks": {"liver": "context"}
+        },
+        {
+          "text": "Episodic heavy drinking was associated with more advanced scarring in people with MASLD.",
+          "origin": "report",
+          "reports": {
+            "ScienceDaily": {"stance": "supports", "note": ""}
+          },
+          "assessment": "supported",
+          "reason": "The US survey found 2.76 times the adjusted odds of advanced fibrosis among participants with metabolic dysfunction-associated steatotic liver disease who reported heavy drinking episodes.",
+          "checks": {"liver": "supports"}
+        }
+      ]
+    },
+    "9cf19b7b0a871354421c9e1f4a259d28": {
+      "title": "Most U.S. states are warming but not in the way you think",
+      "claims": [
+        {
+          "text": "Most states in the contiguous US showed warming in at least part of their temperature range.",
+          "origin": "report",
+          "reports": {
+            "ScienceDaily": {"stance": "supports", "note": ""}
+          },
+          "assessment": "supported",
+          "reason": "The study detected warming in 84% of states when it examined different parts of the temperature distribution. Using average temperatures alone, the proportion was 56%.",
+          "checks": {"temperature": "supports"}
+        }
+      ]
+    },
+    "7d9a17808d594e9a54b6952915690974": {
+      "title": "NASA launches Artemis II for first crewed Moon flyby in 50 years",
+      "claims": [
+        {
+          "text": "NASA launched a crew of four on Artemis II for a flight around the Moon.",
+          "origin": "report",
+          "reports": {
+            "ScienceDaily": {"stance": "supports", "note": ""}
+          },
+          "assessment": "supported",
+          "reason": "NASA lists four crew members, an April 1 launch and a lunar flyby during the ten-day mission.",
+          "checks": {"nasa": "supports"}
+        }
+      ]
+    },
+    "54e619f2f4513e9194e57f16620e5d0e": {
+      "title": "China now tops US in global approval ratings: Gallup",
+      "claims": [
+        {
+          "text": "In 2025, median approval of China’s leadership was higher than that of US leadership.",
+          "origin": "report",
+          "reports": {
+            "The Hill": {"stance": "supports", "note": ""}
+          },
+          "assessment": "supported",
+          "reason": "Gallup reports a median of 36% for China and 31% for the US. The comparison measures approval of national leadership across surveyed countries.",
+          "checks": {"poll": "supports"}
+        }
+      ]
+    }
+  }
+}

@@ -4,8 +4,8 @@ Pydantic response models for all SmartNews API endpoints.
 These models define the exact shapes returned to the frontend.
 They map directly to columns in the DuckDB serve.* tables.
 """
-from datetime import datetime
-from typing import Optional
+from datetime import date, datetime
+from typing import Literal, Optional
 from pydantic import BaseModel
 
 
@@ -14,6 +14,8 @@ from pydantic import BaseModel
 # ---------------------------------------------------------------------------
 
 class ArticleCard(BaseModel):
+    reviewed_claims: Optional[int] = None
+    is_digest: bool = False
     entry_id: str
     title: str
     source_name: str
@@ -32,7 +34,104 @@ class ArticleCard(BaseModel):
 # Article Detail — full enriched article object
 # ---------------------------------------------------------------------------
 
+class ClaimReport(BaseModel):
+    name: str
+    url: str
+    stance: Literal["supports", "disputes", "context"]
+    note: str
+    excerpt: Optional[str] = None
+    published_on: Optional[date] = None
+
+
+class ClaimEvidence(BaseModel):
+    title: str
+    url: str
+    kind: Literal["study", "survey", "official_record", "company_statement", "reporting"]
+    stance: Literal["supports", "disputes", "context"]
+
+
+class HeadlineCue(BaseModel):
+    word: str
+    label: str
+
+
+class CoverageReport(BaseModel):
+    name: str
+    url: str
+    headline: str
+    phrase: Optional[str] = None
+    role: Optional[str] = None
+    note: Optional[str] = None
+    agency: Optional[str] = None
+    attribution: Optional[str] = None
+    cues: list[HeadlineCue]
+    supplied_headline: bool = False
+
+
+class OriginLink(BaseModel):
+    title: str
+    url: str
+
+
+class SourceAnalysis(BaseModel):
+    alternative: Optional[str] = None
+    question: Optional[str] = None
+    story_id: Optional[str] = None
+    reviewed_on: Optional[date] = None
+    status: Literal["single", "shared", "relayed", "mixed", "limited", "unclear", "wire", "independent"]
+    publisher_count: int
+    feed_count: int
+    reports: list[CoverageReport]
+    focus: Optional[str] = None
+    origin: Optional[str] = None
+    explanation: Optional[str] = None
+    framing: Optional[str] = None
+    reference: Optional[OriginLink] = None
+    signals: list[str]
+    canonical_article: Optional[str] = None
+
+
+class CoveragePage(BaseModel):
+    page_type: Literal["story", "article"]
+    page_id: str
+    title: str
+    analysis: SourceAnalysis
+
+
+class ReviewedClaim(BaseModel):
+    origin_note: Optional[str] = None
+    text: str
+    origin: Literal["report", "headline", "previous_summary", "excerpt"]
+    coverage: Literal["agreement", "conflict", "single", "unattributed", "unassessed"]
+    assessment: Literal["supported", "contradicted", "needs_context", "unverified", "not_checked"]
+    reason: str
+    reports: list[ClaimReport]
+    evidence: list[ClaimEvidence]
+
+
+class Revision(BaseModel):
+    kind: Literal["correction", "update"]
+    note: str
+
+
+class ClaimReview(BaseModel):
+    analysis: Optional[SourceAnalysis] = None
+    reviewed_on: Optional[date] = None
+    revision: Optional[Revision] = None
+    source_story_ids: list[str] = []
+    claims: list[ReviewedClaim]
+
+
+class ReviewPage(BaseModel):
+    page_type: Literal["story", "article"]
+    page_id: str
+    title: str
+    review: ClaimReview
+
+
 class ArticleDetail(BaseModel):
+    claim_review: Optional[ClaimReview] = None
+    is_digest: bool = False
     entry_id: str
     title: str
     dehyped_title: Optional[str] = None
@@ -63,6 +162,8 @@ class ArticleDetail(BaseModel):
 # ---------------------------------------------------------------------------
 
 class CategoryFeedItem(BaseModel):
+    reviewed_claims: Optional[int] = None
+    is_digest: bool = False
     entry_id: str
     category: str
     published_at: Optional[datetime] = None
@@ -316,6 +417,8 @@ class NarrativesResponse(BaseModel):
 # ---------------------------------------------------------------------------
 
 class CompiledStory(BaseModel):
+    reviewed_claims: Optional[int] = None
+    reports_conflict: Optional[bool] = None
     story_id: str
     compiled_title: Optional[str] = None
     compiled_summary: Optional[str] = None
@@ -329,6 +432,7 @@ class CompiledStory(BaseModel):
 
 
 class CompiledStoryDetail(CompiledStory):
+    claim_review: Optional[ClaimReview] = None
     compiled_body: Optional[str] = None
     key_claims: Optional[str] = None          # JSON
     consensus_points: Optional[str] = None    # JSON
@@ -360,6 +464,7 @@ class StoryClaim(BaseModel):
 
 
 class StoryClaimsResponse(BaseModel):
+    claim_review: Optional[ClaimReview] = None
     story_id: str
     items: list[StoryClaim]
     total: int

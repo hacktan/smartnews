@@ -15,6 +15,11 @@ from pathlib import Path
 import duckdb
 from dotenv import load_dotenv
 
+if __package__:
+    from .publication import link_key, publisher_name
+else:
+    from publication import link_key, publisher_name
+
 load_dotenv()
 
 DB_PATH = os.getenv("DB_PATH", str(Path(__file__).parent.parent / "smartnews.duckdb"))
@@ -93,7 +98,7 @@ def main():
 
     rows = con.execute(f"""
         SELECT entry_id, title, feed_source, category, published_at,
-               embedding, entities, credibility_score, clean_summary
+               embedding, entities, credibility_score, clean_summary, link
         FROM gold.news_articles
         WHERE published_at >= current_date - INTERVAL '{WINDOW_DAYS} days'
           AND title IS NOT NULL
@@ -102,19 +107,30 @@ def main():
                 COALESCE(LENGTH(clean_summary), 0) >= 80
                 OR COALESCE(LENGTH(full_text), 0) >= 300
               )
-        ORDER BY published_at DESC
+        -- One publisher may include the same URL in several topic feeds.
+        QUALIFY ROW_NUMBER() OVER (
+            PARTITION BY COALESCE(NULLIF(TRIM(link), ''), entry_id)
+            ORDER BY has_full_text DESC NULLS LAST, published_at DESC, entry_id
+        ) = 1
+        ORDER BY published_at DESC, entry_id
     """).fetchall()
 
     print(f"Articles in {WINDOW_DAYS}-day window: {len(rows)}")
 
     if len(rows) < 2:
+        con.execute("DELETE FROM gold.story_matches")
         print("Not enough articles for story matching.")
         con.close()
         return
 
     article_data = []
+    seen_links = set()
     for row in rows:
-        entry_id, title, feed_source, category, published_at, embedding_json, entities_json, credibility_score, clean_summary = row
+        entry_id, title, feed_source, category, published_at, embedding_json, entities_json, credibility_score, clean_summary, link = row
+        key = link_key(link)
+        if not key or key in seen_links:
+            continue
+        seen_links.add(key)
 
         embedding = None
         if embedding_json:
@@ -134,13 +150,13 @@ def main():
             "entry_id":          entry_id,
             "title":             title,
             "title_words":       normalize_title(title),
-            "feed_source":       feed_source,
+            "feed_source":       publisher_name(link, feed_source),
             "category":          category,
             "published_at":      published_at,
             "embedding":         embedding,
             "entities":          entities,
             "summary":           clean_summary or "",
-            "credibility_score": credibility_score or 0.5,
+            "credibility_score": credibility_score,
         })
 
     print(f"Prepared {len(article_data)} articles for matching.")
@@ -246,7 +262,7 @@ def main():
         entry_ids = sorted([m["entry_id"] for m in members])
         story_id = hashlib.md5("|".join(entry_ids).encode()).hexdigest()
 
-        best_member = max(members, key=lambda m: m["credibility_score"])
+        best_member = max(members, key=lambda m: (m["credibility_score"] is not None, m["credibility_score"]))
 
         group_methods: set = set()
         group_scores = []
@@ -271,9 +287,10 @@ def main():
             datetime.now(timezone.utc),
         ))
 
+    # Replace the window atomically, including a valid empty result.
+    con.execute("BEGIN")
+    con.execute("DELETE FROM gold.story_matches")
     if new_stories:
-        # Full overwrite — story groups are recomputed from the current window
-        con.execute("DELETE FROM gold.story_matches")
         con.executemany("""
             INSERT INTO gold.story_matches
                 (story_id, entry_ids, source_count, sources, canonical_title,
@@ -284,6 +301,7 @@ def main():
         print(f"Story matches written: {len(new_stories)}")
     else:
         print("No cross-source story matches found.")
+    con.execute("COMMIT")
 
     total_stories = con.execute("SELECT COUNT(*) FROM gold.story_matches").fetchone()[0]
     multi_source = con.execute(

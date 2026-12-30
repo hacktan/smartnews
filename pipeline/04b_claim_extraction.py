@@ -26,6 +26,11 @@ import duckdb
 from dotenv import load_dotenv
 from openai import OpenAI
 
+if __package__:
+    from .publication import score
+else:
+    from publication import score
+
 load_dotenv()
 
 DB_PATH = os.getenv("DB_PATH", str(Path(__file__).parent.parent / "smartnews.duckdb"))
@@ -88,14 +93,6 @@ def parse_json_payload(raw_content: str) -> dict:
         return json.loads(match.group(0))
     except Exception:
         return {}
-
-
-def clamp_confidence(value: object) -> float:
-    try:
-        num = float(value)
-    except Exception:
-        return 0.5
-    return round(max(0.0, min(1.0, num)), 3)
 
 
 def normalize_claim(text: str) -> str:
@@ -232,7 +229,7 @@ def extract_claims(
                 "claim_text": claim_text[:280],
                 "claim_normalized": normalized,
                 "claim_type": claim_type,
-                "confidence": clamp_confidence(item.get("confidence")),
+                "confidence": score(item.get("confidence")),
             }
         )
         if len(cleaned) >= 12:

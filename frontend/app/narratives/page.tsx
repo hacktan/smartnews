@@ -28,7 +28,7 @@ function HypeTrendBadge({ trend }: { trend: number | null }) {
 }
 
 function ScoreDot({ value, color }: { value: number | null; color: string }) {
-  if (value === null) return null;
+  if (value === null) return <span aria-label="Unscored">—</span>;
   const pct = Math.round(value * 100);
   return (
     <span className={`text-xs font-semibold ${color}`}>{pct}%</span>
@@ -115,9 +115,8 @@ export default async function NarrativesPage() {
   // Split into escalating vs cooling vs stable for visual grouping
   const escalating = arcs.filter((a) => (a.hype_trend ?? 0) > 0.05);
   const cooling = arcs.filter((a) => (a.hype_trend ?? 0) < -0.05);
-  const stable = arcs.filter(
-    (a) => (a.hype_trend ?? 0) >= -0.05 && (a.hype_trend ?? 0) <= 0.05
-  );
+  const stable = arcs.filter((a) => a.hype_trend != null && Math.abs(a.hype_trend) <= 0.05);
+  const unknown = arcs.filter((a) => a.hype_trend == null);
 
   return (
     <div className="mx-auto max-w-4xl">
@@ -176,6 +175,17 @@ export default async function NarrativesPage() {
             </section>
           )}
 
+          {unknown.length > 0 && (
+            <section>
+              <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-gray-500">
+                Trend unavailable
+              </h2>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {unknown.map((arc) => <ArcCard key={arc.arc_id} arc={arc} />)}
+              </div>
+            </section>
+          )}
+
           {/* Cooling */}
           {cooling.length > 0 && (
             <section>
@@ -192,7 +202,7 @@ export default async function NarrativesPage() {
       )}
 
       <p className="mt-10 text-xs text-gray-400 text-center">
-        Arcs group articles by AI-extracted subtopic · Updated every pipeline run · Scores are signals, not verdicts
+        Scores are estimates. A trend requires ratings at both ends of the timeline.
       </p>
     </div>
   );

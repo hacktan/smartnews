@@ -17,6 +17,8 @@ import type {
   CompiledStoriesResponse,
   CompiledStoryDetail,
   StoryClaimsResponse,
+  ReviewPage,
+  CoveragePage,
 } from "./types";
 
 const BASE = (
@@ -33,7 +35,7 @@ export class NotFoundError extends Error {
 
 async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${BASE}${path}`, {
-    next: { revalidate: 180 }, // 3-min ISR — matches API cache TTL
+    ...(init?.cache === "no-store" ? {} : { next: { revalidate: 180 } }),
     ...init,
   });
   if (!res.ok) {
@@ -48,9 +50,9 @@ export const api = {
 
   categories: () => apiFetch<CategoriesResponse>("/api/categories"),
 
-  categoryFeed: (slug: string, page = 1, pageSize = 20) =>
+  categoryFeed: (slug: string, page = 1) =>
     apiFetch<CategoryFeedResponse>(
-      `/api/category/${slug}?page=${page}&page_size=${pageSize}`
+      `/api/category/${encodeURIComponent(slug)}?page=${page}`
     ),
 
   article: (id: string) =>
@@ -71,10 +73,10 @@ export const api = {
     if (opts?.category) params.set("category", opts.category);
     if (opts?.source) params.set("source", opts.source);
     if (opts?.days) params.set("days", String(opts.days));
-    if (opts?.min_credibility)
+    if (opts?.min_credibility != null)
       params.set("min_credibility", String(opts.min_credibility));
-    if (opts?.max_hype) params.set("max_hype", String(opts.max_hype));
-    if (opts?.min_importance)
+    if (opts?.max_hype != null) params.set("max_hype", String(opts.max_hype));
+    if (opts?.min_importance != null)
       params.set("min_importance", String(opts.min_importance));
     return apiFetch<SearchResponse>(`/api/search?${params}`, {
       cache: "no-store",
@@ -120,6 +122,10 @@ export const api = {
 
   compiledStory: (storyId: string) =>
     apiFetch<CompiledStoryDetail>(`/api/story/${storyId}`),
+
+  coverage: () => apiFetch<CoveragePage[]>("/api/coverage"),
+
+  reviews: () => apiFetch<ReviewPage[]>("/api/reviews"),
 
   storyClaims: (storyId: string) =>
     apiFetch<StoryClaimsResponse>(`/api/story/${storyId}/claims`, {

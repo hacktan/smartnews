@@ -80,7 +80,13 @@ def check_home():
         return
 
     top = data.get("top_stories") or []
-    if len(top) < 5:
+    reviewed = [row for row in top if row.get("is_digest")]
+    if reviewed:
+        status, briefing = fetch("/api/briefing/daily")
+        expected = set((briefing.get("top_entry_ids") or "").split(","))
+        if status != 200 or len(reviewed) != len(top) or {a["entry_id"] for a in top} != expected:
+            fail("/api/home lead digests differ from the latest reviewed edition")
+    if len(top) < (3 if reviewed else 5):
         fail(f"/api/home top_stories too low: {len(top)}")
 
     ids = [x.get("entry_id") for x in top if x.get("entry_id")]
@@ -137,9 +143,11 @@ def check_sources():
     if len(sources) < 3:
         warn(f"/api/sources/leaderboard low source count: {len(sources)}")
 
-    unenriched = [s for s in sources if s.get("avg_credibility") == 0.5]
-    if unenriched:
-        fail(f"/api/sources/leaderboard has {len(unenriched)} unenriched default rows")
+    for row in sources:
+        score = row.get("avg_credibility")
+        if (row.get("source_name", "").startswith("SmartNews") or row.get("article_count", 0) < 2
+                or score is None or not 0 <= score <= 1):
+            fail(f"Invalid publisher statistics for {row.get('source_name')}")
 
 
 def check_stories():

@@ -4,7 +4,8 @@ services:
     runtime: python
     plan: free
     buildCommand: pip install uv && uv sync --project api
-    startCommand: uv run --project api uvicorn api.main:app --host 0.0.0.0 --port $PORT
+    # db-latest is public. Do not send a stale workspace token to GitHub.
+    startCommand: env -u GITHUB_TOKEN GITHUB_DB_ASSET_NAME=smartnews-20261229-r6.duckdb uv run --project api uvicorn api.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
       - key: DB_PATH
@@ -15,9 +16,5 @@ services:
         value: hacktan/smartnews
       - key: GITHUB_RELEASE_TAG
         value: db-latest
-      - key: GITHUB_DB_ASSET_NAME
-        value: smartnews.duckdb
-      - key: GITHUB_TOKEN
-        sync: false
       - key: CORS_ORIGINS
         value: "*"

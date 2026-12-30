@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Multi-Source Stories — SmartNews" };
+export const metadata: Metadata = { title: "Stories" };
 
 function formatDate(iso: string | null) {
   if (!iso) return "";
@@ -28,6 +28,7 @@ function parseJsonList(raw: string | null): string[] {
 
 function StoryCard({ story }: { story: CompiledStory }) {
   const sources = parseJsonList(story.sources_used);
+  const publisherCount = story.source_count ?? sources.length;
 
   return (
     <Link
@@ -40,7 +41,7 @@ function StoryCard({ story }: { story: CompiledStory }) {
           {story.compiled_title || "Untitled Story"}
         </h2>
         <span className="shrink-0 inline-flex items-center rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-semibold text-blue-700">
-          {story.source_count ?? sources.length} sources
+          {publisherCount} {publisherCount === 1 ? "publisher" : "publishers"}
         </span>
       </div>
 
@@ -54,6 +55,16 @@ function StoryCard({ story }: { story: CompiledStory }) {
       {/* Sources */}
       {sources.length > 0 && (
         <div className="flex flex-wrap gap-1.5 mb-3">
+          {story.reviewed_claims ? (
+            <span className="rounded-full bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-800">
+              {story.reviewed_claims} {story.reviewed_claims === 1 ? "claim" : "claims"} reviewed
+            </span>
+          ) : null}
+          {story.reports_conflict && (
+            <span className="rounded-full bg-orange-50 px-2 py-0.5 text-xs font-medium text-orange-800">
+              Reports conflict
+            </span>
+          )}
           {sources.slice(0, 5).map((src) => (
             <span
               key={src}
@@ -88,10 +99,10 @@ export default async function StoriesPage() {
   } catch {
     return (
       <div className="mx-auto max-w-3xl py-24 text-center">
-        <h1 className="text-2xl font-bold text-gray-900 mb-3">Multi-Source Stories</h1>
-        <p className="text-gray-500 mb-2">No compiled stories available yet.</p>
+        <h1 className="text-2xl font-bold text-gray-900 mb-3">Stories</h1>
+        <p className="text-gray-500 mb-2">Unable to load stories.</p>
         <p className="text-xs text-gray-400">
-          Stories are compiled when multiple sources cover the same event. Run the pipeline to generate compilations.
+          Please try again in a moment.
         </p>
         <Link href="/" className="mt-6 inline-block text-sm text-blue-600 hover:underline">
           ← Back to Home
@@ -108,22 +119,24 @@ export default async function StoriesPage() {
       <nav className="mb-6 flex items-center gap-2 text-sm text-gray-400">
         <Link href="/" className="hover:text-blue-600 transition-colors">Home</Link>
         <span>/</span>
-        <span className="text-gray-600">Multi-Source Stories</span>
+        <span className="text-gray-600">Stories</span>
       </nav>
 
       {/* Header */}
       <header className="mb-8">
         <div className="mb-2 flex items-center gap-2">
           <span className="rounded-full bg-blue-100 px-3 py-0.5 text-xs font-semibold uppercase tracking-wide text-blue-700">
-            AI Synthesis
+            AI-assisted
           </span>
           <span className="text-xs text-gray-400">{stories.length} compiled stories</span>
         </div>
         <h1 className="text-3xl font-extrabold tracking-tight text-gray-900">
-          Multi-Source Stories
+          Stories
         </h1>
         <p className="mt-1 text-sm text-gray-500">
-          When multiple outlets cover the same story, our AI reads every version and compiles the most complete, accurate account — attributing unique details to each source.
+          Open a story to compare the reporting, see who supports each claim and read the original sources.{" "}
+          <Link className="font-medium text-blue-700 hover:underline" href="/reviews">Browse claim reviews →</Link>{" · "}
+          <Link className="font-medium text-indigo-800 hover:underline" href="/coverage">Compare sources →</Link>
         </p>
       </header>
 
@@ -131,7 +144,7 @@ export default async function StoriesPage() {
         <div className="rounded-xl border border-dashed border-gray-200 py-16 text-center text-gray-400">
           <p className="font-medium mb-1">No compiled stories yet</p>
           <p className="text-xs">
-            Compilations appear after multiple sources cover the same event within 48 hours.
+            Check back for the next edition.
           </p>
         </div>
       ) : (
@@ -143,7 +156,7 @@ export default async function StoriesPage() {
       )}
 
       <p className="mt-10 text-xs text-gray-400 text-center">
-        AI-compiled from multiple verified sources · Claims are attributed, not invented · Updated every pipeline run
+        Publisher counts combine sections of the same outlet. Different publishers may rely on the same reporting.
       </p>
     </div>
   );

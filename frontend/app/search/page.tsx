@@ -32,6 +32,20 @@ const DAY_OPTIONS = [
 export default async function SearchPage({ searchParams }: Props) {
   const { q, category, source, days, min_credibility, max_hype, min_importance } = await searchParams;
 
+  const { categories } = await api.categories().catch(() => ({ categories: [] }));
+  const filters = { min_credibility, max_hype, min_importance };
+  const filterLink = (scores: Record<string, string>, keepSource = true) => {
+    const params = new URLSearchParams({ q: q ?? "" });
+    if (category) params.set("category", category);
+    if (source && keepSource) params.set("source", source);
+    if (days) params.set("days", days);
+    for (const [key, value] of Object.entries(scores)) params.set(key, value);
+    return `/search?${params}`;
+  };
+  const activeScores = Object.fromEntries(
+    Object.entries(filters).filter((entry): entry is [string, string] => !!entry[1])
+  );
+
   let results = null;
   let error = "";
   if (q) {
@@ -60,7 +74,23 @@ export default async function SearchPage({ searchParams }: Props) {
         <form method="GET" action="/search" className="mt-4 flex flex-wrap items-center gap-3">
           <input type="hidden" name="q" value={q ?? ""} />
 
+          {source && <input type="hidden" name="source" value={source} />}
+          {Object.entries(activeScores).map(([name, value]) => (
+            <input key={name} type="hidden" name={name} value={value} />
+          ))}
           <select
+            aria-label="Category"
+            name="category"
+            defaultValue={category ?? ""}
+            className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700"
+          >
+            <option value="">All categories</option>
+            {categories.map((item) => (
+              <option key={item.slug} value={item.slug}>{item.label}</option>
+            ))}
+          </select>
+          <select
+            aria-label="Publication date"
             name="days"
             defaultValue={days ?? ""}
             className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700"
@@ -75,7 +105,7 @@ export default async function SearchPage({ searchParams }: Props) {
           {source && (
             <span className="flex items-center gap-1 rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-600">
               Source: {source}
-              <a href={`/search?q=${encodeURIComponent(q ?? "")}`} className="ml-1 hover:text-red-500">×</a>
+              <a href={filterLink(activeScores, false)} className="ml-1 hover:text-red-500">×</a>
             </span>
           )}
 
@@ -91,19 +121,24 @@ export default async function SearchPage({ searchParams }: Props) {
 
         {q && (
           <div className="mt-4 flex flex-wrap items-center gap-2">
-            <span className="text-sm font-medium text-gray-500 mr-2">Smart Filters:</span>
-            <a href={`/search?q=${encodeURIComponent(q)}&min_credibility=0.7&max_hype=0.3`} className="rounded-full bg-blue-100 px-3 py-1 text-xs font-medium text-blue-800 hover:bg-blue-200 transition">
-              Verified Signal
+            <span className="text-sm font-medium text-gray-500 mr-2">Score filters</span>
+            <a href={filterLink({ min_credibility: "0.7", max_hype: "0.3" })} className="rounded-full bg-blue-100 px-3 py-1 text-xs font-medium text-blue-800 hover:bg-blue-200 transition">
+              High credibility, low hype
             </a>
-            <a href={`/search?q=${encodeURIComponent(q)}&min_importance=0.7`} className="rounded-full bg-purple-100 px-3 py-1 text-xs font-medium text-purple-800 hover:bg-purple-200 transition">
-              Breaking & Bold
+            <a href={filterLink({ min_importance: "0.7" })} className="rounded-full bg-purple-100 px-3 py-1 text-xs font-medium text-purple-800 hover:bg-purple-200 transition">
+              High impact
             </a>
-            <a href={`/search?q=${encodeURIComponent(q)}&min_credibility=0.7&min_importance=0.5`} className="rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-800 hover:bg-green-200 transition">
-              Deep Analysis
+            <a href={filterLink({ min_credibility: "0.7", min_importance: "0.5" })} className="rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-800 hover:bg-green-200 transition">
+              High credibility and impact
             </a>
-            <a href={`/search?q=${encodeURIComponent(q)}&max_hype=0.25`} className="rounded-full bg-yellow-100 px-3 py-1 text-xs font-medium text-yellow-800 hover:bg-yellow-200 transition">
-              Low Hype
+            <a href={filterLink({ max_hype: "0.25" })} className="rounded-full bg-yellow-100 px-3 py-1 text-xs font-medium text-yellow-800 hover:bg-yellow-200 transition">
+              Low hype
             </a>
+            {Object.keys(activeScores).length > 0 && (
+              <a href={filterLink({})} className="text-xs font-medium text-blue-600 hover:underline">
+                Clear score filters
+              </a>
+            )}
           </div>
         )}
       </div>

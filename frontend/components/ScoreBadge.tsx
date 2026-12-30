@@ -12,10 +12,10 @@ export function ScorePill({ label, score, type = "default", softLabel, className
   if (score == null) return null;
   const color = type === "hype" ? hypeColor(score) : scoreColor(score);
   return (
-    <span className={cn("inline-flex items-baseline gap-1", className)}>
+    <span title={softLabel} className={cn("inline-flex items-baseline gap-1", className)}>
       <span className="text-[10px] font-medium text-gray-400 tracking-wide uppercase">{label}</span>
       <span className={cn("text-[11px] font-semibold", color)}>
-        {softLabel ?? `${scoreBar(score)}%`}
+        {`${scoreBar(score)}/100`}
       </span>
     </span>
   );

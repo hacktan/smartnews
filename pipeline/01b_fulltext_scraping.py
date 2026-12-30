@@ -73,12 +73,22 @@ def main():
 
     pipeline_run_id = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
 
+    # A targeted follow-up after matching avoids scraping the entire backlog.
+    match_filter = ""
+    if os.getenv("SCRAPE_MATCHED_ONLY") == "1":
+        match_filter = """
+            AND b.entry_id IN (
+                SELECT unnest(entry_ids::VARCHAR[]) FROM gold.story_matches
+            )
+        """
     pending = con.execute(f"""
         SELECT b.entry_id, b.link, b.feed_source
         FROM bronze.rss_raw b
         LEFT JOIN bronze.article_fulltext f
             ON b.entry_id = f.entry_id AND f.extraction_ok = TRUE
         WHERE f.entry_id IS NULL
+        {match_filter}
+        ORDER BY b.published_at DESC, b.entry_id
         LIMIT {SCRAPE_BATCH_LIMIT}
     """).fetchall()
 

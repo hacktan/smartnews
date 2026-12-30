@@ -9,6 +9,7 @@ from fastapi import APIRouter, HTTPException
 from cachetools import TTLCache
 
 from ..db import query
+from .claims import load_review
 from ..config import settings
 from ..models import ArticleDetail, ArticleCard
 
@@ -26,12 +27,12 @@ def get_article(entry_id: str):
     rows = query(
         """
         SELECT
-            entry_id, title, dehyped_title, source_name, published_at, category, link,
+            is_digest, entry_id, title, dehyped_title, source_name, published_at, category, link,
             clean_summary, full_text, has_full_text, ai_summary, why_it_matters, hype_score, credibility_score,
             importance_score, freshness_score, entities, subtopic, language,
             word_count, read_time_min AS estimated_read_time_min,
             related_entry_ids, image_url
-        FROM serve.article_detail
+        FROM reader_article_detail
         WHERE entry_id = ?
         LIMIT 1
         """,
@@ -50,10 +51,10 @@ def get_article(entry_id: str):
         placeholders = ",".join("?" * len(related_ids))
         related_rows = query(
             f"""
-            SELECT entry_id, title, source_name, published_at, category,
+            SELECT is_digest, reviewed_claims, entry_id, title, source_name, published_at, category,
                    summary_snippet, hype_score, credibility_score, importance_score,
                    link, CAST(publish_date AS STRING) AS publish_date, image_url
-            FROM serve.article_cards
+            FROM reader_article_cards
             WHERE entry_id IN ({placeholders})
             LIMIT 5
             """,
@@ -61,6 +62,6 @@ def get_article(entry_id: str):
         )
         related_articles = [ArticleCard(**r) for r in related_rows]
 
-    result = ArticleDetail(**row, related_articles=related_articles)
+    result = ArticleDetail(**row, related_articles=related_articles, claim_review=load_review("article", entry_id))
     _article_cache[entry_id] = result
     return result

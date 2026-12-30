@@ -2,7 +2,9 @@ import Link from "next/link";
 
 const FOOTER_LINKS = [
   { href: "/briefing", label: "Daily Briefing" },
-  { href: "/stories", label: "Multi-Source" },
+  { href: "/stories", label: "Stories" },
+  { href: "/reviews", label: "Claim reviews" },
+  { href: "/coverage", label: "Sources & framing" },
   { href: "/narratives", label: "Narratives" },
   { href: "/sources", label: "Sources" },
   { href: "/search", label: "Search" },
@@ -19,8 +21,8 @@ export default function Footer() {
               <span className="text-blue-600">Smart</span>
               <span className="text-gray-900">News</span>
             </span>
-            <p className="mt-0.5 text-xs text-gray-400">
-              AI-curated tech news · DuckDB pipeline + GPT-4o-mini
+            <p className="mt-0.5 text-xs text-gray-600">
+              Compare coverage across news sources
             </p>
           </div>
 
@@ -30,7 +32,7 @@ export default function Footer() {
               <Link
                 key={l.href}
                 href={l.href}
-                className="text-xs text-gray-400 hover:text-blue-600 transition-colors"
+                className="inline-flex min-h-8 items-center text-xs text-gray-600 hover:text-blue-700 transition-colors"
               >
                 {l.label}
               </Link>
@@ -38,7 +40,7 @@ export default function Footer() {
           </nav>
 
           {/* Meta */}
-          <div className="text-xs text-gray-400 text-center sm:text-right">
+          <div className="text-xs text-gray-600 text-center sm:text-right">
             <a
               href="https://github.com/hacktan/smartnews"
               target="_blank"
@@ -48,7 +50,7 @@ export default function Footer() {
               GitHub
             </a>
             <span className="mx-2">·</span>
-            <span>Scores are signals, not verdicts</span>
+            <span>Scores are estimates</span>
           </div>
         </div>
       </div>

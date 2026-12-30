@@ -1,7 +1,7 @@
 """
 GET /api/search?q=<term>&category=<slug>&source=<name>&days=<int>
 
-Keyword search against title + summary_snippet in serve.article_cards.
+Keyword search across titles, snippets and subtopics.
 Filters: category slug, source_name, published within last N days.
 Results ordered by importance_score DESC then published_at DESC.
 """
@@ -33,10 +33,10 @@ def search_articles(
 
     # Build WHERE clauses and params dynamically
     conditions = [
-        "(LOWER(title) LIKE ? OR LOWER(summary_snippet) LIKE ?)"
+        "(LOWER(title) LIKE ? OR LOWER(summary_snippet) LIKE ? OR LOWER(subtopic) = ?)"
     ]
     like_term = f"%{q.lower()}%"
-    params: list = [like_term, like_term]
+    params: list = [like_term, like_term, q.lower()]
 
     if category:
         label = _slug_to_label(category)
@@ -46,8 +46,10 @@ def search_articles(
         params.append(label)
 
     if source:
-        conditions.append("LOWER(source_name) LIKE ?")
-        params.append(f"%{source.lower()}%")
+        conditions.append("""(LOWER(source_name) LIKE ? OR entry_id IN (
+            SELECT entry_id FROM reader_sources WHERE LOWER(source_name) LIKE ?
+        ))""")
+        params.extend([f"%{source.lower()}%"] * 2)
 
     if days:
         cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%d %H:%M:%S")
@@ -69,19 +71,19 @@ def search_articles(
     where_clause = " AND ".join(conditions)
 
     count_rows = query(
-        f"SELECT COUNT(*) AS total FROM serve.article_cards WHERE {where_clause}",
+        f"SELECT COUNT(*) AS total FROM reader_article_cards WHERE {where_clause}",
         tuple(params),
     )
     total = count_rows[0]["total"] if count_rows else 0
 
     rows = query(
         f"""
-        SELECT entry_id, title, source_name, published_at, category,
+        SELECT is_digest, reviewed_claims, entry_id, title, source_name, published_at, category,
                summary_snippet, hype_score, credibility_score, importance_score,
                link, CAST(publish_date AS STRING) AS publish_date, image_url
-        FROM serve.article_cards
+        FROM reader_article_cards
         WHERE {where_clause}
-        ORDER BY importance_score DESC NULLS LAST, published_at DESC
+        ORDER BY importance_score DESC NULLS LAST, published_at DESC, entry_id
         LIMIT {max_results}
         """,
         tuple(params),

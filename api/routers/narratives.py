@@ -30,7 +30,9 @@ def list_narratives(limit: int = 20, category: str = ""):
     if cache_key in _list_cache:
         return _list_cache[cache_key]
 
-    cat_filter = f"AND category = '{category}'" if category else ""
+    cat_filter = "AND category = ?" if category else ""
+    cluster_filter = "AND top_categories = ?" if category else ""
+    params = (category,) if category else ()
 
     safe_limit = max(1, min(limit, 100))
 
@@ -52,10 +54,12 @@ def list_narratives(limit: int = 20, category: str = ""):
             avg_credibility,
             latest_title
         FROM serve.story_arcs
-        WHERE 1=1 {cat_filter}
+        -- Legacy projections also stored topic clusters as arcs. Their members
+        -- need not cover one event, so only show them as undated groups below.
+        WHERE NOT starts_with(arc_id, 'cluster-') {cat_filter}
         ORDER BY avg_importance DESC, article_count DESC
         LIMIT {safe_limit}
-        """
+        """, params
     )
 
     items = [NarrativeArc(**r) for r in rows]
@@ -74,10 +78,10 @@ def list_narratives(limit: int = 20, category: str = ""):
                 avg_hype,
                 avg_credibility
             FROM serve.story_clusters
-            WHERE article_count >= 2
+            WHERE article_count >= 2 {cluster_filter}
             ORDER BY avg_importance DESC, article_count DESC
             LIMIT {remaining * 2}
-            """
+            """, params
         )
 
         existing_ids = {arc.arc_id for arc in items}
@@ -98,9 +102,9 @@ def list_narratives(limit: int = 20, category: str = ""):
                     first_seen=None,
                     last_seen=None,
                     span_days=None,
-                    hype_start=r.get("avg_hype"),
-                    hype_end=r.get("avg_hype"),
-                    hype_trend=0.0,
+                    hype_start=None,
+                    hype_end=None,
+                    hype_trend=None,
                     avg_importance=r.get("avg_importance"),
                     avg_hype=r.get("avg_hype"),
                     avg_credibility=r.get("avg_credibility"),
@@ -187,9 +191,9 @@ def get_narrative(arc_id: str):
             span_days=None,
             entry_ids=[a.entry_id for a in articles],
             titles=[a.title for a in articles],
-            hype_start=cluster.get("avg_hype"),
-            hype_end=cluster.get("avg_hype"),
-            hype_trend=0.0,
+            hype_start=None,
+            hype_end=None,
+            hype_trend=None,
             avg_importance=cluster.get("avg_importance"),
             avg_hype=cluster.get("avg_hype"),
             avg_credibility=cluster.get("avg_credibility"),
@@ -200,7 +204,7 @@ def get_narrative(arc_id: str):
         return detail
 
     rows = query(
-        f"""
+        """
         SELECT
             arc_id,
             subtopic,
@@ -219,9 +223,9 @@ def get_narrative(arc_id: str):
             avg_credibility,
             latest_title
         FROM serve.story_arcs
-        WHERE arc_id = '{arc_id}'
+        WHERE arc_id = ?
         LIMIT 1
-        """
+        """, (arc_id,)
     )
 
     if not rows:
@@ -234,9 +238,8 @@ def get_narrative(arc_id: str):
     # Fetch full article cards for timeline, preserving published_at order
     articles: list[ArticleCard] = []
     if entry_ids:
-        ids_sql = ", ".join(f"'{eid}'" for eid in entry_ids)
         art_rows = query(
-            f"""
+            """
             SELECT
                 entry_id,
                 title,
@@ -251,9 +254,9 @@ def get_narrative(arc_id: str):
                 CAST(publish_date AS STRING) AS publish_date,
                 image_url
             FROM serve.article_cards
-            WHERE entry_id IN ({ids_sql})
-            ORDER BY published_at ASC
-            """
+            WHERE entry_id IN (SELECT unnest(?::VARCHAR[]))
+            ORDER BY published_at ASC, entry_id
+            """, (entry_ids,)
         )
         articles = [ArticleCard(**r) for r in art_rows]
 

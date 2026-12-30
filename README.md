@@ -8,7 +8,12 @@ Tagline: "News that checks its claims"
 
 ## Quick Links
 
-- [docs/AGENT_HANDOFF.md](docs/AGENT_HANDOFF.md) - Full project state and runbook
+- [docs/FRONT_PAGE.md](docs/FRONT_PAGE.md) - edition ranking, claim links, and publishing checks
+- [docs/CLAIM_REVIEWS.md](docs/CLAIM_REVIEWS.md) - evidence rules, coverage, corrections and tests
+- [docs/READER.md](docs/READER.md) - article layouts, headline context, artwork and mobile checks
+- [docs/SOURCE_ANALYSIS.md](docs/SOURCE_ANALYSIS.md) - source independence, headline framing and local performance testing
+- [docs/MAC_RECOVERY.md](docs/MAC_RECOVERY.md) - macOS startup, reviewed Astra editions and recovery checks
+- [docs/AGENT_HANDOFF.md](docs/AGENT_HANDOFF.md) - Historical April 2026 handoff
 - [docs/README.md](docs/README.md) - Documentation index (active vs archived)
 - [docs/VALIDATIONS.md](docs/VALIDATIONS.md) - Validation commands and acceptance checks
 - [docs/LEARNINGS.md](docs/LEARNINGS.md) - Operational learnings and gotchas
@@ -19,10 +24,10 @@ Tagline: "News that checks its claims"
 
 | Layer | Technology | Status |
 |-------|------------|--------|
-| Pipeline runner | GitHub Actions cron | Live |
-| Database | DuckDB (single file persisted via GitHub Releases) | Live |
-| AI enrichment | OpenAI gpt-4o-mini + text-embedding-3-small | Live |
-| API | FastAPI + Python 3.11 | Live |
+| Pipeline runner | GitHub Actions | Manual dispatch only |
+| Database | DuckDB (single file persisted via GitHub Releases) | April 4, 2026 snapshot at recovery |
+| AI enrichment | OpenAI bulk jobs and separate GPT-6.3 Astra story tool | Manual |
+| API | FastAPI + Python 3.11 or newer | Live |
 | Frontend | Next.js 16 (App Router), TypeScript, Tailwind | Live |
 | API hosting | Render.com | Live |
 | Frontend hosting | Vercel | Live |
@@ -63,7 +68,7 @@ uv run python pipeline/05_serving_projection.py
 uv run python pipeline/validate.py              # exits 1 on failure
 ```
 
-Automated via `.github/workflows/pipeline.yml` (every 6 hours).
+The manual workflow in `.github/workflows/pipeline.yml` can spend API credits and replace the public database. For an offline preview use the [recovery guide](docs/MAC_RECOVERY.md).
 
 ## Local Setup
 
@@ -78,14 +83,14 @@ uv sync
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| OPENAI_API_KEY | Yes | OpenAI API key |
+| OPENAI_API_KEY | AI requests only | Keep the key server-side. Viewing the existing archive requires no key. |
 | AI_LLM_PROVIDER | No | `openai` (default) or `local` (OpenAI-compatible endpoint) |
 | DB_PATH | No | DuckDB path (default: smartnews.duckdb) |
 | OPENAI_MODEL | No | Chat model (default: gpt-4o-mini) |
 | LOCAL_OPENAI_BASE_URL | Local mode | OpenAI-compatible base URL (default: `http://127.0.0.1:11434/v1`) |
 | LOCAL_OPENAI_API_KEY | Local mode | API key for local endpoint (default: `ollama`) |
 | ENRICHMENT_BATCH_LIMIT | No | Max articles per enrichment run (default: 50) |
-| GITHUB_TOKEN | API deploy optional | Recommended for private repos or rate-limit safety |
+| GITHUB_TOKEN | Unset on Render | The public database release is downloaded anonymously |
 | GITHUB_REPOSITORY | API deploy | Repo slug (default: hacktan/smartnews) |
 | GITHUB_RELEASE_TAG | API deploy | Release tag for DB lookup (default: db-latest) |
 | GITHUB_DB_ASSET_NAME | API deploy | DB asset filename (default: smartnews.duckdb) |
@@ -123,5 +128,5 @@ Manual equivalent:
 
 ```bash
 pip install uv && uv sync --project api
-uv run --project api uvicorn api.main:app --host 0.0.0.0 --port $PORT
+env -u GITHUB_TOKEN GITHUB_DB_ASSET_NAME=smartnews-20261229.duckdb uv run --project api uvicorn api.main:app --host 0.0.0.0 --port $PORT
 ```

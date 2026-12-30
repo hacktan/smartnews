@@ -195,10 +195,10 @@ def test_sources_leaderboard():
     if data:
         sources = data.get("sources") or []
         check("leaderboard non-empty", len(sources) > 0, f"count={len(sources)}", ms, warn_only=True)
-        # Quality: no source should have avg_credibility == 0.5 (unenriched default)
-        fake_scores = [s for s in sources if s.get("avg_credibility") == 0.5]
-        check("no unenriched sources in leaderboard", len(fake_scores) == 0,
-              f"unenriched={len(fake_scores)}", warn_only=True)
+        check("only external publishers with scored articles in leaderboard",
+              all(not s["source_name"].startswith("SmartNews") and s["article_count"] > 1
+                  and s.get("avg_credibility") is not None and 0 <= s["avg_credibility"] <= 1
+                  for s in sources))
 
 
 def test_clusters():

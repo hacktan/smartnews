@@ -1,0 +1,659 @@
+{
+  "reviewed_on": "2026-12-29",
+  "stories": {
+    "claude-desktop-test-20261229": {
+      "status": "mixed",
+      "focus": "What the test collected",
+      "origin": "Anthropic’s disclosure",
+      "explanation": "Both accounts rely on Anthropic for the dates and scope. Axios inspected the apps independently. That inspection shows what the code could do, but it cannot establish which data reached a server.",
+      "framing": "The company leads with its stated purpose and the removal. Axios leads with user reaction and the lack of disclosure. Readers still need a separate audit of data collection.",
+      "reference": "claude",
+      "reports": {
+        "e348331de84c7c6683270b0402273539": {
+          "publisher": "Anthropic",
+          "phrase": "fraud prevention test",
+          "role": "Company account",
+          "note": "Describes the feature by its intended purpose. The first word stresses the remedy.",
+          "headline": "Removing a fraud prevention test from Claude"
+        },
+        "cbbbcc75cc1d93fea77d1d7eda0fcd80": {
+          "publisher": "Axios",
+          "phrase": "erupt",
+          "role": "Code inspection",
+          "note": "Uses a strong verb for the backlash and describes the tool as secret. That framing emphasizes consent.",
+          "headline": "Claude users erupt over secret Anthropic tracking tool"
+        }
+      },
+      "agreements": {
+        "Anthropic says the test ran from December 15 to December 27 and excluded Team and Enterprise accounts.": "Both rely on Anthropic for participation details. Axios’s separate code inspection cannot establish which accounts were included."
+      },
+      "alternative": "Anthropic ends a Claude Desktop test that collected device information",
+      "question": "Can anyone outside Anthropic verify what was sent, retained and deleted?"
+    },
+    "house-ai-hearing-20261229": {
+      "status": "shared",
+      "focus": "Hearing date and witness list",
+      "origin": "House committee announcement",
+      "explanation": "Both publications attribute the schedule to Frank Pallone. The same announcement supplies the date and names, even though the outlets explore different policy issues.",
+      "framing": "One headline emphasizes the perceived risk. The other foregrounds prominent executives. Neither headline tells readers whether the hearing led to a decision.",
+      "reports": {
+        "fc29b1aeaf8ab01d00c9e394cfdb9821": {
+          "publisher": "The Associated Press",
+          "phrase": "security fears",
+          "role": "Cites the committee",
+          "note": "Pairs the hearing with an explicit security concern.",
+          "headline": "Leaders of top AI companies are set to testify before Congress in February as security fears grow"
+        },
+        "fc4705c04a0fc5b753d66455f9448301": {
+          "publisher": "The Guardian",
+          "phrase": "Musk, Zuckerberg, Altman, Amodei",
+          "role": "Cites the committee",
+          "note": "Names four individuals in the headline. The official list has five witnesses.",
+          "headline": "Musk, Zuckerberg, Altman, Amodei to face US congressional hearing on AI"
+        }
+      },
+      "reference": "house",
+      "agreements": {
+        "Pallone announced a House hearing on AI for February 9.": "The date comes from one committee announcement.",
+        "The planned witness list includes Altman, Amodei, Pichai, Musk and Zuckerberg.": "Both report the committee’s witness list."
+      },
+      "alternative": "House committee schedules February 9 AI hearing and lists five executives",
+      "question": "Which safeguards have lawmakers put into a bill, and which remain proposals?"
+    },
+    "singapore-megaspeed-20261228": {
+      "status": "shared",
+      "focus": "What the charges allege",
+      "origin": "Singapore Police Force statement",
+      "explanation": "The police release and AP’s description of the alleged transfer share a source. AP also gives a court date that the police notice omits.",
+      "framing": "The police title uses detailed legal wording. AP highlights the alleged nature of the transfer and the AI chips. A charge alone cannot establish that the transaction occurred.",
+      "reference": "spf",
+      "reports": {
+        "8c285da8506932d813b497354a88ff6e": {
+          "publisher": "Singapore Police Force",
+          "phrase": "Conspiring",
+          "role": "Official account",
+          "note": "Specifies the type of charge and the servers at issue.",
+          "headline": "Megaspeed International Pte Ltd Charged For Conspiring To Illegally Transfer Servers Containing Nvidia Chips, Which Were Benefits Of Criminal Conduct"
+        },
+        "ecebc15bce2a8ddb38c70fded362de8e": {
+          "publisher": "The Associated Press",
+          "phrase": "alleged",
+          "role": "Cites police",
+          "note": "Signals that the case remains an allegation. The product reference shifts attention to AI hardware.",
+          "headline": "Singapore charges Megaspeed over alleged illegal transfers of Nvidia AI chips"
+        }
+      },
+      "agreements": {
+        "The charges concern 576 servers containing Nvidia chips.": "Both rely on police for the number of servers.",
+        "Police allege a conspiracy with Aperia International to transfer the servers to Superphi.": "The allegation originates with the same police statement."
+      },
+      "alternative": "Singapore charges Megaspeed over an alleged agreement to transfer servers",
+      "question": "Which details come from the charges, and what has a court established so far?"
+    },
+    "569f1b849ec55df364e45a62d8c88c30": {
+      "status": "relayed",
+      "focus": "The reported Grok purchase requirement",
+      "origin": "The New York Times reporting",
+      "explanation": "Ars Technica explicitly credits The New York Times for the condition in its opening sentence. The saved accounts supply one reporting chain for this claim.",
+      "framing": "Both headlines present the requirement firmly. The reporting relies on accounts of private negotiations. We found no contract in the linked material.",
+      "reference": "bb3d322040e05f6a266347da47f6b8d2",
+      "reports": {
+        "c884e334b16794c2e849dfe8090c691f": {
+          "publisher": "Ars Technica",
+          "phrase": "insists",
+          "role": "Cites The New York Times",
+          "note": "Places Musk’s personal role first. The article credits the Times for the core assertion.",
+          "credit": "The New York Times reported today"
+        },
+        "bb3d322040e05f6a266347da47f6b8d2": {
+          "publisher": "The New York Times",
+          "phrase": "Must Subscribe",
+          "role": "Originating report",
+          "note": "Describes the condition from the perspective of banks seeking a role in the deal."
+        }
+      },
+      "agreements": {
+        "Banks seeking work on the SpaceX IPO were asked to buy Grok subscriptions.": "Ars Technica credits the Times. The condition traces to one report."
+      },
+      "alternative": "New York Times reports Grok purchases were a condition for banks seeking SpaceX IPO work",
+      "question": "Has a bank confirmed the condition on the record or published a contract?"
+    },
+    "fe6f61c3f1fb0e9f5274499ea5b2305c": {
+      "status": "shared",
+      "focus": "What Traoré said about democracy",
+      "origin": "Traoré’s broadcast remarks",
+      "explanation": "Both accounts report on the same remarks. Neither supplies an independent record of the interview here. Their saved summaries disagree about the year of the coup.",
+      "framing": "Both headlines attribute the view to the military leader. One names the country as the subject and the other specifies the people. The conflicting dates appear in the summaries.",
+      "reports": {
+        "b5c1db84eeffc418bda891c09022583e": {
+          "publisher": "BBC",
+          "phrase": "'forget'",
+          "role": "Reports the remarks",
+          "note": "Quotation marks draw attention to one word and the closing attribution identifies the speaker."
+        },
+        "a4771a5a7dfc1da17b6d4784a6a900cb": {
+          "publisher": "The Guardian",
+          "phrase": "People of Burkina Faso",
+          "role": "Reports the remarks",
+          "note": "Names the audience directly and describes the speaker as a military ruler."
+        }
+      },
+      "agreements": {
+        "Traoré told people in Burkina Faso to forget about democracy.": "Both reports describe the same broadcast."
+      },
+      "alternative": "Burkina Faso’s military leader argues against a return to democratic rule",
+      "question": "How do people living under military rule describe their own political preferences?"
+    },
+    "762aaa62975698c64cad6c9504311b61": {
+      "status": "shared",
+      "focus": "The court’s description of Alito’s illness",
+      "origin": "Supreme Court spokesperson",
+      "explanation": "PBS NewsHour carries Associated Press reporting. Both the AP story and The Hill attribute the account to the court. Two websites do not supply two medical assessments.",
+      "framing": "The longer headline includes treatment details. The shorter one emphasizes confirmation. Both attribute the news to the same institution.",
+      "reference": "ap",
+      "reports": {
+        "49b4a01e7c8be342372ea91930145f7d": {
+          "publisher": "PBS NewsHour",
+          "phrase": "treated for dehydration",
+          "role": "Carries an AP report",
+          "note": "Provides a specific explanation for the illness and credits the court."
+        },
+        "a6150c3287d70a9fc8e840b9329f31cb": {
+          "publisher": "The Hill",
+          "phrase": "confirms",
+          "role": "Cites the court",
+          "note": "Emphasizes institutional confirmation while leaving treatment out of the headline."
+        }
+      },
+      "agreements": {
+        "Justice Samuel Alito received medical attention after falling ill at a March event.": "Both accounts cite the court. PBS NewsHour carries Associated Press reporting."
+      },
+      "alternative": "Supreme Court says Justice Alito received treatment after a March event",
+      "question": "Does the account distinguish receiving care at a hospital from an overnight stay?"
+    },
+    "8b7d879a20921b69f3c2bfc19e4d8b87": {
+      "status": "shared",
+      "focus": "The number of planned pardons",
+      "origin": "Cuban government announcement",
+      "explanation": "Three headlines concern the same government decision. Their broad figures are consistent. The accounts alone cannot confirm how many people had left prison at the time.",
+      "framing": "The wording distinguishes an announcement, a pardon and a release underway. Two headlines mention US pressure. Timing alone cannot establish causation.",
+      "reference": "cuba",
+      "reports": {
+        "aae47ae24b88c739f95d018fff5170f8": {
+          "publisher": "BBC",
+          "phrase": "begins releasing",
+          "role": "Reports implementation",
+          "note": "Describes the start of releases and sets them against US pressure."
+        },
+        "7b147bb79d2ee8404c0f1e16fac846ef": {
+          "publisher": "The Hill",
+          "phrase": "says it will release",
+          "role": "Reports a plan",
+          "note": "Uses future tense and attributes the plan to Cuba."
+        },
+        "c14a89edf9dc0164575a54fdac97ca31": {
+          "publisher": "The New York Times",
+          "phrase": "Pardoning",
+          "role": "Reports the decision",
+          "note": "Highlights a legal act, leaving the timing of individual releases open."
+        }
+      },
+      "agreements": {
+        "Cuba announced pardons for more than 2,000 people.": "The number comes from one government announcement."
+      },
+      "alternative": "Cuba announces pardons for more than 2,000 people",
+      "question": "How many releases have families or independent observers confirmed?"
+    },
+    "dd37dcccf1c12600abea51b9d92a0353": {
+      "status": "shared",
+      "focus": "The federal suits against three states",
+      "origin": "CFTC filing announcement",
+      "explanation": "The two accounts cover the same set of lawsuits. The PBS NewsHour byline credits AP. The commission’s notice confirms the filings, while the legal merits remain a separate question.",
+      "framing": "The central wording is similar. One headline identifies the regulator and the other gives a broader institutional label. Similar language alone cannot establish reuse.",
+      "reference": "cftc",
+      "reports": {
+        "6b2036a4900aaf349e20bba80ffb3351": {
+          "publisher": "Engadget",
+          "phrase": "CFTC",
+          "role": "Reports on the suits",
+          "note": "Names the regulatory agency directly."
+        },
+        "4a087a6376f7f52c7bf3ecc515d41ab3": {
+          "publisher": "PBS NewsHour",
+          "phrase": "Federal government",
+          "role": "Carries an AP report",
+          "note": "Broadens the actor to the federal government. The apparent subject is wider even though the cases are the same."
+        }
+      },
+      "agreements": {
+        "The CFTC sued Arizona, Connecticut and Illinois over prediction markets.": "Both describe the same federal filings. PBS NewsHour carries an AP report."
+      },
+      "alternative": "US regulator challenges three states’ actions over prediction markets in court",
+      "question": "How do the states describe their authority, and has a court ruled on that question?"
+    },
+    "e9f24d9d1910b708f5acc598dcf2a9e9": {
+      "status": "shared",
+      "focus": "Coalition challenge to mail voting rules",
+      "origin": "The same lawsuit",
+      "explanation": "Both reports cover one legal challenge. The filing announcement identifies the participants. Neither outlet’s headline independently tests the legal argument.",
+      "framing": "Both foreground party affiliation. Only one gives a count in the headline. A rounded count and a more general description need not conflict.",
+      "reference": "california",
+      "reports": {
+        "9a6dfc9a17dc6717be17c2bf0e2a1b46": {
+          "publisher": "Al Jazeera",
+          "phrase": "Two dozen",
+          "role": "Reports on the filing",
+          "note": "Leads with the size of the coalition before identifying its partisan alignment."
+        },
+        "161feb1379144b732ca0b1e56c4eb44c": {
+          "publisher": "The Hill",
+          "phrase": "Democratic-led",
+          "role": "Reports on the filing",
+          "note": "Leads with the states’ political leadership and refers to the order directly."
+        }
+      },
+      "agreements": {
+        "A coalition challenged the president’s mail voting order in court.": "The two descriptions concern one filing."
+      },
+      "alternative": "State officials challenge presidential order on mail voting",
+      "question": "Which provisions are being challenged, and which voters would they affect?"
+    },
+    "f87103d269e92b997170de0198832719": {
+      "status": "shared",
+      "focus": "Identification of the shipwreck",
+      "origin": "Viking Ship Museum excavation",
+      "explanation": "The Guardian carries AP reporting. The two stories describe a single excavation, so the two accounts cannot establish a second identification of the wreck.",
+      "framing": "Both headlines emphasize the ship’s age and Nelson. The Guardian leads with the archaeologists, while the Times starts with the ship.",
+      "reference": "museum",
+      "reports": {
+        "59f9b37b2052c7ae2e689896361e091e": {
+          "publisher": "The Guardian",
+          "phrase": "Archaeologists discover",
+          "role": "Carries an AP report",
+          "note": "Names the people who identified the wreck."
+        },
+        "6ebee697dad8389987baf71629e8b693": {
+          "publisher": "The New York Times",
+          "phrase": "Danish Warship",
+          "role": "Reports on the discovery",
+          "note": "Puts the historical object and the British commander first."
+        }
+      },
+      "agreements": {
+        "Archaeologists found a Danish warship lost in the Battle of Copenhagen.": "Both accounts describe one museum excavation. The Guardian credits AP."
+      },
+      "alternative": "Museum archaeologists identify wreck of Danish warship lost in 1801",
+      "question": "Which features of the wreck support the identification?"
+    },
+    "19b0f40f86cd962b5538c55537885ce9": {
+      "status": "unclear",
+      "focus": "Loss of the US fighter jet",
+      "origin": "Reporting chain unresolved",
+      "explanation": "The saved headlines and excerpts describe the same incident but do not identify enough reporting steps to count independent confirmations. A later Air Force record is linked separately.",
+      "framing": "The Financial Times isolates the aircraft loss. PBS NewsHour places it against other strikes in the region. The wider context changes the scale of the story.",
+      "reference": "airforce",
+      "reports": {
+        "064c65a89e879e488d466c8e19dc28c6": {
+          "publisher": "Financial Times",
+          "phrase": "fighter jet shot down",
+          "role": "Incident report",
+          "note": "Keeps the headline focused on the aircraft and location."
+        },
+        "3f01d914b200c865244a30d8bed1a037": {
+          "publisher": "PBS NewsHour",
+          "phrase": "strikes on infrastructure",
+          "role": "Regional coverage",
+          "note": "Connects the incident to a larger pattern of attacks."
+        }
+      },
+      "agreements": {
+        "A US fighter jet was shot down over Iran.": "The excerpts do not identify two independent routes to this fact."
+      },
+      "alternative": "US Air Force reports both crew members rescued after F-15E loss over Iran",
+      "question": "Which facts became public only after the first reports of the loss?"
+    },
+    "a2d13179e30833f83556fe9c3fc4923c": {
+      "status": "unclear",
+      "focus": "The search for a US airman",
+      "origin": "Reporting chain unresolved",
+      "explanation": "Two reports followed the search. The excerpts do not identify whether the reporters relied on the same briefings. A later Air Force statement records the outcome.",
+      "framing": "Both headlines capture a developing story. One explicitly limits the account to what was known at the time. The review below records the later rescue.",
+      "reference": "airforce",
+      "reports": {
+        "f5ad2f8b309d184e65da50b5fdbfbe4b": {
+          "publisher": "BBC",
+          "phrase": "so far",
+          "role": "Developing account",
+          "note": "Makes the time limit of the report explicit."
+        },
+        "85b299545261ecd41243563508640847": {
+          "publisher": "Bloomberg",
+          "phrase": "Search for Missing",
+          "role": "Event summary",
+          "note": "Names the operation directly without indicating how much was then known."
+        }
+      },
+      "agreements": {
+        "One US airman was still missing when the early accounts appeared.": "The reports may draw on the same briefings. Their sourcing is unclear."
+      },
+      "alternative": "US Air Force reports both crew members rescued after search in Iran",
+      "question": "At what time was the search status last checked?"
+    },
+    "7e73abd65da344509db75e1a48bcbff1": {
+      "status": "limited",
+      "focus": "Whether Outlook was fixed",
+      "origin": "The Verge on the fix",
+      "explanation": "The Verge reports the resolution. The saved Ars Technica account covers the flight and does not mention Outlook. It adds context without confirming or disputing the fix.",
+      "framing": "The Verge frames a technical problem as a delay. Ars Technica gives a favorable assessment of the mission overall. These are different questions.",
+      "reference": "9ef569923125405dbf2de762cd3c4081",
+      "reports": {
+        "b774749390b747d246a1598afe0ee0f9": {
+          "publisher": "Ars Technica",
+          "phrase": "going swimmingly",
+          "role": "Mission overview",
+          "note": "An upbeat idiom concerns the flight overall, with a specific caveat in “seems”."
+        },
+        "9ef569923125405dbf2de762cd3c4081": {
+          "publisher": "The Verge",
+          "phrase": "eventually",
+          "role": "Reports the fix",
+          "note": "Signals a wait for a resolution while keeping one software incident in focus."
+        }
+      },
+      "alternative": "The Verge reports that NASA resolved an Outlook issue aboard Orion",
+      "question": "Did the software issue affect the crew’s ability to operate the spacecraft?"
+    },
+    "7e88abaa8ebffaf1031d58f612b9995c": {
+      "status": "shared",
+      "focus": "The arrest on the Amalfi Coast",
+      "origin": "Italian police account",
+      "explanation": "Both archived summaries attribute the arrest to police. The Guardian also credits unnamed agencies. Similar wording alone cannot identify a shared wire service.",
+      "framing": "Both headlines combine the criminal allegations with a vivid description of the property. They give little detail about the legal proceedings.",
+      "reference": "carabinieri",
+      "reports": {
+        "96c8446eb43e9685eab2b5db16c1c926": {
+          "publisher": "BBC",
+          "phrase": "luxury villa",
+          "role": "Cites police",
+          "note": "Draws attention to the setting and the contrast with a fugitive’s status."
+        },
+        "1ad3544a1fe81a960b46512bc682ff5e": {
+          "publisher": "The Guardian",
+          "phrase": "luxury villa",
+          "role": "Cites police",
+          "note": "Uses almost identical wording. The byline also credits agencies without naming them."
+        }
+      },
+      "agreements": {
+        "Italian police arrested Roberto Mazzarella on the Amalfi Coast.": "Both excerpts credit the police for the arrest."
+      },
+      "alternative": "Italian police report the arrest of Roberto Mazzarella on the Amalfi Coast",
+      "question": "What procedural stage has the case reached, and what has the defense said?"
+    },
+    "868eb610c56dcadd56ed17d0637e65bc": {
+      "status": "unclear",
+      "focus": "Coverage of Bondi’s federal tenure",
+      "origin": "Two retrospective accounts",
+      "explanation": "PBS NewsHour credits PolitiFact for its retrospective. The Hill selects five events. Their different editorial approaches cannot establish independent verification of every event.",
+      "framing": "One headline sets up a test of accuracy. The other invites readers to look back at selected moments. Neither claims to offer an exhaustive account.",
+      "reference": "justice",
+      "reports": {
+        "ddb2fe63ae4e0322885a080870d16e6a": {
+          "publisher": "PBS NewsHour",
+          "phrase": "Fact-checking",
+          "role": "Carries PolitiFact reporting",
+          "note": "Promises a check of specific statements and actions."
+        },
+        "648e4d95fa3d59e81c7e307c82d3f5eb": {
+          "publisher": "The Hill",
+          "phrase": "5 notable moments",
+          "role": "Chronological overview",
+          "note": "Signals an editorial selection of memorable events."
+        }
+      },
+      "agreements": {
+        "Bondi served as US attorney general under President Trump.": "The articles use different editorial approaches. Their sourcing for this biographical detail is unclear."
+      },
+      "alternative": "Two outlets look back at Bondi’s tenure as US attorney general",
+      "question": "Which events did each publication select, and which of her statements were actually tested?"
+    },
+    "cdf0070b4d46108f1588c1173f701863": {
+      "status": "mixed",
+      "focus": "How the leak became public",
+      "origin": "Several reports with cross-citations",
+      "explanation": "Engadget credits Ars Technica, The Verge and others for the initial disclosure. The three outlets pursue different follow-up questions. The archive cannot establish three separate discoveries.",
+      "framing": "The headlines invite three different readings of the same event, from a mistaken takedown to a possible product feature to a call for action. A suggested feature remains speculative.",
+      "reports": {
+        "c404634d7a258e5ab06f27c0198c8458": {
+          "publisher": "Ars Technica",
+          "phrase": "Anthropic says",
+          "role": "Company response",
+          "note": "Attributes the account of the takedowns to the company."
+        },
+        "b5064ead66d31a57e8892580eb702e5d": {
+          "publisher": "Engadget",
+          "phrase": "suggests",
+          "role": "Cites prior coverage",
+          "note": "Signals uncertainty about a possible feature.",
+          "credit": "As reported by Ars Technica, The Verge and others"
+        },
+        "087c28b4855936049c866cfb8ecb28bf": {
+          "publisher": "VentureBeat",
+          "phrase": "should take now",
+          "role": "Security commentary",
+          "note": "Uses urgent advice addressed to enterprise leaders."
+        }
+      },
+      "agreements": {
+        "Claude Code source files were inadvertently made public.": "Engadget credits other reporting, including Ars Technica. Three independent discoveries are not established."
+      },
+      "alternative": "Reports describe exposure of Claude Code files and subsequent takedowns",
+      "question": "What evidence separates observed effects from possible future product changes?"
+    },
+    "60e2bf4b03d926ca3502f43de3293b58": {
+      "status": "single",
+      "focus": "Photograph of Earth from Orion",
+      "origin": "One BBC article",
+      "explanation": "Two BBC feed entries point to the same article. NASA’s gallery provides separate evidence for the photo.",
+      "framing": "The headline pairs the crew’s progress with a striking image. It leaves the precise time and location of the photograph open.",
+      "reports": {
+        "10d5ae4873a885919836d89bc4cf2221": {
+          "publisher": "BBC",
+          "phrase": "'spectacular'",
+          "role": "Mission coverage",
+          "note": "The quoted adjective signals a judgment about the image."
+        }
+      },
+      "alternative": "Artemis II crew photographs Earth from Orion",
+      "question": "When was the image captured, and when did the outlet publish it?"
+    },
+    "6ab8b0b75dfde8ea59def923c15a6104": {
+      "status": "single",
+      "focus": "Launch of Artemis II",
+      "origin": "One BBC video",
+      "explanation": "Two BBC listings lead to one launch video. We show a saved headline and count that video once.",
+      "framing": "This is a viewing invitation. Some feed versions add a judgment about the historical importance of the launch.",
+      "reference": "nasa",
+      "reports": {
+        "7885322049b9a9b54901ffeb2f93be47": {
+          "publisher": "BBC",
+          "phrase": "Watch the moment",
+          "role": "Launch footage",
+          "note": "Invites the reader to see the event directly. The footage alone does not establish every mission detail."
+        }
+      },
+      "alternative": "NASA launches the four-person Artemis II crew from Florida",
+      "question": "Which flight objectives remained untested at liftoff?"
+    },
+    "9a260e06b2e0dbbea9df05138760786c": {
+      "status": "single",
+      "focus": "Planned GSA hiring",
+      "origin": "WIRED’s account of an email",
+      "explanation": "WIRED cites an internal email. The archive does not contain a second report on the plan or the original email. Two unrelated article matches were excluded.",
+      "framing": "The headline juxtaposes layoffs and hiring. A year between the events cannot establish whether the same jobs are being replaced.",
+      "reference": "c6eb4e8950aaa8a58a73b27024def58e",
+      "reports": {
+        "c6eb4e8950aaa8a58a73b27024def58e": {
+          "publisher": "WIRED",
+          "phrase": "A Year After DOGE Cuts",
+          "role": "Reports on an internal email",
+          "note": "The time comparison puts the earlier cuts first. The verb “plans” limits the claim to an intention."
+        }
+      },
+      "alternative": "WIRED reports GSA plans to fill about 400 positions",
+      "question": "How many of the proposed jobs match positions previously cut, and how many hires were completed?"
+    },
+    "b039b5aadbf67da095512edcc39165f2": {
+      "status": "single",
+      "focus": "The purpose of Artemis II",
+      "origin": "One BBC explainer",
+      "explanation": "Both listings link to the same BBC explainer. NASA’s mission page is an additional record used in the claim check.",
+      "framing": "A question about landing makes a reader’s likely expectation the starting point. The review separates the mission design from errors in an earlier SmartNews summary.",
+      "reference": "nasa",
+      "reports": {
+        "a315f0f6c3266563e42792e07ec83ce8": {
+          "publisher": "BBC",
+          "phrase": "Why isn't",
+          "role": "Video explainer",
+          "note": "Frames the flight through a question about an absent landing."
+        }
+      },
+      "alternative": "Artemis II tests Orion on a lunar flyby",
+      "question": "What systems did the crew test, and how did the route serve those tests?"
+    },
+    "b21d2bea0422bcc1daf523436b21c126": {
+      "status": "single",
+      "focus": "A French-owned vessel’s transit",
+      "origin": "One BBC report",
+      "explanation": "Two listings lead to a single BBC article. The linked report is the only publisher account here.",
+      "framing": "The headline reports a passage and identifies ownership. It makes no claim that this was the first transit of its kind.",
+      "reports": {
+        "a9afb70cc714735a24e007ba0f27e14a": {
+          "publisher": "BBC",
+          "phrase": "French-owned",
+          "role": "Shipping report",
+          "note": "Selects ownership as the identifying detail. The route and event are stated directly."
+        }
+      },
+      "alternative": "BBC reports a French-owned vessel crossed the Strait of Hormuz",
+      "question": "Do vessel records show whether the crossing was unusual for the period?"
+    },
+    "b8fec7cda0a3ab936f1b7dfd5503c485": {
+      "status": "single",
+      "focus": "Technology companies expanding via Hong Kong",
+      "origin": "One BBC report",
+      "explanation": "Both feed entries point to the same BBC report. They cannot establish how widespread the practice is.",
+      "framing": "The headline presents a trend as a race. The excerpt describes product tests and plans to reach overseas markets, without measuring speed.",
+      "reports": {
+        "0b906c47cd6a2d6aa8268076a16b1f91": {
+          "publisher": "BBC",
+          "phrase": "racing",
+          "role": "Business feature",
+          "note": "A competition metaphor suggests urgency."
+        }
+      },
+      "alternative": "BBC describes how mainland firms use Hong Kong to test products",
+      "question": "How many companies are involved, and how has that number changed?"
+    },
+    "e71df1b0090c98af1b4115d692033504": {
+      "status": "single",
+      "focus": "The scale of job losses at Oracle",
+      "origin": "One BBC article",
+      "explanation": "Two BBC feed entries link to one account. The archived summary describes an estimate without a precise total.",
+      "framing": "The headline asserts job losses firmly. The saved summary qualifies the scale, so readers should treat the number as an estimate.",
+      "reports": {
+        "6967009322fbb1385a3a648ca386a069": {
+          "publisher": "BBC",
+          "phrase": "deep cuts",
+          "role": "Layoff report",
+          "note": "The adjective emphasizes scale without supplying a share of the workforce."
+        }
+      },
+      "alternative": "BBC reports an estimated loss of thousands of jobs at Oracle",
+      "question": "Has Oracle disclosed a headcount, a timeframe or the share of workers affected?"
+    }
+  },
+  "articles": {
+    "3bc28cb2116e9a29dd2bd8f00e105ca6": {
+      "phrase": "especially in women",
+      "note": "The headline extends a result in fruit flies to women. The word “may” softens the claim but leaves this change of population unstated.",
+      "reference": "fly",
+      "alternative": "Nighttime caffeine affects motor inhibition in fruit flies",
+      "question": "Did the experiment measure human decision-making or behavior in flies?"
+    },
+    "d03ce63cf41f7b8bf9da41deb5330f2f": {
+      "phrase": "may lower",
+      "note": "The headline suggests a potential benefit. The observed association was confined to a genetic subgroup and cannot establish prevention.",
+      "reference": "diet",
+      "alternative": "Study links meat intake and cognition in a genetic subgroup of older adults",
+      "question": "Could differences in health or lifestyle help explain the association?"
+    },
+    "ba7fdc0ddc5b8272f1aecd1331ef83a9": {
+      "phrase": "Deafness reversed",
+      "note": "The opening implies a complete reversal. Participants with one specific form of hearing loss showed varying degrees of improvement.",
+      "reference": "hearing",
+      "alternative": "Hearing thresholds improved in ten participants with an inherited form of deafness",
+      "question": "How much did each person’s hearing improve, and how long did the improvement last?"
+    },
+    "85df54b944ffa974db0f67f0ee84c8fd": {
+      "phrase": "5-day",
+      "note": "One five-day cycle gets the emphasis. The trial assessed the main outcome after three monthly cycles.",
+      "reference": "crohn",
+      "alternative": "Trial reports symptom improvement after three monthly diet cycles in adults with Crohn’s disease",
+      "question": "How did outcomes compare with those of participants who continued their usual diet?"
+    },
+    "c6083649092d12bb803ecec38f74882a": {
+      "phrase": "triple your risk",
+      "note": "Personal wording turns a subgroup’s odds ratio into an apparent individual forecast.",
+      "reference": "liver",
+      "alternative": "Survey links heavy drinking episodes to greater odds of advanced fibrosis in people with MASLD",
+      "question": "What was the baseline frequency of scarring, and does an odds ratio describe an individual’s risk?"
+    },
+    "9cf19b7b0a871354421c9e1f4a259d28": {
+      "phrase": "not in the way you think",
+      "note": "The headline hints at a surprise. The paper compares average temperatures with changes in the distribution of temperatures.",
+      "reference": "temperature",
+      "alternative": "Study detects warming across more US states when it examines temperature ranges",
+      "question": "What changes when the analysis includes the coldest and hottest days?"
+    },
+    "7d9a17808d594e9a54b6952915690974": {
+      "phrase": "first crewed Moon flyby",
+      "note": "The milestone emphasizes elapsed time. The mission record also explains what the crew was testing.",
+      "reference": "nasa",
+      "alternative": "NASA launches four astronauts on a flight around the Moon",
+      "question": "What did this flight test before a future landing attempt?"
+    },
+    "54e619f2f4513e9194e57f16620e5d0e": {
+      "phrase": "tops US",
+      "note": "Rank comes first. The poll estimates median approval of national leadership, with neither median exceeding 50%.",
+      "reference": "poll",
+      "alternative": "Gallup finds median approval of 36% for China’s leadership and 31% for US leadership",
+      "question": "How do results vary across the countries behind the two medians?"
+    }
+  },
+  "pairs": {
+    "e4d4dc46cb8253e96f7ae6c9d94802d4": {
+      "status": "wire",
+      "focus": "University admissions data",
+      "origin": "Associated Press",
+      "explanation": "Both archived bylines credit the Associated Press. The two outlets give readers one identifiable reporting source. The excerpts cannot establish how much each outlet edited.",
+      "framing": "The Guardian leads with the White House and the data being collected. NPR names Trump and describes what colleges were asked to demonstrate. Those choices emphasize different parts of the same dispute.",
+      "reports": {
+        "e4d4dc46cb8253e96f7ae6c9d94802d4": {
+          "publisher": "The Guardian",
+          "phrase": "White House",
+          "role": "Agency coverage",
+          "note": "Uses an institutional label and specifies the data on applicants."
+        },
+        "d34880372549ee5f26949a36ce7ba41e": {
+          "publisher": "NPR News",
+          "phrase": "Trump effort",
+          "role": "Agency coverage",
+          "note": "Uses the president’s name and foregrounds the burden on colleges."
+        }
+      },
+      "alternative": "Judge halts part of a US effort to collect college admissions data",
+      "question": "Which universities are covered by the order, and how long does it apply?"
+    }
+  }
+}

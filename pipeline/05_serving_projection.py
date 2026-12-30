@@ -13,7 +13,8 @@
 #   serve.hype_snapshots    — daily score snapshots by topic
 #   serve.story_arcs        — narrative arcs grouped by subtopic
 #   serve.compiled_stories  — AI-compiled multi-source articles
-#   serve.story_claims      — per-story claim verification view
+#   serve.story_claims      — legacy source groups
+#   serve.claim_reviews     — claim review panels for articles and stories
 #
 # Strategy: full refresh on every run (serve tables are small and fast to rebuild).
 
@@ -21,14 +22,20 @@ import hashlib
 import json
 import math
 import os
-import re
 from collections import Counter
 from datetime import datetime, timezone
-from difflib import SequenceMatcher
 from pathlib import Path
 
 import duckdb
 from dotenv import load_dotenv
+from openai import OpenAI
+
+if __package__:
+    from .claim_reviews import project_reviews
+    from .publication import average, hype_change, project_sources, refresh_topics
+else:
+    from claim_reviews import project_reviews
+    from publication import average, hype_change, project_sources, refresh_topics
 
 load_dotenv()
 
@@ -336,10 +343,10 @@ def main():
                 ELSE ''
             END                                                          AS summary_snippet,
             link,
-            COALESCE(hype_score, 0.5)                                   AS hype_score,
-            COALESCE(credibility_score, 0.5)                            AS credibility_score,
-            COALESCE(importance_score, 0.5)                             AS importance_score,
-            COALESCE(freshness_score, 0.1)                              AS freshness_score,
+            hype_score,
+            credibility_score,
+            importance_score,
+            freshness_score,
             COALESCE(word_count, 0)                                     AS word_count,
             COALESCE(estimated_read_time_min, 1)                        AS read_time_min,
             COALESCE(language, 'en')                                    AS language,
@@ -421,9 +428,9 @@ def main():
     # ── 4. Build serve.story_clusters ─────────────────────────────────────────
     if cluster_map:
         entry_to_cat = {r[0]: (r[6] or "General Tech") for r in cards_data}
-        entry_to_imp = {r[0]: (r[12] or 0.5) for r in cards_data}
-        entry_to_cred = {r[0]: (r[11] or 0.5) for r in cards_data}
-        entry_to_hype = {r[0]: (r[10] or 0.5) for r in cards_data}
+        entry_to_imp = {r[0]: r[12] for r in cards_data}
+        entry_to_cred = {r[0]: r[11] for r in cards_data}
+        entry_to_hype = {r[0]: r[10] for r in cards_data}
 
         cluster_members: dict[int, list[str]] = {}
         for eid, cid in cluster_map.items():
@@ -434,9 +441,9 @@ def main():
             cats = [entry_to_cat[e] for e in members]
             top_cat = Counter(cats).most_common(1)[0][0]
             top_eids = ",".join(members[:3])
-            avg_imp = round(sum(entry_to_imp[e] for e in members) / len(members), 3)
-            avg_cred = round(sum(entry_to_cred[e] for e in members) / len(members), 3)
-            avg_hype = round(sum(entry_to_hype[e] for e in members) / len(members), 3)
+            avg_imp = average(entry_to_imp[e] for e in members)
+            avg_cred = average(entry_to_cred[e] for e in members)
+            avg_hype = average(entry_to_hype[e] for e in members)
             cluster_rows.append((
                 cid, f"Cluster {cid + 1} - {top_cat}", len(members),
                 top_eids, top_cat, avg_imp, avg_cred, avg_hype, updated_at,
@@ -510,10 +517,10 @@ def main():
                 ELSE ''
             END AS summary_snippet,
             link,
-            COALESCE(hype_score, 0.5),
-            COALESCE(credibility_score, 0.5),
-            COALESCE(importance_score, 0.5),
-            COALESCE(freshness_score, 0.1),
+            hype_score,
+            credibility_score,
+            importance_score,
+            freshness_score,
             COALESCE(subtopic, ''),
             COALESCE(language, 'en'),
             image_url,
@@ -524,63 +531,10 @@ def main():
     feeds_count = con.execute("SELECT COUNT(*) FROM serve.category_feeds").fetchone()[0]
     print(f"category_feeds written: {feeds_count} rows")
 
-    # ── 7. serve.trending_topics ──────────────────────────────────────────────
-    con.execute("DELETE FROM serve.trending_topics")
-    con.execute(f"""
-        INSERT INTO serve.trending_topics
-        SELECT
-            topic,
-            MODE(category) AS category,
-            COUNT(entry_id) AS article_count,
-            ROUND(AVG(COALESCE(importance_score, 0.5)), 3) AS avg_importance,
-            ROUND(AVG(COALESCE(hype_score, 0.5)), 3) AS avg_hype,
-            FIRST(feed_source) AS top_source,
-            MAX(published_at) AS latest_at,
-            STRING_AGG(entry_id, ',' ORDER BY importance_score DESC NULLS LAST)
-                FILTER (WHERE entry_id IS NOT NULL) AS top_entry_ids,
-            TIMESTAMPTZ '{updated_at.isoformat()}' AS updated_at
-        FROM (
-            SELECT
-                entry_id,
-                feed_source,
-                published_at,
-                importance_score,
-                hype_score,
-                category,
-                COALESCE(NULLIF(subtopic, ''), category) AS topic
-            FROM gold_window
-            WHERE publish_date >= current_date - INTERVAL '7 days'
-        ) t
-        GROUP BY topic
-        HAVING COUNT(entry_id) >= 1
-        ORDER BY article_count DESC, avg_importance DESC, topic
-        LIMIT 50
-    """)
+    # Topic rankings and historical scores use the same nullable ratings as the cards.
+    refresh_topics(con)
     topics_count = con.execute("SELECT COUNT(*) FROM serve.trending_topics").fetchone()[0]
     print(f"trending_topics written: {topics_count} topics")
-
-    # ── 8. serve.hype_snapshots (upsert today's snapshot) ────────────────────
-    con.execute(f"""
-        INSERT INTO serve.hype_snapshots
-        SELECT
-            COALESCE(NULLIF(subtopic, ''), category) AS topic,
-            category,
-            current_date                             AS snapshot_date,
-            COUNT(entry_id)                          AS article_count,
-            ROUND(AVG(COALESCE(hype_score, 0.5)), 3)        AS avg_hype,
-            ROUND(AVG(COALESCE(credibility_score, 0.5)), 3) AS avg_credibility,
-            ROUND(AVG(COALESCE(importance_score, 0.5)), 3)  AS avg_importance,
-            TIMESTAMPTZ '{updated_at.isoformat()}'   AS updated_at
-        FROM gold_window
-        WHERE publish_date >= current_date - INTERVAL '7 days'
-        GROUP BY COALESCE(NULLIF(subtopic, ''), category), category
-        ON CONFLICT (topic, snapshot_date) DO UPDATE SET
-            article_count   = excluded.article_count,
-            avg_hype        = excluded.avg_hype,
-            avg_credibility = excluded.avg_credibility,
-            avg_importance  = excluded.avg_importance,
-            updated_at      = excluded.updated_at
-    """)
     snapshots_count = con.execute("SELECT COUNT(*) FROM serve.hype_snapshots").fetchone()[0]
     print(f"hype_snapshots upserted: {snapshots_count} total rows")
 
@@ -602,10 +556,10 @@ def main():
             COALESCE(entities, '[]')           AS entities,
             COALESCE(tags, '')                 AS tags,
             COALESCE(author, '')               AS author,
-            COALESCE(hype_score, 0.5)          AS hype_score,
-            COALESCE(credibility_score, 0.5)   AS credibility_score,
-            COALESCE(importance_score, 0.5)    AS importance_score,
-            COALESCE(freshness_score, 0.1)     AS freshness_score,
+            hype_score,
+            credibility_score,
+            importance_score,
+            freshness_score,
             COALESCE(word_count, 0)            AS word_count,
             COALESCE(estimated_read_time_min, 1) AS read_time_min,
             COALESCE(language, 'en')           AS language,
@@ -662,9 +616,9 @@ def main():
         SELECT
             entry_id, title, feed_source AS source_name, category,
             published_at,
-            COALESCE(hype_score, 0.5)          AS hype_score,
-            COALESCE(credibility_score, 0.5)   AS credibility_score,
-            COALESCE(importance_score, 0.5)    AS importance_score,
+            hype_score,
+            credibility_score,
+            importance_score,
             entities
         FROM gold_window
         WHERE entities IS NOT NULL AND entities NOT IN ('[]', '')
@@ -686,8 +640,8 @@ def main():
                     category, published_at, hype, cred, imp, updated_at,
                 ))
 
+    con.execute("DELETE FROM serve.entity_index")
     if entity_insert:
-        con.execute("DELETE FROM serve.entity_index")
         con.executemany("""
             INSERT INTO serve.entity_index
                 (entity_name, entity_type, entry_id, title, source_name,
@@ -734,8 +688,8 @@ def main():
     """).fetchall()
 
     # Build per-subtopic: first hype, last hype, last title, entry_ids, titles
-    arc_first_hype: dict[str, float] = {}
-    arc_last_hype: dict[str, float] = {}
+    arc_first_hype: dict[str, float | None] = {}
+    arc_last_hype: dict[str, float | None] = {}
     arc_last_title: dict[str, str] = {}
     arc_entry_ids: dict[str, list] = {}
     arc_titles_list: dict[str, list] = {}
@@ -743,9 +697,9 @@ def main():
     for row in arc_ordered:
         subtopic, entry_id, title, pub_at, hype, rn_asc, rn_desc = row
         if rn_asc == 1:
-            arc_first_hype[subtopic] = hype or 0.0
+            arc_first_hype[subtopic] = hype
         if rn_desc == 1:
-            arc_last_hype[subtopic] = hype or 0.0
+            arc_last_hype[subtopic] = hype
             arc_last_title[subtopic] = title or ""
         arc_entry_ids.setdefault(subtopic, []).append((pub_at, entry_id))
         arc_titles_list.setdefault(subtopic, []).append((pub_at, title or ""))
@@ -756,14 +710,14 @@ def main():
         arc_id = _hashlib.md5(subtopic.encode()).hexdigest()
         eids_sorted = [e for _, e in sorted(arc_entry_ids.get(subtopic, []))]
         titles_sorted = [t for _, t in sorted(arc_titles_list.get(subtopic, []))]
-        h_start = arc_first_hype.get(subtopic, 0.0)
-        h_end = arc_last_hype.get(subtopic, 0.0)
+        h_start = arc_first_hype.get(subtopic)
+        h_end = arc_last_hype.get(subtopic)
         arc_insert.append((
             arc_id, subtopic, category or "", int(article_count),
             first_seen, last_seen, int(span_days or 0),
             json.dumps(eids_sorted), json.dumps(titles_sorted),
-            round(h_start, 3), round(h_end, 3), round(h_end - h_start, 3),
-            avg_imp or 0.0, avg_hype or 0.0, avg_cred or 0.0,
+            *hype_change(h_start, h_end),
+            avg_imp, avg_hype, avg_cred,
             arc_last_title.get(subtopic, ""), updated_at,
         ))
 
@@ -798,8 +752,8 @@ def main():
 
             entry_ids = [m[0] for m in members]
             titles = [m[1] or "" for m in members]
-            h_start = float(members[0][10] or 0.5)
-            h_end = float(members[-1][10] or 0.5)
+            h_start = members[0][10]
+            h_end = members[-1][10]
 
             categories = [m[6] for m in members if m[6]]
             top_category = Counter(categories).most_common(1)[0][0] if categories else "General"
@@ -809,9 +763,9 @@ def main():
             if subtopics:
                 label = Counter(subtopics).most_common(1)[0][0]
 
-            avg_imp = round(sum(float(m[12] or 0.5) for m in members) / len(members), 3)
-            avg_hype = round(sum(float(m[10] or 0.5) for m in members) / len(members), 3)
-            avg_cred = round(sum(float(m[11] or 0.5) for m in members) / len(members), 3)
+            avg_imp = average(m[12] for m in members)
+            avg_hype = average(m[10] for m in members)
+            avg_cred = average(m[11] for m in members)
 
             arc_insert.append((
                 arc_id,
@@ -823,9 +777,7 @@ def main():
                 span_days,
                 json.dumps(entry_ids),
                 json.dumps(titles),
-                round(h_start, 3),
-                round(h_end, 3),
-                round(h_end - h_start, 3),
+                *hype_change(h_start, h_end),
                 avg_imp,
                 avg_hype,
                 avg_cred,
@@ -891,7 +843,7 @@ def main():
                 claim_normalized,
                 confidence
             FROM gold.article_claims
-            WHERE story_id IS NOT NULL
+            WHERE story_id IN (SELECT story_id FROM gold.story_matches)
               AND claim_text IS NOT NULL
               AND claim_text != ''
         """).fetchall()
@@ -910,8 +862,7 @@ def main():
 
                 matched_cluster = None
                 for cluster in clusters:
-                    sim = SequenceMatcher(None, claim_norm, cluster["rep_norm"]).ratio()
-                    if sim >= 0.9:
+                    if claim_norm == cluster["rep_norm"] and claim_text == cluster["rep_text"]:
                         matched_cluster = cluster
                         break
 
@@ -924,7 +875,7 @@ def main():
                         "entry_id": entry_id,
                         "source_name": source_name or "",
                         "claim_text": claim_text,
-                        "confidence": float(confidence or 0.5),
+                        "confidence": confidence,
                     }
                 )
 
@@ -935,26 +886,12 @@ def main():
 
                 confirming_sources = sorted({c["source_name"] for c in claim_items if c["source_name"]})
                 entry_ids = sorted({c["entry_id"] for c in claim_items if c["entry_id"]})
-                confidence = round(
-                    sum(c["confidence"] for c in claim_items) / max(1, len(claim_items)),
-                    3,
-                )
+                confidence = average(c["confidence"] for c in claim_items)
 
-                numeric_variants = {
-                    tuple(re.findall(r"\d+(?:\.\d+)?", c["claim_text"]))
-                    for c in claim_items
-                }
-                has_numeric_conflict = len({v for v in numeric_variants if v}) > 1
-
-                if has_numeric_conflict and len(confirming_sources) >= 2:
-                    verdict = "DISPUTED"
-                    sources_disputing = confirming_sources
-                elif len(confirming_sources) >= 2:
-                    verdict = "CONSENSUS"
-                    sources_disputing = []
-                else:
-                    verdict = "SINGLE_SOURCE"
-                    sources_disputing = []
+                # Different numbers may refer to different units or dates.
+                # Preserve only exact matches in a group. Explicit disputes require review.
+                verdict = "CONSENSUS" if len(confirming_sources) >= 2 else "SINGLE_SOURCE"
+                sources_disputing = []
 
                 representative_text = max((c["claim_text"] for c in claim_items), key=len)[:280]
                 group_id = hashlib.md5(
@@ -992,6 +929,8 @@ def main():
     except Exception as e:
         print(f"story_claims: skipped ({e})")
 
+    project_sources(con)
+    project_reviews(con, gold_table="gold.news_articles")
     briefing_status = "skipped"
     openai_key = os.getenv("OPENAI_API_KEY")
 
@@ -1007,8 +946,8 @@ def main():
                     COALESCE(ai_summary, clean_summary, '') AS summary,
                     feed_source AS source_name,
                     category,
-                    COALESCE(importance_score, 0.5) AS importance_score,
-                    COALESCE(hype_score, 0.5)       AS hype_score
+                    importance_score,
+                    hype_score
                 FROM gold_window
                 WHERE publish_date >= current_date - INTERVAL '2 days'
                   AND (importance_score IS NULL OR importance_score > 0.4)

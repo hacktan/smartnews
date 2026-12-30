@@ -23,6 +23,11 @@ import duckdb
 from dotenv import load_dotenv
 from openai import OpenAI
 
+if __package__:
+    from .publication import score
+else:
+    from publication import score
+
 load_dotenv()
 
 DB_PATH = os.getenv("DB_PATH", str(Path(__file__).parent.parent / "smartnews.duckdb"))
@@ -92,13 +97,6 @@ def compute_freshness(published_at) -> float:
     return round(math.exp(-hours_old / 72.0), 4)
 
 
-def clamp(v, default=0.5) -> float:
-    try:
-        return round(max(0.0, min(1.0, float(v))), 3)
-    except Exception:
-        return default
-
-
 def enrich_article(client: OpenAI, entry_id: str, title: str, summary: str,
                    full_text: str, category: str, source: str) -> dict | None:
     body_section = ""
@@ -139,9 +137,9 @@ def enrich_article(client: OpenAI, entry_id: str, title: str, summary: str,
             "ai_summary":        str(data.get("ai_summary", ""))[:1000],
             "why_it_matters":    str(data.get("why_it_matters", ""))[:500],
             "dehyped_title":     str(data.get("dehyped_title", ""))[:500],
-            "hype_score":        clamp(data.get("hype_score")),
-            "credibility_score": clamp(data.get("credibility_score")),
-            "importance_score":  clamp(data.get("importance_score")),
+            "hype_score":        score(data.get("hype_score")),
+            "credibility_score": score(data.get("credibility_score")),
+            "importance_score":  score(data.get("importance_score")),
             "entities":          json.dumps(data.get("entities", []))[:2000],
             "subtopic":          str(data.get("subtopic", ""))[:200],
             "language":          str(data.get("language", "en"))[:10],
@@ -315,6 +313,10 @@ Rules:
                    sm.canonical_title, sm.category, sm.last_published
             FROM gold.story_matches sm
             WHERE sm.source_count >= 2
+              AND NOT EXISTS (
+                  SELECT 1 FROM gold.compiled_stories cs
+                  WHERE cs.story_id = sm.story_id AND cs.model_used = 'gpt-6.3-astra'
+              )
             ORDER BY sm.last_published DESC
             LIMIT {COMPILATION_BATCH_LIMIT}
         """).fetchall()

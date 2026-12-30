@@ -34,9 +34,17 @@ export function scoreBar(score: number | null | undefined): number {
   return Math.round(score * 100);
 }
 
-// Category slug ↔ readable label helpers (mirrors the Python logic)
+export function hasScores(a: {
+  credibility_score: number | null;
+  hype_score: number | null;
+  importance_score: number | null;
+}): boolean {
+  return [a.credibility_score, a.hype_score, a.importance_score].some((v) => v != null);
+}
+
+// Keep the transformation in sync with api/routers/categories.py.
 export function categorySlug(label: string): string {
-  return label.toLowerCase().replace(/ & /g, "-").replace(/ /g, "-").replace(/&/g, "-");
+  return label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
 export const CATEGORY_COLORS: Record<string, string> = {

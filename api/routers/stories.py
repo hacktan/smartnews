@@ -1,5 +1,5 @@
 """
-Compiled Stories endpoints — Layer 8 AI multi-source synthesis.
+Compiled Stories endpoints — provenance and source links.
 
 GET /api/stories           — list all compiled stories (newest first)
 GET /api/story/{story_id}  — full detail: body, key claims, source articles
@@ -10,6 +10,7 @@ from fastapi import APIRouter, HTTPException
 from cachetools import TTLCache
 
 from ..db import query
+from .claims import load_review
 from ..models import ArticleCard, CompiledStory, CompiledStoryDetail, CompiledStoriesResponse
 
 router = APIRouter()
@@ -17,6 +18,14 @@ logger = logging.getLogger(__name__)
 
 _list_cache: TTLCache = TTLCache(maxsize=1, ttl=300)
 _detail_cache: TTLCache = TTLCache(maxsize=50, ttl=300)
+
+
+# A reviewed correction may be shorter than the cutoff for unreviewed drafts.
+PUBLISHED_BODY = """
+    AND (length(compiled_body) >= 300 OR (
+        length(trim(compiled_body)) > 0 AND reviewed_claims > 0
+    ))
+"""
 
 
 def _is_pending_placeholder(summary: str | None, body: str | None) -> bool:
@@ -29,20 +38,40 @@ def _is_pending_placeholder(summary: str | None, body: str | None) -> bool:
     )
 
 
+def _load_sources(raw: str | None) -> list[ArticleCard]:
+    if not raw:
+        return []
+    ids = json.loads(raw) if raw.lstrip().startswith("[") else raw.split(",")
+    rows = query("""
+        SELECT s.entry_id, s.title, s.source_name, s.published_at, s.category, s.link,
+               a.summary_snippet, a.hype_score, a.credibility_score, a.importance_score,
+               CAST(s.published_at::DATE AS VARCHAR) AS publish_date, a.image_url
+        FROM reader_sources s LEFT JOIN serve.article_cards a USING (entry_id)
+        WHERE s.entry_id IN (SELECT unnest(?::VARCHAR[]))
+        QUALIFY row_number() OVER (
+            PARTITION BY s.link_key ORDER BY a.entry_id IS NULL, s.published_at DESC, s.entry_id
+        ) = 1
+        ORDER BY s.published_at DESC, s.entry_id
+    """, ([e.strip() for e in ids if e.strip()],))
+    return [ArticleCard(**row) for row in rows]
+
+
 @router.get("/stories", response_model=CompiledStoriesResponse)
 def list_compiled_stories(limit: int = 20, include_pending: bool = False):
-    """Return compiled multi-source stories, newest first."""
+    """Return compiled stories, newest first."""
     cache_key = f"list_{limit}:{include_pending}"
     if cache_key in _list_cache:
         return _list_cache[cache_key]
 
     safe_limit = max(1, min(limit, 50))
 
-    body_filter = "" if include_pending else "AND COALESCE(LENGTH(compiled_body), 0) >= 300"
+    body_filter = "" if include_pending else PUBLISHED_BODY
     rows = query(
         f"""
         SELECT
             story_id,
+            reviewed_claims,
+            reports_conflict,
             compiled_title,
             compiled_summary,
             source_count,
@@ -53,9 +82,10 @@ def list_compiled_stories(limit: int = 20, include_pending: bool = False):
             compiled_at,
             entry_ids
         FROM serve.compiled_stories
+        LEFT JOIN reader_review_counts c ON c.page_type='story' AND c.page_id=story_id
         WHERE compiled_title IS NOT NULL
           {body_filter}
-        ORDER BY last_published DESC
+        ORDER BY last_published DESC, story_id
         LIMIT {safe_limit}
         """
     )
@@ -117,12 +147,14 @@ def get_compiled_story(story_id: str, include_pending: bool = False):
     if cache_key in _detail_cache:
         return _detail_cache[cache_key]
 
-    detail_body_filter = "" if include_pending else "AND COALESCE(LENGTH(compiled_body), 0) >= 300"
+    detail_body_filter = "" if include_pending else PUBLISHED_BODY
 
     rows = query(
         f"""
         SELECT
             story_id,
+            reviewed_claims,
+            reports_conflict,
             compiled_title,
             compiled_summary,
             compiled_body,
@@ -137,6 +169,7 @@ def get_compiled_story(story_id: str, include_pending: bool = False):
             consensus_points,
             divergence_points
         FROM serve.compiled_stories
+        LEFT JOIN reader_review_counts c ON c.page_type='story' AND c.page_id=story_id
         WHERE story_id = ?
                     {detail_body_filter}
         LIMIT 1
@@ -190,51 +223,11 @@ def get_compiled_story(story_id: str, include_pending: bool = False):
             source_articles=[],
         )
 
-        try:
-            raw = f.get("entry_ids") or "[]"
-            entry_ids = json.loads(raw) if raw.startswith("[") else raw.split(",")
-            entry_ids = [e.strip() for e in entry_ids if e.strip()]
-        except Exception:
-            entry_ids = []
-
-        if entry_ids:
-            id_list = ",".join(f"'{eid}'" for eid in entry_ids)
-            card_rows = query(
-                f"""
-                SELECT
-                    entry_id,
-                    title,
-                    source_name,
-                    published_at,
-                    category,
-                    summary_snippet,
-                    hype_score,
-                    credibility_score,
-                    importance_score,
-                    link,
-                    CAST(publish_date AS STRING) AS publish_date,
-                    image_url
-                FROM serve.article_cards
-                WHERE entry_id IN ({id_list})
-                ORDER BY published_at DESC
-                """
-            )
-            detail.source_articles = [ArticleCard(**r) for r in card_rows]
-
-            snippets = []
-            for c in card_rows[:6]:
-                title = c.get("title") or "Untitled"
-                source = c.get("source_name") or "Unknown source"
-                summary = (c.get("summary_snippet") or "").strip()
-                if summary:
-                    snippets.append(f"- {title} ({source}): {summary}")
-                else:
-                    snippets.append(f"- {title} ({source})")
-
-            detail.compiled_body = (
-                "This story has been matched across multiple sources, but full AI synthesis is not available yet.\n\n"
-                + "\n".join(snippets)
-            )
+        detail.source_articles = _load_sources(detail.entry_ids)
+        detail.compiled_body = (
+            "This story has been matched across multiple sources, but full AI synthesis is not available yet.\n\n"
+            + "\n".join(f"- {c.title} ({c.source_name})" for c in detail.source_articles[:6])
+        )
 
         _detail_cache[cache_key] = detail
         return detail
@@ -243,40 +236,8 @@ def get_compiled_story(story_id: str, include_pending: bool = False):
     if not include_pending and _is_pending_placeholder(row.get("compiled_summary"), row.get("compiled_body")):
         raise HTTPException(status_code=404, detail="Compiled story not found.")
 
-    detail = CompiledStoryDetail(**row)
+    detail = CompiledStoryDetail(**row, claim_review=load_review("story", story_id))
 
-    # Fetch source article cards
-    try:
-        raw = row.get("entry_ids") or "[]"
-        entry_ids = json.loads(raw) if raw.startswith("[") else raw.split(",")
-        entry_ids = [e.strip() for e in entry_ids if e.strip()]
-    except Exception:
-        entry_ids = []
-
-    if entry_ids:
-        # Use safe string interpolation — entry_ids are MD5 hex strings (safe)
-        id_list = ",".join(f"'{eid}'" for eid in entry_ids)
-        card_rows = query(
-            f"""
-            SELECT
-                entry_id,
-                title,
-                source_name,
-                published_at,
-                category,
-                summary_snippet,
-                hype_score,
-                credibility_score,
-                importance_score,
-                link,
-                CAST(publish_date AS STRING) AS publish_date,
-                image_url
-            FROM serve.article_cards
-            WHERE entry_id IN ({id_list})
-            ORDER BY published_at DESC
-            """
-        )
-        detail.source_articles = [ArticleCard(**r) for r in card_rows]
-
+    detail.source_articles = _load_sources(detail.entry_ids)
     _detail_cache[cache_key] = detail
     return detail

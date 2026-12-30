@@ -2,34 +2,36 @@ import Link from "next/link";
 import { api } from "@/lib/api";
 import SearchBar from "./SearchBar";
 import MobileNav from "./MobileNav";
+import { WordmarkSymbol } from "./reader/Icon";
 
 export default async function Navbar() {
   let categories: { slug: string; label: string }[] = [];
   try {
     const data = await api.categories();
-    categories = data.categories.slice(0, 8);
+    categories = data.categories;
   } catch {
     // fail silently — nav still renders without categories
   }
 
   return (
-    <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-xl border-b border-gray-100/80">
+    <header className="site-head sticky top-0 z-40 bg-white sm:bg-white/80 sm:backdrop-blur-xl border-b border-gray-100/80">
       <div className="mx-auto max-w-7xl px-4">
         {/* Top bar */}
-        <div className="flex h-[52px] items-center gap-4">
+        <div className="site-row flex h-[52px] items-center gap-4">
           {/* Logo */}
-          <Link href="/" className="flex items-center shrink-0 mr-1">
+          <Link href="/" className="site-brand flex items-center shrink-0 mr-1">
+            <span className="site-symbol hidden"><WordmarkSymbol /></span>
             <span className="text-[19px] font-black tracking-tight text-blue-600">Smart</span>
             <span className="text-[19px] font-black tracking-tight text-gray-900">News</span>
           </Link>
 
           {/* Search */}
-          <div className="flex-1 min-w-0">
+          <div className="site-search flex-1 min-w-0">
             <SearchBar />
           </div>
 
           {/* Desktop nav links */}
-          <nav className="hidden sm:flex items-center gap-1 shrink-0">
+          <nav aria-label="Main" className="site-main-links hidden md:flex items-center gap-1 shrink-0">
             <Link
               href="/briefing"
               className="px-3 py-1.5 rounded-full text-[13px] font-medium text-blue-600 hover:bg-blue-50 transition-colors"
@@ -40,7 +42,19 @@ export default async function Navbar() {
               href="/stories"
               className="px-3 py-1.5 rounded-full text-[13px] font-medium text-emerald-600 hover:bg-emerald-50 transition-colors"
             >
-              Multi-Source
+              Stories
+            </Link>
+            <Link
+              href="/reviews"
+              className="px-3 py-1.5 rounded-full text-[13px] font-medium text-slate-700 hover:bg-slate-100 transition-colors"
+            >
+              Claims
+            </Link>
+            <Link
+              href="/coverage"
+              className="px-3 py-1.5 rounded-full text-[13px] font-medium text-indigo-800 hover:bg-indigo-50 transition-colors"
+            >
+              Coverage
             </Link>
             <Link
               href="/narratives"
@@ -54,12 +68,6 @@ export default async function Navbar() {
             >
               Sources
             </Link>
-            <Link
-              href="/search"
-              className="px-3 py-1.5 rounded-full text-[13px] text-gray-500 hover:text-gray-900 hover:bg-gray-50 transition-colors"
-            >
-              Search
-            </Link>
           </nav>
 
           {/* Mobile hamburger */}
@@ -68,7 +76,7 @@ export default async function Navbar() {
 
         {/* Category strip — desktop only */}
         {categories.length > 0 && (
-          <nav className="hidden sm:flex items-center gap-0.5 overflow-x-auto pb-2 scrollbar-hide">
+          <nav aria-label="Categories" className="site-categories hidden md:flex flex-wrap items-center gap-0.5 pb-2">
             {categories.map((c) => (
               <Link
                 key={c.slug}

@@ -21,6 +21,7 @@ export default function SearchBar({ defaultValue = "", autoFocus = false }: Prop
     <form onSubmit={handleSubmit} className="flex w-full">
       <input
         type="search"
+        aria-label="Search articles"
         value={q}
         onChange={(e) => setQ(e.target.value)}
         placeholder="Search…"

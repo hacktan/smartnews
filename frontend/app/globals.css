@@ -28,3 +28,16 @@ html {
   outline-offset: 2px;
   border-radius: 4px;
 }
+
+body:has(.site-drawer[open], .rd-image dialog[open]) { overflow: hidden; }
+.site-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0 0 0 auto;
+  width: min(320px, 90vw);
+  max-height: 100dvh;
+  height: 100dvh;
+  background: white;
+  overscroll-behavior: contain;
+}
+.site-drawer::backdrop { background: rgb(12 22 48 / 38%); }

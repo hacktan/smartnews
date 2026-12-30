@@ -13,26 +13,25 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const label = slug.replace(/-/g, " ");
-  return { title: `${label} — SmartNews` };
+  const catalog = await api.categories().catch(() => null);
+  const label = catalog?.categories.find((c) => c.slug === slug)?.label;
+  return { title: label ?? "Category" };
 }
 
 export default async function CategoryPage({ params, searchParams }: Props) {
   const { slug } = await params;
   const { page: pageStr } = await searchParams;
-  const page = Math.max(1, parseInt(pageStr ?? "1", 10));
+  const page = Math.max(1, parseInt(pageStr ?? "1", 10) || 1);
 
   let feed;
   try {
-    feed = await api.categoryFeed(slug, page, 20);
+    feed = await api.categoryFeed(slug, page);
   } catch (err) {
     if (err instanceof NotFoundError) notFound();
-    // API temporarily down (SQL warehouse idle) — show friendly message
     return (
       <div className="flex flex-col items-center justify-center gap-4 py-24 text-center">
         <h1 className="text-2xl font-bold text-gray-900">SmartNews</h1>
-        <p className="text-gray-500">The news pipeline is warming up. Please check back in a moment.</p>
-        <p className="text-xs text-gray-400">(The data warehouse may be resuming from idle — usually takes ~30s)</p>
+        <p className="text-gray-500">This category is temporarily unavailable. Please try again.</p>
         <Link href="/" className="mt-2 text-sm text-blue-600 hover:underline">← Back to Home</Link>
       </div>
     );
@@ -56,7 +55,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
           {feed.category}
         </h1>
         <p className="mt-1 text-sm text-gray-500">
-          {feed.total} articles · page {feed.page} of {totalPages}
+          {feed.total} {feed.total === 1 ? "article" : "articles"} · page {feed.page} of {totalPages}
         </p>
       </div>
 
@@ -70,6 +69,8 @@ export default async function CategoryPage({ params, searchParams }: Props) {
               key={a.entry_id}
               article={{
                 entry_id: a.entry_id,
+                is_digest: a.is_digest,
+                reviewed_claims: a.reviewed_claims,
                 title: a.title,
                 source_name: a.source_name ?? "",
                 published_at: a.published_at,
