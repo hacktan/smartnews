@@ -30,19 +30,13 @@ jobs:
       - name: Install deps
         run: uv sync --frozen --project api
 
-      - name: Download DB snapshot
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh release download db-latest \
-            --repo ${{ github.repository }} \
-            --pattern smartnews-20261229-r6.duckdb \
-            --output smartnews.duckdb \
-            --clobber
+      - name: Install and verify the production edition
+        run: python api/install_release.py
 
       - name: Start API
         env:
           DB_SYNC_ON_STARTUP: "false"
+          DB_PATH: data/release/edition.duckdb
         run: |
           nohup uv run --project api python -m uvicorn api.main:app --host 127.0.0.1 --port 8000 > api.log 2>&1 &
 

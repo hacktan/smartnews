@@ -1,27 +1,16 @@
-# Render Deploy Checklist (API)
+# Render deployment checklist
 
-1. Open the existing `smartnews-api` service on Render. Create a Blueprint only for a new environment.
-2. Verify the repository is `hacktan/smartnews` and the instance is Free.
-3. Confirm `render.yaml` is detected.
-4. In service env vars:
-   - `DB_PATH=smartnews.duckdb`
-   - `GITHUB_REPOSITORY=hacktan/smartnews`
-   - `GITHUB_RELEASE_TAG=db-latest`
-   - The start command sets `GITHUB_DB_ASSET_NAME=smartnews-20261229-r6.duckdb` for the reviewed edition. It takes precedence over any service variable.
-   - `CORS_ORIGINS=*`
-   - Leave `GITHUB_TOKEN` unset. The public release needs no credential.
-   - Check the start command matches `render.yaml`. The `env -u GITHUB_TOKEN` prefix ignores any legacy token for this process.
-5. Deploy.
-6. After first boot, test:
-   - `GET /health` -> `{"status":"ok"}`
-7. Smoke test endpoints:
-   - `GET /api/home`
-   - `GET /api/categories`
-   - `GET /api/stories?limit=5`
+1. Reuse the existing free `smartnews-api` service connected to the `hacktan/smartnews` main branch.
+2. Upload the reviewed edition as a new asset on the public `db-latest` release. Retain the previous asset.
+3. Set the filename and SHA-256 digest in [api/install_release.py](../api/install_release.py). Run it from the repository root and check that the installed file matches the output of the edition builder.
+4. Sync the [Render Blueprint](../render.yaml). The build fetches the public release directly and verifies the digest before replacing `data/release/edition.duckdb`. It needs no GitHub credentials or release metadata requests. The start command sets `DB_SYNC_ON_STARTUP=false` and expects this file to exist. The original Mac archive remains separate.
+5. Check the latest successful deployment and test the edition before deploying the frontend. A healthy process can still be serving an earlier snapshot.
 
-If boot fails:
-- Check logs for release tag/asset mismatch (`db-latest` + `smartnews-20261229-r6.duckdb`).
-- To restore the initial December release, set the asset to `smartnews-20261229.duckdb` and sync the Blueprint.
-- To restore the April archive, set the asset name in the start command to `smartnews.duckdb` and redeploy. Keep the local download path unchanged.
-- If release metadata returns HTTP 401, check the start command and verify the release is still public. Never paste secrets into the command.
-- A healthy process can still serve old data. Check the latest publication date and review the release before sharing the site.
+```sh
+python3 tests/smoke_api.py https://smartnews-api.onrender.com
+python3 tests/contract_api.py https://smartnews-api.onrender.com
+python3 tests/live_data_quality.py https://smartnews-api.onrender.com
+python3 tests/check_edition.py editions/2026-12-29.json --api https://smartnews-api.onrender.com
+```
+
+If the download or digest check fails, inspect the public release, filename and digest and keep the last working deployment in place. To roll back, restore the previous known-good version of the installer and matching code, then rebuild. Avoid storing access tokens in the Blueprint.

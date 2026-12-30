@@ -3,15 +3,15 @@ services:
     name: smartnews-api
     runtime: python
     plan: free
-    buildCommand: pip install uv && uv sync --project api
-    # db-latest is public. Do not send a stale workspace token to GitHub.
-    startCommand: env -u GITHUB_TOKEN GITHUB_DB_ASSET_NAME=smartnews-20261229-r6.duckdb uv run --project api uvicorn api.main:app --host 0.0.0.0 --port $PORT
+    buildCommand: pip install uv && uv sync --frozen --project api && python api/install_release.py
+    # Wake without making a network request or loading the legacy archive.
+    startCommand: test -s data/release/edition.duckdb && env -u GITHUB_TOKEN DB_SYNC_ON_STARTUP=false DB_PATH=data/release/edition.duckdb uv run --frozen --project api uvicorn api.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
       - key: DB_PATH
-        value: smartnews.duckdb
+        value: data/release/edition.duckdb
       - key: DB_SYNC_ON_STARTUP
-        value: "true"
+        value: "false"
       - key: GITHUB_REPOSITORY
         value: hacktan/smartnews
       - key: GITHUB_RELEASE_TAG

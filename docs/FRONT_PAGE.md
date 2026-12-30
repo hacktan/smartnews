@@ -25,7 +25,7 @@ The local Lighthouse measurements use Chromium mobile emulation and block third-
 
 ## Production edition
 
-The Render Blueprint uses `smartnews-20261229-r6.duckdb` on the `db-latest` release. It contains the same editorial work as the Mac revision with absolute digest URLs for the Vercel production alias. Both earlier release assets remain available. Use a new filename for the next snapshot, then update the [Blueprint](../render.yaml) and [quality checks](../.github/workflows/quality_gate.yml) together. The Mac script retains its loopback links.
+The Render Blueprint uses `smartnews-20261229-r6.duckdb` on the `db-latest` release. It contains the same editorial work as the Mac revision with absolute digest URLs for the Vercel production alias. Both earlier release assets remain available. Use a new filename for the next snapshot, then update the filename and SHA-256 in the [release installer](../api/install_release.py). The [Blueprint](../render.yaml) and [quality checks](../.github/workflows/quality_gate.yml) use the same installer. The Mac script retains its loopback links.
 
 ```sh
 python3 tests/check_edition.py editions/2026-12-29.json \
