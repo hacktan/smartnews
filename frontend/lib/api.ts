@@ -34,7 +34,11 @@ export class NotFoundError extends Error {
 }
 
 async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${BASE}${path}`, {
+  // A new release must not serve the previous edition on its first cache hit.
+  const url = new URL(`${BASE}${path}`);
+  const deployment = process.env.VERCEL_DEPLOYMENT_ID;
+  if (deployment && init?.cache !== "no-store") url.searchParams.set("sn_build", deployment);
+  const res = await fetch(url.href, {
     ...(init?.cache === "no-store" ? {} : { next: { revalidate: 180 } }),
     ...init,
   });

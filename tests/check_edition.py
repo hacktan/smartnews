@@ -68,6 +68,10 @@ def check(edition, api, site):
                     assert f'/article/{row["entry_id"]}#{anchor}' in homepage.links, anchor
         story_list = Page(site + "/stories")
         daily = Page(site + "/briefing")
+        coverage = Page(site + "/coverage")
+        reviews = Page(site + "/reviews")
+        categories = {r["label"]: r["slug"] for r in get("categories")["categories"]}
+        feeds = {label: Page(f"{site}/category/{categories[label]}") for label in {s["category"] for s in stories}}
     for story in stories:
         key = story["id"]
         article = get(f"article/{key}")
@@ -100,6 +104,13 @@ def check(edition, api, site):
             assert f"/article/{key}" in homepage.links, f"Missing card: {key}"
             assert f"/story/{key}" in story_list.links, f"Missing story link: {key}"
             assert daily.contains(story["brief"].split("**")[-1].strip(" —")), f"Briefing: {key}"
+            assert f"/article/{key}" in daily.links, f"Missing daily card: {key}"
+            assert f"/article/{key}" in feeds[story["category"]].links, f"Missing category card: {key}"
+            if edition.get("coverage"):
+                assert f"/story/{key}#source-analysis" in coverage.links, f"Missing source analysis: {key}"
+            if edition.get("claim_reviews"):
+                for i in range(1, len(claims) + 1):
+                    assert f"/story/{key}#claim-{i}" in reviews.links, f"Missing review: {key}/{i}"
             reader = Page(f"{site}/article/{key}")
             sources = Page(f"{site}/story/{key}")
             assert article["link"] in reader.links, f"Missing cross-link: {key}"

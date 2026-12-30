@@ -52,3 +52,28 @@ test("briefs can fill an empty edition without acquiring the digest label", () =
   assert.equal(printDate("invalid"), "");
   assert.equal(printDate("2026-12-29", true), "Tuesday, December 29, 2026");
 });
+
+test("cached API requests use a deployment key without losing query parameters", async t => {
+  const { api } = await import("../frontend/lib/api.ts");
+  const original = process.env.VERCEL_DEPLOYMENT_ID;
+  t.after(() => {
+    if (original == null) delete process.env.VERCEL_DEPLOYMENT_ID;
+    else process.env.VERCEL_DEPLOYMENT_ID = original;
+  });
+  const calls = [];
+  t.mock.method(globalThis, "fetch", async url => {
+    calls.push(new URL(url));
+    return Response.json({});
+  });
+  for (const id of ["old", "new"]) {
+    process.env.VERCEL_DEPLOYMENT_ID = id;
+    await api.categoryFeed("sports", 2);
+    await api.reviews();
+  }
+  await api.search("egg drop");
+  delete process.env.VERCEL_DEPLOYMENT_ID;
+  await api.coverage();
+  assert.deepEqual(calls.map(url => url.searchParams.get("sn_build")), ["old", "old", "new", "new", null, null]);
+  assert.equal(calls[2].searchParams.get("page"), "2");
+  assert.equal(calls[4].searchParams.get("q"), "egg drop");
+});

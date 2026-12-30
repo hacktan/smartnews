@@ -8,7 +8,7 @@ One story gets a full-width feature. Two stories share an asymmetric spread. Thr
 - Publisher links go to the corresponding article’s source analysis. The count includes publishers that may rely on the same origin. Claim links require a nonzero number of reviewed claims.
 - The [review selection](../frontend/components/front/Headlines.tsx) uses three questions with explicit claim numbers. Check each question against its numbered claim when changing the selection. Assessments come from the API.
 - Feed entries are deduplicated by ID and link, in order of section priority. Older reports have a separate date and archive heading.
-- The home page and the current edition are pre-rendered. Next.js refreshes the home page after 180 seconds on demand. Publish the data and API before building the frontend.
+- The home page and the current edition are pre-rendered. Next.js refreshes the home page after 180 seconds on demand. Publish the data and API before building the frontend. The server includes the Vercel deployment ID in cached API URLs so first visits to category indexes, coverage and reviews use the new release.
 
 ## Checks
 
