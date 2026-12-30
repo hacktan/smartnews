@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { covers, font } from "@/lib/editorial";
+import { covers, coverPath, font } from "@/lib/editorial";
+import { photos } from "@/lib/photos";
 import type { ArticleDetail, CompiledStoryDetail, Entity } from "@/lib/types";
 import { categorySlug } from "@/lib/utils";
 import ClaimReviewPanel from "../ClaimReview";
@@ -119,8 +120,10 @@ export default function Reader(props: Props) {
   const publishers = story ? story.source_count ?? parseList(story.sources_used).length : analysis?.publisher_count;
   const checked = review?.reviewed_on ? review.claims.length : 0;
   const origin = analysis?.canonical_article;
-  const cover = covers[id] ?? (origin ? covers[origin] : undefined);
-  const image = cover ? `/illustrations/${cover[0]}.webp` : article?.image_url;
+  const coverId = covers[id] ? id : origin || id;
+  const cover = covers[coverId];
+  const photo = photos[coverId];
+  const image = cover ? `${coverPath(coverId)}.webp` : article?.image_url;
   const words = article?.word_count || body.join(" ").split(/\s+/).length;
   const minutes = article?.estimated_read_time_min || Math.max(1, Math.ceil(words / 225));
   const readLink = article?.link;
@@ -162,8 +165,11 @@ export default function Reader(props: Props) {
           </div>
         </div>
         {image && (cover || /^https:\/\//i.test(image)) && <LeadImage key={id}
-          src={image} alt={cover ? cover[1] : ""} illustration={!!cover}
-          credit={cover ? "AI illustration by SmartNews" : `Image from ${publisher}`} />}
+          src={image} alt={cover ? cover[1] : ""} local={!!cover}
+          credit={photo ? <>
+            {photo.caption}{" "}<a href={photo.original}>{photo.credit}</a>{" · "}
+            <a href={photo.terms}>{photo.license}</a>
+          </> : cover ? "AI illustration by SmartNews" : `Image from ${publisher}`} />}
       </header>
       <ReadingBar key={id}>
         <a href="#article-text"><Icon name="story" size={18}/>{digest ? "Story" : "Article"}</a>

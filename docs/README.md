@@ -2,6 +2,7 @@
 
 ## Active
 
+- [EDITORIAL_FEEDS.md](EDITORIAL_FEEDS.md) - Mac intake, review and publication of editorial digests.
 - [AGENT_HANDOFF.md](AGENT_HANDOFF.md) - Canonical handoff and runbook.
 - [ARCHITECTURE.md](ARCHITECTURE.md) - Current technical architecture.
 - [PRODUCT_GOALS.md](PRODUCT_GOALS.md) - Product direction and roadmap.

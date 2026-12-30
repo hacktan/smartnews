@@ -1,0 +1,185 @@
+{
+  "reviewed_on": "2026-12-30",
+  "articles": {},
+  "pairs": {},
+  "stories": {
+    "eu-forest-checks-20261230": {
+      "status": "mixed",
+      "focus": "When a shipment needs a land record",
+      "origin": "EU rules and interviews with forest specialists",
+      "explanation": "The Commission administers the rules. Mongabay draws on the same text for dates and adds its own interviews about trade outside Europe.",
+      "framing": "The Commission writes for traders working out when to comply. Mongabay asks whether the rule can reduce forest loss worldwide. Compliance records alone cannot answer that question.",
+      "reference": "eu",
+      "reports": {
+        "a124a4a56dff412325a329e54e3aebbc": {
+          "publisher": "European Commission",
+          "headline": "The EUDR Regulation takes effect from 30 December 2026",
+          "phrase": "takes effect",
+          "role": "Official guidance",
+          "note": "A single date anchors the notice. The detail below it separates company sizes and product lists."
+        },
+        "f593c68077758045061ea9291a42d2f6": {
+          "publisher": "Mongabay",
+          "headline": "Europe is closing its doors to deforestation. Whether the world can catch up remains unclear",
+          "phrase": "closing its doors",
+          "role": "Environmental reporting",
+          "note": "The metaphor suggests an immediate barrier. The second sentence shifts attention to markets outside Europe."
+        }
+      },
+      "agreements": {
+        "December 30, 2026 is the main start date for large and medium-sized operators.": "The timetable comes from one EU regulation. The interviews address its possible effects.",
+        "For covered goods, operators must trace production to land that meets the forest cutoff.": "Both accounts describe EU requirements. Neither measures how many shipments comply."
+      },
+      "alternative": "EU sets December 30 as the main deadline for checks on forest-linked goods",
+      "question": "Will suppliers change how they use land across their whole business or only on plots that supply Europe?"
+    },
+    "sudan-food-aid-20261229": {
+      "status": "shared",
+      "focus": "How many people lost assistance and when",
+      "origin": "World Food Programme distribution figures",
+      "explanation": "UN News and The Sudan Times both cite the UN food agency. The Sudan Times checks an earlier announcement, which adds timing but draws on the same operation.",
+      "framing": "The UN headline connects the decline to funding. The Sudan Times emphasizes the annual low. Neither headline shows what a family on the distribution list receives.",
+      "reference": "wfp",
+      "reports": {
+        "e5cd540648d3d36fa863f406cd7190c8": {
+          "publisher": "UN News",
+          "headline": "Sudan: WFP reaches fewer people as funding falls short",
+          "phrase": "funding falls short",
+          "role": "UN news service",
+          "note": "Pairs the decline with a funding explanation from inside the UN system."
+        },
+        "83aede34cae18305d26c508a00fec7d9": {
+          "publisher": "The Sudan Times",
+          "headline": "UN food aid in Sudan falls to lowest monthly reach of 2026",
+          "phrase": "lowest monthly reach",
+          "role": "National reporting",
+          "note": "Emphasizes the year’s low point and puts the timing of the cuts alongside earlier public statements."
+        }
+      },
+      "agreements": {
+        "November was WFP’s lowest month for people reached in Sudan so far in 2026.": "Both accounts rely on WFP’s own counts. They offer one series of observations."
+      },
+      "alternative": "UN agencies report fewer people reached by Sudan food assistance in November",
+      "question": "How many people lost support for the first time in November, and how many had already been affected?"
+    },
+    "station-cooling-restored-20261229": {
+      "status": "shared",
+      "focus": "The timeline of the pump replacement",
+      "origin": "NASA’s spacewalk logs and Mission Control",
+      "explanation": "Space.com follows the crew’s communications. NASA controls the hardware and reports the test results. A separate account of the broadcast adds detail without providing a second instrument reading.",
+      "framing": "NASA focuses on restored cooling capacity. Space.com emphasizes the three trips outside. Both headlines compress a repair whose final step for experiments is the return of power.",
+      "reference": "swap",
+      "reports": {
+        "fa790e190c28023b6388c5c21c6076ab": {
+          "publisher": "NASA",
+          "headline": "Astronauts Complete Spacewalk, Restore Station Cooling Functionality",
+          "phrase": "Restore Station Cooling Functionality",
+          "role": "Mission operator",
+          "note": "Describes the system that passed its test. The status report separates that milestone from restoring power to experiments."
+        },
+        "15f472d9f0ca8cf3cf08c1b255ebb755": {
+          "publisher": "Space.com",
+          "headline": "Astronauts successfully finish cooling system fix on 3rd of 3 ISS spacewalks",
+          "phrase": "3rd of 3",
+          "role": "Spaceflight coverage",
+          "note": "Counts the trips outside and highlights the difficulty of finishing the job."
+        }
+      },
+      "agreements": {
+        "Controllers restarted the replacement pump and Loop B returned to normal operation.": "The test result in both reports originates with Mission Control.",
+        "Menon and Kutryk connected four fluid lines on the final spacewalk.": "Both accounts follow the same spacewalk. The mission team recorded the connections."
+      },
+      "alternative": "NASA reports normal cooling on Loop B after astronauts complete connections",
+      "question": "Which experiments have resumed since controllers restarted the pump?"
+    },
+    "us-home-prices-october-20261229": {
+      "status": "mixed",
+      "focus": "Which period and index does each figure describe?",
+      "origin": "Two national house price indexes",
+      "explanation": "FHFA and S&P publish their own calculations. They measure the same housing market and can draw on overlapping transactions. Their shared direction is more informative than a count of headlines.",
+      "framing": "The federal release opens with a monthly decline. S&P leads with an annual increase. Putting the comparison periods beside each other resolves the apparent disagreement.",
+      "reference": "house",
+      "reports": {
+        "680d7f5b46d6d5e5c6845fbc0cdbaabf": {
+          "publisher": "Federal Housing Finance Agency",
+          "headline": "U.S. House Price Index - December 2026",
+          "phrase": "December 2026",
+          "role": "Federal index producer",
+          "note": "The calendar label dates the release. The latest transaction month in the report is October."
+        },
+        "6329f905f08e15ff282cb8a0456e57a2": {
+          "publisher": "S&P Dow Jones Indices",
+          "headline": "S&P Cotality Case-Shiller Index Reports Annual Gain in October 2026",
+          "phrase": "Annual Gain",
+          "role": "Private index producer",
+          "note": "The headline highlights the positive annual rate. The tables also show the pace has slowed."
+        }
+      },
+      "agreements": {
+        "Both national measures put October prices above October 2025 levels.": "Two providers calculate distinct indexes. Some underlying sales may appear in both datasets."
+      },
+      "alternative": "US housing indexes show annual gains as FHFA reports a monthly drop",
+      "question": "What happens to the comparison if both series use the same interval and adjustment for inflation?"
+    },
+    "everton-city-draw-20261229": {
+      "status": "mixed",
+      "focus": "One point won or two dropped?",
+      "origin": "The team sheet and play at Hill Dickinson Stadium",
+      "explanation": "A named correspondent at the ground and a broadcaster with match footage offer separate views of the play. Both draw on the official result and the same selection decision.",
+      "framing": "The Guardian compares the draw with a possible City win. Sky compares it with a possible defeat. Both identify Rulli’s save as important, despite the different arithmetic in their headlines.",
+      "reference": "city",
+      "reports": {
+        "27e87a3dc0d3cc67c425f127cbe124d9": {
+          "publisher": "The Guardian",
+          "headline": "Manchester City drop Donnarumma then two points at improved Everton",
+          "phrase": "drop Donnarumma then two points",
+          "role": "Stadium report",
+          "note": "The repeated verb links the lineup change to the result. The report itself credits Rulli with preventing a defeat."
+        },
+        "a710a1eaf33bad6c6d8da9e2d15d4055": {
+          "publisher": "Sky Sports",
+          "headline": "Everton 0-0 Man City: Geronimo Rulli justifies replacing Gianluigi Donnarumma as saves earn a point",
+          "phrase": "saves earn a point",
+          "role": "Match report and video",
+          "note": "Starts from the risk of losing. The verb gives the goalkeeper credit for preserving the draw."
+        }
+      },
+      "agreements": {
+        "Everton and Manchester City drew 0–0 at Hill Dickinson Stadium.": "The reporters cover one match. A public final score is available to both.",
+        "Rulli started in place of Donnarumma for his Premier League debut.": "The same team sheet identifies the starter. Both accounts also describe his performance.",
+        "Rulli stopped a close-range effort from Alcaraz.": "The Guardian’s account from the stadium and Sky’s highlights describe the same chance from different vantage points."
+      },
+      "alternative": "Everton and Manchester City draw 0–0 on Rulli’s Premier League debut",
+      "question": "What does the footage establish about the save, and what depends on expectations for City?"
+    },
+    "hydrogel-egg-drop-20261229": {
+      "status": "shared",
+      "focus": "What the researchers dropped and what the writer added",
+      "origin": "One materials experiment and a separate kitchen analogy",
+      "explanation": "The paper and Ars Technica describe one research team’s demonstration. The separate viscosity measurements test only the ketchup example used in the reporting.",
+      "framing": "The journal title foregrounds production. The news headline spotlights an egg that survived a fall. The reader needs both the test conditions and the limits of the demonstration.",
+      "reference": "paper",
+      "reports": {
+        "20c1936ee4e631cd6df1e05bf264c63c": {
+          "publisher": "Advanced Functional Materials",
+          "headline": "Scalable Manufacturing of Hydrogel Composite With Catch‐Bond Effect for Impact Protection",
+          "phrase": "Scalable Manufacturing",
+          "role": "Original study",
+          "note": "Puts the manufacturing method first. Commercial performance would require further testing."
+        },
+        "c72f9d0df8ea6cc2ebbc65c94ef4b40d": {
+          "publisher": "Ars Technica",
+          "headline": "Eggs survive 13-meter drop thanks to sponge soaked in hydrogel",
+          "phrase": "Eggs survive",
+          "role": "Science reporting",
+          "note": "Leads with the most memorable demonstration. Its everyday analogy introduces a separate factual question."
+        }
+      },
+      "agreements": {
+        "Eggs survived a drop of about 13 metres in the team’s test.": "The article describes the experiment in the paper. It reports no separate drop test."
+      },
+      "alternative": "Researchers report that a gel-filled sponge protected eggs dropped about 13 metres",
+      "question": "How well would the same material protect different objects after repeated impacts?"
+    }
+  }
+}

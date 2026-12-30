@@ -145,9 +145,7 @@ def normalize_entry(entry: dict, feed_title: str, feed_url: str, run_id: str) ->
     }
 
 
-def main():
-    con = duckdb.connect(DB_PATH)
-
+def create_raw_table(con):
     con.execute("CREATE SCHEMA IF NOT EXISTS bronze")
     con.execute("""
         CREATE TABLE IF NOT EXISTS bronze.rss_raw (
@@ -165,6 +163,11 @@ def main():
             pipeline_run_id VARCHAR
         )
     """)
+
+
+def main():
+    con = duckdb.connect(DB_PATH)
+    create_raw_table(con)
     print("Table bronze.rss_raw ready.")
 
     pipeline_run_id = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
@@ -215,4 +218,21 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Collect RSS feeds for SmartNews")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--edition", action="store_true", help="Stage editorial feeds locally")
+    mode.add_argument("--verify-edition", type=Path, help="Match a reviewed edition to local feeds")
+    args = parser.parse_args()
+    if args.edition or args.verify_edition:
+        if __package__:
+            from . import editorial_feeds
+        else:
+            import editorial_feeds
+        if args.verify_edition:
+            editorial_feeds.verify(args.verify_edition)
+        else:
+            raise SystemExit(editorial_feeds.collect(create_raw_table))
+    else:
+        main()

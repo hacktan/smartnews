@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { api } from "@/lib/api";
-import { covers, font } from "@/lib/editorial";
+import { covers, coverPath, font } from "@/lib/editorial";
 import { frontPage } from "@/lib/front";
-import { ClaimSpotlight, Headlines } from "@/components/front/Headlines";
+import { ClaimSpotlight, Headlines, PreviousEdition } from "@/components/front/Headlines";
 import Archive from "@/components/front/Archive";
 import "@/components/reader/reader.css";
 import "@/components/front/front.css";
@@ -13,10 +13,10 @@ const site = process.env.NEXT_PUBLIC_SITE_URL ?? "https://frontend-chi-brown-98.
 
 export async function generateMetadata(): Promise<Metadata> {
   const [lead] = frontPage(await api.home()).ranked;
-  const [cover, alt] = covers[lead?.entry_id] ?? ["press", "A magnifying glass over a newspaper."];
+  const [, alt] = covers[lead?.entry_id] ?? ["press", "A magnifying glass over a newspaper."];
   const title = "SmartNews — Top stories, sources and claim reviews";
   const description = "Read the top stories by impact, compare the publishers behind them and check the evidence for individual claims.";
-  const image = new URL(`/illustrations/${cover}.webp`, site).href;
+  const image = new URL(`${coverPath(lead?.entry_id)}.webp`, site).href;
   return {
     title: { absolute: title },
     description,
@@ -24,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       type: "website", siteName: "SmartNews", url: site, title,
       description: lead ? `Lead story · ${lead.title}` : description,
-      images: [{ url: image, width: 1152, height: 768, alt: `SmartNews illustration. ${alt}` }],
+      images: [{ url: image, alt }],
     },
     twitter: { card: "summary_large_image", title, description: lead?.title ?? description, images: [image] },
   };
@@ -43,6 +43,7 @@ export default async function HomePage() {
     <div className={`news-front ${font.variable}`}>
       <Headlines ranked={page.ranked} edition={page.edition} reviews={reviews} />
       <ClaimSpotlight reviews={reviews} />
+      <PreviousEdition stories={home.previous_stories} reviews={reviews} />
       <Archive page={page} topics={home.trending_topics ?? []} clusters={clusters}
         blindSpots={blindSpots} narratives={narratives} />
     </div>

@@ -194,6 +194,7 @@ class TrendingTopic(BaseModel):
 
 class HomeResponse(BaseModel):
     top_stories: list[ArticleCard]
+    previous_stories: list[ArticleCard] = []
     low_hype_picks: list[ArticleCard]
     trending_topics: list[TrendingTopic]
     latest_briefs: list[ArticleCard]

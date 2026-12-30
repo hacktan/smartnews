@@ -6,19 +6,19 @@ import Icon from "./Icon";
 interface Props {
   src: string;
   alt: string;
-  credit: string;
-  illustration: boolean;
+  credit: React.ReactNode;
+  local: boolean;
 }
 
-export default function LeadImage({ src, alt, credit, illustration }: Props) {
+export default function LeadImage({ src, alt, credit, local }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [expanded, setExpanded] = useState(false);
   const [failed, setFailed] = useState(false);
   const small = src.replace(".webp", "-small.webp");
 
   if (failed) {
-    if (illustration) return null;
-    return <LeadImage src="/illustrations/press.webp" illustration
+    if (local) return null;
+    return <LeadImage src="/illustrations/press.webp" local
       alt="A magnifying glass over printed newspapers." credit="AI illustration by SmartNews" />;
   }
 
@@ -30,10 +30,10 @@ export default function LeadImage({ src, alt, credit, illustration }: Props) {
       }}>
         {/* Publisher photos stay on their original hosts. Detect failures before hydration too. */}
         <picture>
-          {illustration && <source media="(max-width: 520px)" srcSet={small} />}
+          {local && <source media="(max-width: 520px)" srcSet={small} />}
           <img src={src} width="1152" height="768" alt={alt} fetchPriority="high" referrerPolicy="no-referrer"
-            srcSet={illustration ? `${small} 672w, ${src} 1152w` : undefined}
-            sizes={illustration ? "(max-width: 860px) 91vw, (max-width: 1280px) 44vw, 546px" : undefined}
+            srcSet={local ? `${small} 672w, ${src} 1152w` : undefined}
+            sizes={local ? "(max-width: 860px) 91vw, (max-width: 1280px) 44vw, 546px" : undefined}
             ref={image => { if (image?.complete && !image.naturalWidth) setFailed(true); }}
             onError={() => setFailed(true)} />
         </picture>

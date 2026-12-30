@@ -48,7 +48,7 @@ def check_story(item):
     assert page.contains(f"{count} publisher" + ("s" if count != 1 else "")), path
     if count == 1:
         assert page.contains("Single publisher.") and not page.contains("Shared reporting"), path
-    if item["story_id"].endswith(("20261229", "20261228")):
+    if item["story_id"].endswith(("20261230", "20261229", "20261228")):
         assert not page.contains("Model confidence"), path
     return len(links)
 
@@ -60,8 +60,8 @@ def main():
         pages = dict(zip(links, pool.map(check_page, links)))
         print(f"PASS {len(pages)} distinct home links")
         catalog = api("/categories")["categories"]
-        assert len(catalog) == 13
-        assert sum(c["article_count"] for c in catalog) == 1050
+        assert len(catalog) == 15
+        assert sum(c["article_count"] for c in catalog) == 1068
         for category in catalog:
             path = "/category/" + category["slug"]
             page = pages[path]
@@ -75,11 +75,11 @@ def main():
             assert found["items"] and all(a["category"] == category["label"] for a in found["items"]), path
         missing(API + "/category/unknown-label")
         missing(SITE + "/category/unknown-label")
-        print("PASS 13 category pages, search filters and missing-category responses")
+        print("PASS 15 category pages, search filters and missing-category responses")
         stories = api("/stories?limit=50")["items"]
         counts = list(pool.map(check_story, stories))
-        assert len(stories) == 23 and sum(counts) == 41
-        print("PASS 23 stories and 41 source links in rendered HTML")
+        assert len(stories) == 29 and sum(counts) == 53
+        print("PASS 29 stories and 53 source links in rendered HTML")
     for entry, expected in (
         ("992c15cdc864e1ebea3ea484525abbf3", "Unscored"),
         ("728c63ea422771a273bf5ed9889c507c", "50/100"),

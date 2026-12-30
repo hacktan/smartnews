@@ -1,0 +1,395 @@
+{
+  "date": "2026-12-30",
+  "claim_reviews": "2026-12-30-reviews.json",
+  "coverage": "2026-12-30-coverage.json",
+  "published_at": "2026-12-30T00:36:00Z",
+  "stories": [
+    {
+      "id": "eu-forest-checks-20261230",
+      "title": "EU forest rules trace coffee and cocoa back to the farm",
+      "category": "Climate & Environment",
+      "subtopic": "Forest protection",
+      "image": "/photos/forest.webp",
+      "summary": "From December 30, large and medium-sized operators must show that goods from seven commodities, including coffee and cocoa, meet the EU’s deforestation rules.",
+      "body": [
+        "Take a bag of coffee. For beans covered by the EU deforestation regulation, an operator needs to trace the crop to the plots where it grew. A country of origin alone cannot show whether someone cleared forest there after December 31, 2020.",
+        "The same cutoff applies to covered goods made from cocoa, oil palm, rubber, soya and wood, as well as cattle products. Operators must also establish that production complied with the relevant laws in the country of origin. The EU adopted the regulation in 2023 and staggered the deadlines for applying it.",
+        "The European Commission gives qualifying micro and small businesses established by the end of 2024 until June 30, 2027. Wood products already covered by the EU Timber Regulation follow the earlier deadline. Certain products newly added to the list have a separate start date in December 2027.",
+        "Mongabay spoke to forest specialists about what happens beyond Europe. A supplier could meet European buyers’ requirements on one set of plots while selling goods from recently cleared land elsewhere. Tracking shipments into Europe will tell only part of the story."
+      ],
+      "why": "Importers can check a shipment against land records. Measuring the effect on forests also requires monitoring the land that supplies other markets.",
+      "brief": "**Forests** — EU checks begin for large and medium-sized operators trading in covered goods from coffee to cattle.",
+      "scores": {
+        "importance_score": 0.94,
+        "hype_score": 0.05,
+        "credibility_score": 0.96
+      },
+      "entities": {
+        "European Commission": "ORG",
+        "European Union": "ORG"
+      },
+      "sources": [
+        {
+          "name": "European Commission",
+          "published": "2026-12-17",
+          "url": "https://trade.ec.europa.eu/access-to-markets/en/news/eudr-regulation-takes-effect-30-december-2026",
+          "title": "A timetable for businesses trading in forest-linked goods",
+          "note": "The Commission spells out which operators face a December deadline and lists exceptions by product."
+        },
+        {
+          "name": "Mongabay",
+          "published": "2026-12-29T14:27:34Z",
+          "url": "https://news.mongabay.com/2026/12/europe-is-closing-its-doors-to-deforestation-whether-the-world-can-catch-up-remains-unclear/",
+          "title": "Forest specialists weigh the reach of Europe’s new trade rules",
+          "note": "Interviews and trade data explore how sales to other markets could affect forest protection.",
+          "feed_entry_id": "f593c68077758045061ea9291a42d2f6"
+        }
+      ],
+      "claims": [
+        {
+          "text": "December 30, 2026 is the main start date for large and medium-sized operators.",
+          "support": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "For covered goods, operators must trace production to land that meets the forest cutoff.",
+          "support": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "Small companies follow on June 30, 2027.",
+          "support": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sudan-food-aid-20261229",
+      "title": "UN says food aid reached fewer people in Sudan in November",
+      "category": "World & Geopolitics",
+      "subtopic": "Humanitarian aid",
+      "image": "/photos/sudan.webp",
+      "summary": "The World Food Programme reached fewer people in Sudan in November than in any earlier month of 2026, according to UN News. A figure for cuts affecting 900,000 people spans a longer period.",
+      "body": [
+        "In October the agency reached 3.4 million people. For November, UN News and The Sudan Times report two channels of assistance. About 1.1 million people received food and 897,000 received cash transfers worth a combined $5.6 million.",
+        "The timing of the cuts matters. The opening of the December 29 UN News report ties the loss of support for 900,000 people to the previous month. By November 12, WFP had already put the figure at about 900,000 and described reductions over several months as funding ran short.",
+        "Counting another 900,000 people as newly cut off in November would risk counting the same families twice. WFP also says that most families still receiving rations get enough to cover only half their minimum food needs.",
+        "Fighting complicates deliveries even where funds are available. The figures describe how many people the programme reached, regardless of how much food those families could obtain elsewhere."
+      ],
+      "why": "Headcounts and ration sizes answer different questions. A family can remain on the distribution list while receiving less food than it needs.",
+      "brief": "**Sudan** — UN reports put November food aid coverage at a low for 2026 as funding cuts reduce assistance.",
+      "scores": {
+        "importance_score": 0.92,
+        "hype_score": 0.04,
+        "credibility_score": 0.86
+      },
+      "entities": {
+        "Sudan": "GPE",
+        "World Food Programme": "ORG"
+      },
+      "sources": [
+        {
+          "name": "UN News",
+          "published": "2026-12-29T12:00:00Z",
+          "url": "https://news.un.org/en/story/2026/12/1169086",
+          "title": "UN reports a fall in the number of people receiving food aid",
+          "note": "UN News gives figures for food and cash transfers from the agency’s November brief.",
+          "feed_entry_id": "e5cd540648d3d36fa863f406cd7190c8"
+        },
+        {
+          "name": "The Sudan Times",
+          "published": "2026-12-29",
+          "url": "https://thesudantimes.com/sudan/un-food-aid-sudan-lowest-reach-2026/",
+          "title": "Sudan’s food assistance figures fall short of the monthly target",
+          "note": "The report compares distribution data with an earlier WFP announcement and the planned monthly reach."
+        }
+      ],
+      "claims": [
+        {
+          "text": "November was WFP’s lowest month for people reached in Sudan so far in 2026.",
+          "support": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "Funding cuts removed assistance for 900,000 people in November.",
+          "support": [
+            0
+          ]
+        },
+        {
+          "text": "Most families still getting rations receive half their minimum food needs.",
+          "support": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "station-cooling-restored-20261229",
+      "title": "Astronauts restore the space station’s second cooling loop",
+      "category": "Space & Astronomy",
+      "subtopic": "International Space Station",
+      "image": "/photos/iss.webp",
+      "summary": "Four final connections and a successful pump start brought Loop B back online on December 29. NASA says switching the remaining equipment back on will take several days.",
+      "body": [
+        "Eight days after a cooling loop on the International Space Station went offline, NASA astronaut Anil Menon and Canadian Space Agency astronaut Joshua Kutryk finished connecting the lines that carry ammonia through its replacement pump.",
+        "The repair took three trips outside the station. A stuck fitting held up the work on Christmas Eve. NASA’s December 27 log describes how the crew freed the connection, took out the faulty unit and put the spare in place. Space.com dates that middle step a day earlier.",
+        "On Tuesday, December 29, the pair connected all four fluid lines. Ground controllers started the spare and confirmed that the loop was working normally. The astronauts also moved the old module to a storage platform outside the station before ending their six-hour, 27-minute spacewalk.",
+        "The station uses two external loops to carry heat away. When Loop B went down on December 21, teams switched off some equipment to limit demand on the remaining system. Experiments and other equipment will come back online in stages."
+      ],
+      "why": "The pump restart restores cooling capacity. Individual research teams still need to know when their equipment has power again.",
+      "brief": "**Space station** — A third spacewalk restores Loop B, allowing crews to begin bringing research equipment back online.",
+      "scores": {
+        "importance_score": 0.86,
+        "hype_score": 0.03,
+        "credibility_score": 0.97
+      },
+      "entities": {
+        "International Space Station": "FAC",
+        "Anil Menon": "PERSON",
+        "Joshua Kutryk": "PERSON",
+        "NASA": "ORG"
+      },
+      "sources": [
+        {
+          "name": "NASA",
+          "published": "2026-12-29T18:49:36Z",
+          "url": "https://www.nasa.gov/blogs/spacestation/2026/12/29/astronauts-complete-spacewalk-restore-station-cooling-functionality/",
+          "title": "Ground controllers restart the replacement pump on Loop B",
+          "note": "NASA gives the final spacewalk duration and sets out the work left to restore power.",
+          "feed_entry_id": "fa790e190c28023b6388c5c21c6076ab"
+        },
+        {
+          "name": "Space.com",
+          "published": "2026-12-29",
+          "url": "https://www.space.com/space-exploration/international-space-station/watch-live-as-2-astronauts-finish-coolant-pump-fix-on-iss-spacewalk-today",
+          "title": "A three-spacewalk repair ends with a pump test",
+          "note": "The account follows the crew’s exchanges with Mission Control and revisits a fitting that delayed the swap.",
+          "feed_entry_id": "15f472d9f0ca8cf3cf08c1b255ebb755"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Controllers restarted the replacement pump and Loop B returned to normal operation.",
+          "support": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "The astronauts removed the failed pump on December 26.",
+          "support": [
+            1
+          ]
+        },
+        {
+          "text": "Menon and Kutryk connected four fluid lines on the final spacewalk.",
+          "support": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "us-home-prices-october-20261229",
+      "title": "US home prices slip in October but stay above last year’s level",
+      "category": "Business & Markets",
+      "subtopic": "US housing",
+      "image": "/photos/house.webp",
+      "summary": "The federal housing index fell 0.6% in a month and rose 1.5% in a year. A second national index also showed annual growth, at a slower pace than in September.",
+      "body": [
+        "Compare a US home with its price a month earlier and the market looks weaker. Compare it with the previous autumn and the direction flips. Both results appear in the Federal Housing Finance Agency’s December 29 release.",
+        "The FHFA’s seasonally adjusted measure fell 0.6% between September and October. The agency also revised September’s monthly change to a gain of 0.1% after initially reporting no change. Over the year to October, its national index rose 1.5%.",
+        "The S&P Cotality Case-Shiller national index put the annual increase at 1.9%, down from 2.1% in September. The published annual figures use the unadjusted series. The two providers produce separate estimates, so comparing their annual rates is more useful than setting the monthly decline beside the annual gain.",
+        "One gap in the city figures illustrates how reports can change after publication. Delays in recording transactions in Wayne County left S&P without enough data for a valid October reading for Detroit. It did publish an updated September figure."
+      ],
+      "why": "National figures can mask gaps in local records. A buyer looking at Detroit would need a later release before drawing conclusions about October from that city’s index.",
+      "brief": "**Housing** — FHFA reports a monthly fall in US home prices while two national measures show gains over the year.",
+      "scores": {
+        "importance_score": 0.83,
+        "hype_score": 0.03,
+        "credibility_score": 0.96
+      },
+      "entities": {
+        "Federal Housing Finance Agency": "ORG",
+        "S&P Dow Jones Indices": "ORG",
+        "Detroit": "GPE"
+      },
+      "sources": [
+        {
+          "name": "Federal Housing Finance Agency",
+          "published": "2026-12-29",
+          "url": "https://www.fhfa.gov/reports/house-price-index/2026/12",
+          "title": "Federal index shows a monthly dip and a year of modest gains",
+          "note": "FHFA gives the October reading and revises the previous month’s estimate."
+        },
+        {
+          "name": "S&P Dow Jones Indices",
+          "published": "2026-12-29",
+          "url": "https://press.spglobal.com/2026-12-29-S-P-Cotality-Case-Shiller-Index-Reports-Annual-Gain-in-October-2026",
+          "title": "Case-Shiller national growth slows as a city reading is delayed",
+          "note": "The index provider compares annual gains and explains why October’s Detroit update is missing."
+        }
+      ],
+      "claims": [
+        {
+          "text": "FHFA’s national index fell 0.6% between September and October.",
+          "support": [
+            0
+          ]
+        },
+        {
+          "text": "Both national measures put October prices above October 2025 levels.",
+          "support": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "The Case-Shiller index shows a 1.9% annual rise in home prices.",
+          "support": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "everton-city-draw-20261229",
+      "title": "Rulli’s double save holds Everton to a draw on his league debut",
+      "category": "Sports",
+      "subtopic": "Premier League",
+      "image": "/photos/stadium.webp",
+      "summary": "Gerónimo Rulli replaced Gianluigi Donnarumma in goal for Manchester City. A quick double save helped earn a point at Hill Dickinson Stadium, where Everton ended a run of three league defeats.",
+      "body": [
+        "On his first Premier League start, Rulli faced his biggest test in the space of a few seconds. He blocked a shot from Tyrique George through a crowded area. When the loose ball fell to Charly Alcaraz, Rulli got across to keep out the follow-up from close range.",
+        "Everton came close again when Kiernan Dewsbury-Hall hit the crossbar. Neither side found a way through on Tuesday night, leaving the home team with a clean sheet after three straight defeats.",
+        "City manager Enzo Maresca had put Donnarumma on the bench. Rulli’s performance gave the decision immediate significance, even as City’s lack of a goal limited the visitors to one point.",
+        "The Guardian counts two points dropped by City in the title race. Sky Sports credits the goalkeeper with earning one. The difference comes down to whether the comparison is with a win or with what could have happened had Alcaraz scored."
+      ],
+      "why": "The result leaves City with a selection decision in goal. The team sheet establishes who started at Everton, while the next selection will show whether Maresca sticks with Rulli.",
+      "brief": "**Premier League** — Gerónimo Rulli saves twice in quick succession as Everton and Manchester City draw 0–0.",
+      "scores": {
+        "importance_score": 0.7,
+        "hype_score": 0.07,
+        "credibility_score": 0.97
+      },
+      "entities": {
+        "Everton": "ORG",
+        "Manchester City": "ORG",
+        "Gerónimo Rulli": "PERSON",
+        "Gianluigi Donnarumma": "PERSON"
+      },
+      "sources": [
+        {
+          "name": "The Guardian",
+          "published": "2026-12-29T22:22:14Z",
+          "url": "https://www.theguardian.com/football/2026/dec/29/everton-manchester-city-premire-league-match-report",
+          "title": "City miss a chance to gain ground as Rulli takes over in goal",
+          "note": "Andy Hunter reports from Hill Dickinson Stadium on the team change and the chance Everton nearly took.",
+          "feed_entry_id": "27e87a3dc0d3cc67c425f127cbe124d9"
+        },
+        {
+          "name": "Sky Sports",
+          "published": "2026-12-29T23:30:00Z",
+          "url": "https://www.skysports.com/football/everton-vs-man-city/report/559617",
+          "title": "Two first-half stops give City a clean sheet at Everton",
+          "note": "The match report and highlights focus on how the goalkeeper dealt with Everton’s best chance."
+        }
+      ],
+      "claims": [
+        {
+          "text": "Everton and Manchester City drew 0–0 at Hill Dickinson Stadium.",
+          "support": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "Rulli started in place of Donnarumma for his Premier League debut.",
+          "support": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "Rulli stopped a close-range effort from Alcaraz.",
+          "support": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hydrogel-egg-drop-20261229",
+      "title": "How a sponge filled with gel protected eggs in a 13-metre fall",
+      "category": "Science & Research",
+      "subtopic": "Materials science",
+      "image": "/photos/egg.webp",
+      "summary": "Researchers report that eggs survived a drop of roughly four storeys with a cushion made from a porous sponge and a water-rich gel. A familiar kitchen analogy in the coverage gets the physics backwards.",
+      "body": [
+        "An egg hitting the ground needs to lose its energy quickly without concentrating the force on a fragile shell. In a paper in Advanced Functional Materials, Lin and colleagues describe a material that forms extra molecular connections during an impact.",
+        "The researchers formed the gel inside a sponge and sealed the composite in plastic film. The sponge holds the gel in place. The temporary connections help the material absorb energy during a sudden blow. Eggs survived a drop of about 13 metres in the team’s demonstration.",
+        "The authors also report that the sealed composite retained its impact resistance for more than six months. The egg test alone cannot establish how the material would perform in a helmet or how it would hold up to repeated impacts in daily use.",
+        "One detail in the Ars Technica account deserves a separate check. It uses ketchup as an example of a fluid that thickens when its layers slide past each other faster. Measurements of commercial and homemade ketchups found the opposite. They flowed more readily as the shear rate rose. That comparison belongs to the coverage and has no bearing on whether the eggs broke."
+      ],
+      "why": "The sponge offers a practical way to hold the gel in place. The next question for a manufacturer is how the protection changes with temperature, repeated use and different loads.",
+      "brief": "**Materials** — A team reports an egg surviving a 13-metre drop and tests how long its gel-filled cushion retains protection.",
+      "scores": {
+        "importance_score": 0.64,
+        "hype_score": 0.1,
+        "credibility_score": 0.9
+      },
+      "entities": {
+        "Advanced Functional Materials": "ORG",
+        "Ars Technica": "ORG"
+      },
+      "sources": [
+        {
+          "name": "Advanced Functional Materials",
+          "published": "2026-12-24",
+          "url": "https://doi.org/10.1002/adfm.80485",
+          "title": "A sealed gel and sponge composite absorbs impact energy",
+          "note": "The research team describes its design, an egg-drop demonstration and tests after storage."
+        },
+        {
+          "name": "Ars Technica",
+          "published": "2026-12-29T18:10:01Z",
+          "url": "https://arstechnica.com/science/2026/12/eggs-survive-13-meter-drop-thanks-to-sponge-soaked-in-hydrogel/",
+          "title": "The materials science behind a high-altitude egg drop",
+          "note": "The report explains the demonstration and adds a comparison with an everyday kitchen ingredient.",
+          "feed_entry_id": "c72f9d0df8ea6cc2ebbc65c94ef4b40d"
+        }
+      ],
+      "claims": [
+        {
+          "text": "Eggs survived a drop of about 13 metres in the team’s test.",
+          "support": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "The sealed composite retained impact resistance for more than six months.",
+          "support": [
+            0
+          ]
+        },
+        {
+          "text": "Tomato ketchup thickens as the shear rate increases.",
+          "support": [
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

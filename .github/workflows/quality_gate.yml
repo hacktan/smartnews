@@ -30,6 +30,11 @@ jobs:
       - name: Install deps
         run: uv sync --frozen --project api
 
+      - name: Test RSS and Atom intake offline
+        run: >-
+          uv run --no-project --with duckdb==1.5.1 --with httpx==0.28.1 --with lxml==6.0.2
+          --with feedparser==6.0.12 --with python-dotenv==1.2.2 python tests/test_editorial_feeds.py
+
       - name: Install and verify the production edition
         run: python api/install_release.py
 
@@ -60,7 +65,7 @@ jobs:
         run: python tests/contract_api.py http://127.0.0.1:8000
 
       - name: Check the published edition
-        run: python tests/check_edition.py editions/2026-12-29.json
+        run: python tests/check_edition.py editions/2026-12-30.json
 
       - name: Upload API log on failure
         if: failure()

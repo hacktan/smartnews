@@ -1,3 +1,4 @@
+import { photoMetadata } from "@/lib/editorial";
 import Reader from "@/components/reader/Reader";
 import { api, NotFoundError } from "@/lib/api";
 import type { Metadata } from "next";
@@ -20,10 +21,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   try {
     const a = await api.article(id);
-    return {
-      title: a.title,
-      description: a.ai_summary?.slice(0, 180) || `Sources, framing and evidence for ${a.title}`,
-    };
+    const title = a.title;
+    const description = a.ai_summary?.slice(0, 180) || `Sources, framing and evidence for ${a.title}`;
+    return { title, description, ...photoMetadata(id, title, description) };
   } catch {
     return { title: "Article" };
   }

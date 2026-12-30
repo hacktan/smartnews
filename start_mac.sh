@@ -2,7 +2,10 @@
 # Serve an existing snapshot on loopback. No pipeline, API billing or remote sync.
 set -euo pipefail
 cd "$(dirname "$0")"
-edition="$PWD/data/edition/smartnews-20261229-r5.duckdb"
+edition="$PWD/data/edition/smartnews-20261230-local.duckdb"
+if [[ ! -s "$edition" ]]; then
+    edition="$PWD/data/edition/smartnews-20261229-r5.duckdb"
+fi
 if [[ ! -s "$edition" ]]; then
     edition="$PWD/data/edition/smartnews-20261229-r4.duckdb"
 fi

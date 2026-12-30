@@ -83,6 +83,9 @@ def check(edition, api, site):
         assert article["title"] == detail["compiled_title"] == story["title"]
         assert article["full_text"] == detail["compiled_body"] == "\n\n".join(story["body"])
         assert article["link"].endswith("/story/" + key)
+        if story.get("image"):
+            assert article["image_url"] == story["image"], key
+            assert detail["claim_review"]["analysis"]["reviewed_on"], key
         urls = {s["url"] for s in story["sources"]}
         assert {a["link"] for a in article["related_articles"]} == urls
         assert {a["link"] for a in detail["source_articles"]} == urls

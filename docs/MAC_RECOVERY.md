@@ -8,7 +8,8 @@ has no scheduled trigger. Leave bulk jobs off during recovery.
 
 Run `./start_mac.sh` from the repository root with Node.js, npm, uv and a working
 copy of the database. The script prefers an explicit absolute `DB_PATH`, then
-the reviewed `data/edition/smartnews-20261229-r5.duckdb`, the earlier
+the latest `data/edition/smartnews-20261230-local.duckdb`, the reviewed
+`data/edition/smartnews-20261229-r5.duckdb`, the earlier
 `data/edition/smartnews-20261229-r4.duckdb`,
 `data/edition/smartnews-20261229-r3.duckdb`,
 `data/edition/smartnews-20261229-r2.duckdb` and `data/edition/smartnews-20261229.duckdb`
@@ -32,6 +33,14 @@ python3 tests/contract_api.py http://127.0.0.1:8000
 python3 tests/smoke_frontend.py http://127.0.0.1:3000 --api http://127.0.0.1:8000
 (cd frontend && FRONTEND_BASE_URL=http://127.0.0.1:3000 API_BASE_URL=http://127.0.0.1:8000 npm run test:e2e)
 ```
+
+## December 30 edition
+
+The [feed intake and review guide](EDITORIAL_FEEDS.md) describes the current Mac
+workflow. Six digests across six categories add 18 checked claims. The snapshot
+has 15 categories, 1,068 article cards, 29 compiled stories and 53 story links.
+Run `python3 tests/check_edition.py editions/2026-12-30.json --site http://127.0.0.1:3000`
+after starting the preview. The following sections document the preceding snapshot.
 
 ## Reviewed chat edition
 
@@ -97,7 +106,7 @@ python3 tests/check_edition.py editions/2026-12-29.json --site http://127.0.0.1:
 
 For another date, pass the previous reviewed snapshot with `--archive` so
 earlier editions remain available. Use a unique file name for each release
-asset and update the Render start command after review. Building locally
+asset and update the pinned installer after review. Building locally
 does not upload data, trigger a deployment, schedule jobs or call a model.
 
 ## Optional API preview for one story

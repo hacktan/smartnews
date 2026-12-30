@@ -123,6 +123,7 @@ export interface TrendingTopic {
 
 export interface HomeResponse {
   top_stories: ArticleCard[];
+  previous_stories?: ArticleCard[];
   low_hype_picks: ArticleCard[];
   trending_topics: TrendingTopic[];
   latest_briefs: ArticleCard[];

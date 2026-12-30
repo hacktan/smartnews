@@ -49,6 +49,14 @@ def validate(story):
         raise ValueError("Check source names and domains")
     if not re.fullmatch(r"[a-z0-9-]+", story["id"]) or not story["title"].strip():
         raise ValueError("Invalid story ID or title")
+    if "image" in story:
+        image = story["image"]
+        if (not re.fullmatch(r"/photos/[a-z0-9-]+[.]webp", image)
+                or not (Path(__file__).resolve().parents[1] / "frontend/public" / image[1:]).is_file()):
+            raise ValueError(f"Missing licensed editorial photo: {image}")
+    for source in sources:
+        if "feed_entry_id" in source and source["feed_entry_id"] != uid(source["url"]):
+            raise ValueError("Feed item and published URL differ")
     scores = story["scores"]
     if (set(scores) != {"importance_score", "credibility_score", "hype_score"}
             or any(type(v) not in (int, float) or not 0 <= v <= 1 for v in scores.values())):
@@ -70,6 +78,8 @@ def add_article(db, story, now, entry, name, title, summary, url, published, rel
                   subtopic=story["subtopic"], published_at=published,
                   publish_date=published.date(), link=url, language="en",
                   updated_at=now, **scores)
+    if body and story.get("image"):
+        common["image_url"] = story["image"]
     insert(db, "category_feeds", **common, summary_snippet=summary)
     if body:
         words = len(body.split())

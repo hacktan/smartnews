@@ -1,0 +1,455 @@
+{
+  "reviewed_on": "2026-12-30",
+  "articles": {},
+  "references": {
+    "eu": {
+      "title": "European Commission · Who must comply and when",
+      "url": "https://trade.ec.europa.eu/access-to-markets/en/news/eudr-regulation-takes-effect-30-december-2026",
+      "kind": "official_record"
+    },
+    "eudr": {
+      "title": "European Commission · Deforestation rules and product scope",
+      "url": "https://environment.ec.europa.eu/topics/forests/eu-deforestation-regulation-eudr_en",
+      "kind": "official_record"
+    },
+    "un": {
+      "title": "UN News · December 29 account of WFP’s November brief",
+      "url": "https://news.un.org/en/story/2026/12/1169086",
+      "kind": "reporting"
+    },
+    "wfp": {
+      "title": "WFP · November 12 statement on cuts over several months",
+      "url": "https://www.wfp.org/news/world-food-programme-executive-director-calls-end-fighting-sudan",
+      "kind": "official_record"
+    },
+    "wfp2": {
+      "title": "WFP · Sudan programme, ration sizes and funding gap",
+      "url": "https://www.wfp.org/emergencies/sudan",
+      "kind": "official_record"
+    },
+    "iss": {
+      "title": "NASA · December 29 spacewalk and cooling status",
+      "url": "https://www.nasa.gov/blogs/spacestation/2026/12/29/astronauts-complete-spacewalk-restore-station-cooling-functionality/",
+      "kind": "official_record"
+    },
+    "swap": {
+      "title": "NASA · December 27 spacewalk log and pump removal",
+      "url": "https://www.nasa.gov/blogs/spacestation/2026/12/27/spacewalkers-successfully-install-spare-pump-module/",
+      "kind": "official_record"
+    },
+    "house": {
+      "title": "FHFA · December release of the US House Price Index",
+      "url": "https://www.fhfa.gov/reports/house-price-index/2026/12",
+      "kind": "official_record"
+    },
+    "sp": {
+      "title": "S&P Dow Jones Indices · October national and city index tables",
+      "url": "https://press.spglobal.com/2026-12-29-S-P-Cotality-Case-Shiller-Index-Reports-Annual-Gain-in-October-2026",
+      "kind": "official_record"
+    },
+    "city": {
+      "title": "Manchester City · Final score and match report from Everton",
+      "url": "https://www.mancity.com/news/mens/everton-v-city-29-december-2026-63934169",
+      "kind": "official_record"
+    },
+    "team": {
+      "title": "Manchester City · Starting lineups and substitutes",
+      "url": "https://www.mancity.com/news/mens/everton-v-city-team-news-december-29-63934163",
+      "kind": "official_record"
+    },
+    "paper": {
+      "title": "Lin and colleagues · Hydrogel impact protection experiment",
+      "url": "https://doi.org/10.1002/adfm.80485",
+      "kind": "study"
+    },
+    "ket": {
+      "title": "Rheological properties of tomato ketchup · 2019 viscosity measurements",
+      "url": "https://doi.org/10.5219/1161",
+      "kind": "study"
+    }
+  },
+  "stories": {
+    "eu-forest-checks-20261230": {
+      "title": "EU forest rules trace coffee and cocoa back to the farm",
+      "claims": [
+        {
+          "text": "December 30, 2026 is the main start date for large and medium-sized operators.",
+          "origin": "report",
+          "reports": {
+            "European Commission": {
+              "stance": "supports",
+              "note": "Lists the first group of operators."
+            },
+            "Mongabay": {
+              "stance": "supports",
+              "note": "Reports the same start date."
+            }
+          },
+          "assessment": "supported",
+          "reason": "The Commission distinguishes the date the duties apply from the earlier adoption of the law.",
+          "checks": {
+            "eu": "supports",
+            "eudr": "supports"
+          }
+        },
+        {
+          "text": "For covered goods, operators must trace production to land that meets the forest cutoff.",
+          "origin": "report",
+          "reports": {
+            "European Commission": {
+              "stance": "supports",
+              "note": "Lists the traceability requirements."
+            },
+            "Mongabay": {
+              "stance": "supports",
+              "note": "Describes the plot-level check."
+            }
+          },
+          "assessment": "supported",
+          "reason": "The cutoff is the end of 2020. Operators also have to check legality in the country of production.",
+          "checks": {
+            "eu": "supports"
+          }
+        },
+        {
+          "text": "Small companies follow on June 30, 2027.",
+          "origin": "report",
+          "reports": {
+            "European Commission": {
+              "stance": "context",
+              "note": "Lists qualifications by date of establishment and product."
+            },
+            "Mongabay": {
+              "stance": "supports",
+              "note": "Gives the June date in its summary."
+            }
+          },
+          "assessment": "needs_context",
+          "reason": "That date applies to qualifying businesses established by December 31, 2024. The earlier deadline still covers certain timber products, and some newly listed goods have a later one.",
+          "checks": {
+            "eu": "context"
+          }
+        }
+      ],
+      "source_ids": [
+        "a124a4a56dff412325a329e54e3aebbc",
+        "f593c68077758045061ea9291a42d2f6"
+      ]
+    },
+    "sudan-food-aid-20261229": {
+      "title": "UN says food aid reached fewer people in Sudan in November",
+      "claims": [
+        {
+          "text": "November was WFP’s lowest month for people reached in Sudan so far in 2026.",
+          "origin": "report",
+          "reports": {
+            "UN News": {
+              "stance": "supports",
+              "note": "Attributes the ranking to WFP’s brief."
+            },
+            "The Sudan Times": {
+              "stance": "supports",
+              "note": "Cites the same UN figures."
+            }
+          },
+          "assessment": "unverified",
+          "reason": "Both reports give October and November figures. The public WFP records reviewed here lack the complete January–November series needed to check the ranking independently.",
+          "checks": {
+            "un": "context",
+            "wfp": "context"
+          }
+        },
+        {
+          "text": "Funding cuts removed assistance for 900,000 people in November.",
+          "origin": "report",
+          "reports": {
+            "UN News": {
+              "stance": "supports",
+              "note": "Places the cuts in the previous month."
+            },
+            "The Sudan Times": {
+              "stance": "context",
+              "note": "Links the estimate to a November 12 announcement."
+            }
+          },
+          "assessment": "needs_context",
+          "reason": "WFP had already reported an estimated 900,000 losses over several months on November 12. The agency’s programme page also describes cuts extending through year-end. A November-only total is unclear.",
+          "checks": {
+            "wfp": "context",
+            "wfp2": "context"
+          }
+        },
+        {
+          "text": "Most families still getting rations receive half their minimum food needs.",
+          "origin": "report",
+          "reports": {
+            "The Sudan Times": {
+              "stance": "supports",
+              "note": "Attributes the ration size to WFP."
+            }
+          },
+          "assessment": "supported",
+          "reason": "The agency describes the rations it provides in these terms. The figure concerns programme support and says nothing about other food available to a household.",
+          "checks": {
+            "wfp2": "supports"
+          }
+        }
+      ],
+      "source_ids": [
+        "83aede34cae18305d26c508a00fec7d9",
+        "e5cd540648d3d36fa863f406cd7190c8"
+      ]
+    },
+    "station-cooling-restored-20261229": {
+      "title": "Astronauts restore the space station’s second cooling loop",
+      "claims": [
+        {
+          "text": "Controllers restarted the replacement pump and Loop B returned to normal operation.",
+          "origin": "report",
+          "reports": {
+            "NASA": {
+              "stance": "supports",
+              "note": "Reports a successful start."
+            },
+            "Space.com": {
+              "stance": "supports",
+              "note": "Describes Mission Control’s confirmation."
+            }
+          },
+          "assessment": "supported",
+          "reason": "NASA states that the repaired loop is operating normally and gives a separate timetable for restoring power to equipment.",
+          "checks": {
+            "iss": "supports"
+          }
+        },
+        {
+          "text": "The astronauts removed the failed pump on December 26.",
+          "origin": "report",
+          "reports": {
+            "NASA": {
+              "stance": "disputes",
+              "note": "NASA’s completion report dates the removal to December 27."
+            },
+            "Space.com": {
+              "stance": "supports",
+              "note": "Dates the swap to December 26 in its account of the second spacewalk."
+            }
+          },
+          "assessment": "contradicted",
+          "reason": "NASA’s log published on December 27 describes the astronauts removing and stowing the failed module that day. Its December 29 recap gives the same date. The discrepancy concerns the swap, two days before the restart.",
+          "checks": {
+            "swap": "disputes",
+            "iss": "disputes"
+          }
+        },
+        {
+          "text": "Menon and Kutryk connected four fluid lines on the final spacewalk.",
+          "origin": "report",
+          "reports": {
+            "NASA": {
+              "stance": "supports",
+              "note": "Records the four connections."
+            },
+            "Space.com": {
+              "stance": "supports",
+              "note": "Explains that the lines carry ammonia."
+            }
+          },
+          "assessment": "supported",
+          "reason": "The December 29 operations report names both spacewalkers and gives the number of lines connected.",
+          "checks": {
+            "iss": "supports"
+          }
+        }
+      ],
+      "source_ids": [
+        "15f472d9f0ca8cf3cf08c1b255ebb755",
+        "fa790e190c28023b6388c5c21c6076ab"
+      ]
+    },
+    "us-home-prices-october-20261229": {
+      "title": "US home prices slip in October but stay above last year’s level",
+      "claims": [
+        {
+          "text": "FHFA’s national index fell 0.6% between September and October.",
+          "origin": "report",
+          "reports": {
+            "Federal Housing Finance Agency": {
+              "stance": "supports",
+              "note": "Gives the seasonally adjusted monthly change."
+            }
+          },
+          "assessment": "supported",
+          "reason": "The federal release reports a decline of six tenths of a percent for the month. Its revision concerns September’s earlier estimate.",
+          "checks": {
+            "house": "supports"
+          }
+        },
+        {
+          "text": "Both national measures put October prices above October 2025 levels.",
+          "origin": "report",
+          "reports": {
+            "Federal Housing Finance Agency": {
+              "stance": "supports",
+              "note": "Reports a 1.5% annual gain."
+            },
+            "S&P Dow Jones Indices": {
+              "stance": "supports",
+              "note": "Reports a 1.9% annual gain."
+            }
+          },
+          "assessment": "supported",
+          "reason": "Both published annual rates are positive. Their 0.4 percentage point difference compares separate indexes over the same year.",
+          "checks": {
+            "house": "supports",
+            "sp": "supports"
+          }
+        },
+        {
+          "text": "The Case-Shiller index shows a 1.9% annual rise in home prices.",
+          "origin": "report",
+          "reports": {
+            "S&P Dow Jones Indices": {
+              "stance": "supports",
+              "note": "Leads with the national annual rate."
+            }
+          },
+          "assessment": "needs_context",
+          "reason": "The reported gain is in current dollars. The same release says home prices fell after accounting for inflation. A nominal price increase alone cannot establish a rise in purchasing power.",
+          "checks": {
+            "sp": "context"
+          }
+        }
+      ],
+      "source_ids": [
+        "6329f905f08e15ff282cb8a0456e57a2",
+        "680d7f5b46d6d5e5c6845fbc0cdbaabf"
+      ]
+    },
+    "everton-city-draw-20261229": {
+      "title": "Rulli’s double save holds Everton to a draw on his league debut",
+      "claims": [
+        {
+          "text": "Everton and Manchester City drew 0–0 at Hill Dickinson Stadium.",
+          "origin": "report",
+          "reports": {
+            "The Guardian": {
+              "stance": "supports",
+              "note": "Describes the goalless draw from the ground."
+            },
+            "Sky Sports": {
+              "stance": "supports",
+              "note": "Gives the score and venue."
+            }
+          },
+          "assessment": "supported",
+          "reason": "The club’s final match report records a draw with neither team scoring.",
+          "checks": {
+            "city": "supports"
+          }
+        },
+        {
+          "text": "Rulli started in place of Donnarumma for his Premier League debut.",
+          "origin": "report",
+          "reports": {
+            "The Guardian": {
+              "stance": "supports",
+              "note": "Describes Donnarumma watching from the bench."
+            },
+            "Sky Sports": {
+              "stance": "supports",
+              "note": "Identifies Rulli’s first Premier League appearance."
+            }
+          },
+          "assessment": "supported",
+          "reason": "The team announcement names Rulli as the starting goalkeeper. City’s final report confirms that he played his first league match in England.",
+          "checks": {
+            "team": "supports",
+            "city": "supports"
+          }
+        },
+        {
+          "text": "Rulli stopped a close-range effort from Alcaraz.",
+          "origin": "report",
+          "reports": {
+            "The Guardian": {
+              "stance": "supports",
+              "note": "Singles out the save from Carlos Alcaraz."
+            },
+            "Sky Sports": {
+              "stance": "supports",
+              "note": "Shows the second stop against Charly Alcaraz."
+            }
+          },
+          "assessment": "supported",
+          "reason": "City’s match report traces the rebound from George’s shot to Alcaraz. Carlos and Charly refer to the same Everton player.",
+          "checks": {
+            "city": "supports"
+          }
+        }
+      ],
+      "source_ids": [
+        "27e87a3dc0d3cc67c425f127cbe124d9",
+        "a710a1eaf33bad6c6d8da9e2d15d4055"
+      ]
+    },
+    "hydrogel-egg-drop-20261229": {
+      "title": "How a sponge filled with gel protected eggs in a 13-metre fall",
+      "claims": [
+        {
+          "text": "Eggs survived a drop of about 13 metres in the team’s test.",
+          "origin": "report",
+          "reports": {
+            "Advanced Functional Materials": {
+              "stance": "supports",
+              "note": "Reports the approximate drop height."
+            },
+            "Ars Technica": {
+              "stance": "supports",
+              "note": "Describes the egg demonstration."
+            }
+          },
+          "assessment": "supported",
+          "reason": "The authors describe intact eggs after the fall. This supports a result under their test conditions. Independent replication would strengthen the evidence.",
+          "checks": {
+            "paper": "supports"
+          }
+        },
+        {
+          "text": "The sealed composite retained impact resistance for more than six months.",
+          "origin": "report",
+          "reports": {
+            "Advanced Functional Materials": {
+              "stance": "supports",
+              "note": "Reports a storage result for the material."
+            }
+          },
+          "assessment": "supported",
+          "reason": "The authors report retained protection with the gel inside the sponge and the composite enclosed in plastic film. The result covers the tested configuration.",
+          "checks": {
+            "paper": "supports"
+          }
+        },
+        {
+          "text": "Tomato ketchup thickens as the shear rate increases.",
+          "origin": "report",
+          "reports": {
+            "Ars Technica": {
+              "stance": "supports",
+              "note": "Uses ketchup as an example of shear thickening."
+            }
+          },
+          "assessment": "contradicted",
+          "reason": "A study of commercial and homemade ketchup at 22°C found shear thinning in every sample tested. Apparent viscosity fell as the shear rate increased. The error concerns the analogy in the news report, separate from the hydrogel experiment.",
+          "checks": {
+            "ket": "disputes"
+          }
+        }
+      ],
+      "source_ids": [
+        "20c1936ee4e631cd6df1e05bf264c63c",
+        "c72f9d0df8ea6cc2ebbc65c94ef4b40d"
+      ]
+    }
+  }
+}

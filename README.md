@@ -8,6 +8,7 @@ Tagline: "News that checks its claims"
 
 ## Quick Links
 
+- [docs/EDITORIAL_FEEDS.md](docs/EDITORIAL_FEEDS.md) - free Mac feed intake, source checks, photos and editorial releases
 - [docs/FRONT_PAGE.md](docs/FRONT_PAGE.md) - edition ranking, claim links, and publishing checks
 - [docs/CLAIM_REVIEWS.md](docs/CLAIM_REVIEWS.md) - evidence rules, coverage, corrections and tests
 - [docs/READER.md](docs/READER.md) - article layouts, headline context, artwork and mobile checks

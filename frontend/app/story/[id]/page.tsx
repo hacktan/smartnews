@@ -1,3 +1,4 @@
+import { photoMetadata } from "@/lib/editorial";
 import Reader from "@/components/reader/Reader";
 import { api, NotFoundError } from "@/lib/api";
 import type { CompiledStoryDetail } from "@/lib/types";
@@ -21,10 +22,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   try {
     const story = await api.compiledStory(id);
-    return {
-      title: story.compiled_title ?? "Story",
-      description: story.compiled_summary?.slice(0, 180) || "Compare the original reports and review claim evidence.",
-    };
+    const title = story.compiled_title ?? "Story";
+    const description = story.compiled_summary?.slice(0, 180) || "Compare the original reports and review claim evidence.";
+    return { title, description, ...photoMetadata(id, title, description) };
   } catch {
     return { title: "Story" };
   }

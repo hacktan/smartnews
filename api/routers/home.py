@@ -46,6 +46,21 @@ def _fetch_home_data() -> HomeResponse:
         """
     )
 
+    previous_rows = query(
+        """
+        SELECT is_digest, reviewed_claims, entry_id, title, source_name, published_at, category,
+               summary_snippet, hype_score, credibility_score, importance_score,
+               link, CAST(publish_date AS STRING) AS publish_date, image_url
+        FROM reader_article_cards
+        WHERE is_digest AND publish_date = (
+            SELECT max(publish_date) FROM reader_digests
+            WHERE publish_date < (SELECT max(publish_date) FROM reader_digests)
+        )
+        ORDER BY importance_score DESC NULLS LAST, published_at DESC, entry_id
+        LIMIT 3
+        """
+    )
+
     low_hype_rows = query(
         f"""
         SELECT is_digest, reviewed_claims, entry_id, title, source_name, published_at, category,
@@ -121,6 +136,7 @@ def _fetch_home_data() -> HomeResponse:
 
     return HomeResponse(
         top_stories=[ArticleCard(**r) for r in top_stories_rows],
+        previous_stories=[ArticleCard(**r) for r in previous_rows],
         low_hype_picks=[ArticleCard(**r) for r in low_hype_rows],
         trending_topics=[TrendingTopic(**r) for r in trending_rows],
         latest_briefs=[ArticleCard(**r) for r in latest_rows],

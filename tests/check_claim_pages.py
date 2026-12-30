@@ -12,7 +12,7 @@ from check_edition import Page
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "http://127.0.0.1:3000"
-DB_PATH = os.environ.get("DB_PATH", ROOT / "data/edition/smartnews-20261229-r5.duckdb")
+DB_PATH = os.environ.get("DB_PATH", ROOT / "data/edition/smartnews-20261230-local.duckdb")
 
 
 class ReaderPage(Page):
@@ -44,6 +44,12 @@ def check(row):
     assert "#article-text" in page.links and page.contains("At a glance"), path
     for image in page.images:
         assert image.get("width") and image.get("height") and "alt" in image, path
+        if image["src"].startswith("/photos/"):
+            location = ROOT / "frontend/public" / image["src"].lstrip("/")
+            assert location.is_file() and image["alt"] and not page.contains("AI illustration"), path
+            assert location.with_name(location.stem + "-small.webp").is_file(), path
+            assert any(link and link.startswith(("https://creativecommons.org/", "https://www.nasa.gov/nasa-brand-center/"))
+                       for link in page.links), path
         if image["src"].startswith("/illustrations/"):
             location = ROOT / "frontend/public" / image["src"].lstrip("/")
             assert location.is_file() and image["alt"] and page.contains("AI illustration by SmartNews"), path

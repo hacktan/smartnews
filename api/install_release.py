@@ -4,8 +4,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.request import Request, urlopen
 
-ASSET = "smartnews-20261229-r6.duckdb"
-SHA256 = "0ed766033b7a41a95d55e01fd2cc0181674f37fc7137033f0de505b037044080"
+ASSET = "smartnews-20261230-r1.duckdb"
+SHA256 = "3622f5051d81c722a54741d6f1f103e08ced474258c8e76408cd7270d7a47709"
 URL = f"https://github.com/hacktan/smartnews/releases/download/db-latest/{ASSET}"
 DESTINATION = Path(__file__).resolve().parents[1] / "data/release/edition.duckdb"
 

@@ -104,7 +104,9 @@ body:has(.news-reader, .news-front) .site-head {
   bottom: 11px; right: 11px; color: white; background: rgb(5 16 32 / 64%); border-radius: 50%;
 }
 .rd-image > button:hover span { background: var(--rd-ink); }
-.rd-image figcaption { margin-top: 8px; text-align: right; color: var(--rd-muted); font-size: 12px; }
+.rd-image a { text-decoration: underline; text-underline-offset: .2em; }
+.rd-image img[src^="/photos/iss"] { object-position: center 70%; }
+.rd-image figcaption { line-height: 1.5; margin-top: 8px; text-align: right; color: var(--rd-muted); font-size: 12px; }
 .rd-image dialog { margin: auto; background: transparent; color: white; max-width: 95vw; max-height: 95dvh; }
 .rd-image dialog::backdrop { background: rgb(5 13 27 / 94%); }
 .rd-image dialog img { max-height: 82dvh; object-fit: contain; width: auto; }

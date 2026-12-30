@@ -7,6 +7,7 @@ const FOOTER_LINKS = [
   { href: "/coverage", label: "Sources & framing" },
   { href: "/narratives", label: "Narratives" },
   { href: "/sources", label: "Sources" },
+  { href: "/photo-credits", label: "Photo credits" },
   { href: "/search", label: "Search" },
 ];
 
