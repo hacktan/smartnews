@@ -8,14 +8,17 @@ import { PublisherMark } from "../reader/Evidence";
 import Icon from "../reader/Icon";
 import { verdict } from "../ClaimReview";
 
-function Artwork({ id, lead = false }: { id: string; lead?: boolean }) {
+function Artwork({ id, lead = false, thumbnail = false }: { id: string; lead?: boolean; thumbnail?: boolean }) {
   const name = covers[id]?.[0] ?? "press";
   const path = `/illustrations/${name}`;
+  const width = lead ? 1152 : thumbnail ? 288 : 672;
   return (
     <picture className="fp-art" data-cover={name}>
+      {lead && <source media="(max-width: 600px)" type="image/avif" srcSet={`${path}-small.avif`} />}
       {lead && <source media="(max-width: 600px)" srcSet={`${path}-small.webp`} />}
-      <Image src={`${path}${lead ? "" : "-small"}.webp`} alt="" unoptimized
-        width={lead ? 1152 : 672} height={lead ? 768 : 448}
+      {!lead && !thumbnail && <source media="(max-width: 680px)" srcSet={`${path}-thumb.webp`} />}
+      <Image src={`${path}${lead ? "" : thumbnail ? "-thumb" : "-small"}.webp`} alt="" unoptimized
+        width={width} height={width * 2 / 3}
         loading={lead ? "eager" : "lazy"} fetchPriority={lead ? "high" : "low"} />
     </picture>
   );
@@ -78,10 +81,13 @@ function Feature({ story, reviews, rank }: { story: ArticleCard; reviews: Review
 export function Headlines({ ranked, edition, reviews }: { ranked: ArticleCard[]; edition: boolean; reviews: ReviewPage[] }) {
   const [lead, ...others] = ranked;
   const date = edition && lead?.publish_date;
+  const cover = lead && (covers[lead.entry_id]?.[0] ?? "press");
   const feature = (story: ArticleCard, index: number) =>
     <Feature key={story.entry_id} story={story} reviews={reviews} rank={index + 2} />;
   return (
     <section aria-labelledby="top-stories">
+      {cover && <link rel="preload" as="image" media="(max-width: 600px)"
+        href={`/illustrations/${cover}-small.avif`} type="image/avif" fetchPriority="high" />}
       <div className="fp-dateline">
         <h1 id="top-stories">Top stories</h1>
         {date && <time dateTime={date}>{printDate(date, true)}</time>}
@@ -117,7 +123,7 @@ export function ClaimSpotlight({ reviews }: { reviews: ReviewPage[] }) {
     if (!item || !claim) return [];
     return (
       <Link prefetch={false} key={id} href={`/${item.page_type}/${id}#claim-1`}>
-        <Artwork id={id} />
+        <Artwork id={id} thumbnail />
         <div>
           <span data-verdict={claim.assessment}>{verdict[claim.assessment][0]}</span>
           <h3>{title}</h3>

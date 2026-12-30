@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { api } from "@/lib/api";
-import { font } from "@/lib/editorial";
+import { covers, font } from "@/lib/editorial";
 import { frontPage } from "@/lib/front";
 import { ClaimSpotlight, Headlines } from "@/components/front/Headlines";
 import Archive from "@/components/front/Archive";
@@ -9,10 +9,26 @@ import "@/components/front/front.css";
 
 // Keep a rendered edition available when the free API instance is waking up.
 export const revalidate = 180;
-export const metadata: Metadata = {
-  title: { absolute: "SmartNews — Top stories, sources and claim reviews" },
-  description: "Read the top stories by impact, compare the publishers behind them and check the evidence for individual claims.",
-};
+const site = process.env.NEXT_PUBLIC_SITE_URL ?? "https://frontend-chi-brown-98.vercel.app";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const [lead] = frontPage(await api.home()).ranked;
+  const [cover, alt] = covers[lead?.entry_id] ?? ["press", "A magnifying glass over a newspaper."];
+  const title = "SmartNews — Top stories, sources and claim reviews";
+  const description = "Read the top stories by impact, compare the publishers behind them and check the evidence for individual claims.";
+  const image = new URL(`/illustrations/${cover}.webp`, site).href;
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: site },
+    openGraph: {
+      type: "website", siteName: "SmartNews", url: site, title,
+      description: lead ? `Lead story · ${lead.title}` : description,
+      images: [{ url: image, width: 1152, height: 768, alt: `SmartNews illustration. ${alt}` }],
+    },
+    twitter: { card: "summary_large_image", title, description: lead?.title ?? description, images: [image] },
+  };
+}
 
 export default async function HomePage() {
   const [home, reviews, clusters, blindSpots, narratives] = await Promise.all([
